@@ -27,7 +27,7 @@ FALLOS="$SALIDA/FALLOS.txt"
 [ -x ./mineplan ]          || { echo "ERROR: falta ./mineplan. Corre primero ../build_linux.sh"; exit 1; }
 [ -x ../MineFlow/mineflow ]|| { echo "ERROR: falta ../MineFlow/mineflow. Corre primero ../build_linux.sh"; exit 1; }
 [ -f "$CFG_BASE" ]         || { echo "ERROR: falta $CFG_BASE"; exit 1; }
-mkdir -p "$SALIDA" "$LOGS" sensor
+mkdir -p "$SALIDA" "$LOGS" sensor dataForUPL
 
 # Verifica que existan suficientes archivos de escenario para el maximo pedido
 FALTAN=0

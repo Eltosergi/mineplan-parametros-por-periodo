@@ -33,6 +33,10 @@ g++ -std=c++17 -O2 -fopenmp -I. \
 echo "    OK: $OPT/mineplan"
 
 # ----------------------------------------------------------------- 3) Chequeos
+# Carpetas de trabajo que el binario necesita y git no versiona si estan vacias
+mkdir -p "$OPT/dataForUPL" "$OPT/sensor"
+echo "    carpetas de trabajo listas: dataForUPL/, sensor/"
+
 echo "==> Verificando que OpenMP quedo enlazado:"
 if ldd ./mineplan | grep -qi 'gomp\|omp'; then
     echo "    OK: $(ldd ./mineplan | grep -i 'gomp\|omp' | head -1 | awk '{print $1}')"
