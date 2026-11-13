@@ -2,23 +2,30 @@
 # Barrido de cantidad de escenarios: corre el optimizador con N = DESDE..HASTA
 # escenarios, guarda el VPN de cada corrida en un CSV y el result.txt de cada una.
 #
-# Uso:   ./sweep_escenarios.sh [DESDE] [HASTA] [HILOS]
-# Ej:    ./sweep_escenarios.sh            # 1..50, 12 hilos
-#        ./sweep_escenarios.sh 1 50 32
-#        nohup ./sweep_escenarios.sh > sweep.out 2>&1 &
+# Uso:   ./sweep_escenarios.sh [DESDE] [HASTA] [HILOS] [ETIQUETA]
+# Ej:    ./sweep_escenarios.sh                  # 1..50, 12 hilos, carpeta nueva
+#        ./sweep_escenarios.sh 1 50 40
+#        ./sweep_escenarios.sh 1 50 40 base40   # carpeta run_base40
+#        nohup ./sweep_escenarios.sh 1 50 40 > sweep.out 2>&1 &
 #
-# Es reanudable: si se corta, al relanzarlo salta las N ya completadas.
+# Cada ejecucion escribe en SU PROPIA carpeta resultados_sweep/run_<ETIQUETA>/,
+# asi que una corrida nunca pisa los resultados de otra. Si no das ETIQUETA se
+# usa la fecha y hora.
+#
+# Para REANUDAR una corrida cortada, pasa su misma ETIQUETA: salta las N que ya
+# tengan resultado y sigue con las que faltan.
 set -uo pipefail
 
 DESDE="${1:-1}"
 HASTA="${2:-50}"
 HILOS="${3:-12}"
+ETIQUETA="${4:-$(date +%Y%m%d_%H%M%S)}"
 
 BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$BASE"                      # obligatorio: el binario usa rutas relativas
 
 CFG_BASE="configuration/configuration.txt"
-SALIDA="resultados_sweep"
+SALIDA="resultados_sweep/run_${ETIQUETA}"
 CSV="$SALIDA/sweep_vpn.csv"
 LOGS="$SALIDA/logs"
 FALLOS="$SALIDA/FALLOS.txt"
@@ -42,7 +49,11 @@ done
 
 export OMP_NUM_THREADS="$HILOS"
 echo "### Barrido N=$DESDE..$HASTA con OMP_NUM_THREADS=$HILOS"
+echo "### Carpeta de esta ejecucion: $SALIDA"
 echo "### CSV: $CSV"
+if [ -s "$CSV" ] && [ "$(tail -n +2 "$CSV" | wc -l)" -gt 0 ]; then
+    echo "### Reanudando: ya hay $(tail -n +2 "$CSV" | wc -l) corridas en esta carpeta."
+fi
 echo
 
 OK=0; ERR=0
@@ -91,9 +102,17 @@ for ((N=DESDE; N<=HASTA; N++)); do
     OK=$((OK+1))
 done
 
+# Ordena el CSV por cantidad de escenarios (se escribe en orden de finalizacion).
+# Via archivo temporal + mv para que sea atomico y no se corrompa si se corta.
+if [ -s "$CSV" ]; then
+    { head -1 "$CSV"; tail -n +2 "$CSV" | sort -t, -k1,1n; } > "$CSV.tmp" && mv "$CSV.tmp" "$CSV"
+fi
+
 echo
 echo "### Terminado: $OK correctas, $ERR con fallo."
+echo "### Carpeta  : $SALIDA"
 echo "### CSV      : $CSV"
 echo "### result.txt de cada corrida: $SALIDA/result_N<N>.txt"
+echo "### Para reanudar esta misma corrida: ./sweep_escenarios.sh $DESDE $HASTA $HILOS $ETIQUETA"
 [ "$ERR" -gt 0 ] && echo "### Detalle de fallos: $FALLOS"
 exit 0

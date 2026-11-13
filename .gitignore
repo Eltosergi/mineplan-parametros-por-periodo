@@ -9,6 +9,18 @@ MineFlow/mineflow
 *.o
 *.out
 
+# --- Salidas regenerables en cada corrida --------------------------------
+# dataForUPL lo reescribe el binario entero en cada ejecucion. La carpeta se
+# conserva por su .gitkeep; el contenido se regenera llamando a MineFlow.
+Optimizer_3.1_FV/dataForUPL/*.dat
+Optimizer_3.1_FV/dataForUPL/UPLscenario*.txt
+Optimizer_3.1_FV/sweep.out
+Optimizer_3.1_FV/nohup.out
+Optimizer_3.1_FV/resultados_sweep/**/*.tmp
+
+# NOTA: resultados_sweep/ y sensor/ SI se versionan a proposito. Cuestan horas
+# de computo y son el resultado del trabajo, no algo regenerable barato.
+
 # --- Respaldos locales del port ------------------------------------------
 *.preport
 *.bak
