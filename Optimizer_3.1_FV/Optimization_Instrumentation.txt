@@ -1,0 +1,4709 @@
+
+
+=== CORRIDA CON 1 HILOS ===
+
+============================================
+Tiempo Total Optimization: 1161.39 s
+NPV Final: 71791328.96
+1. Exchange (N1):     1109.00 s
+2. Shift-After (N2):  5.00 s
+3. Shift-Before (N3): 47.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    204916
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           119063
+Veces que llego a ProcessingOpt.Test:  69689
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.38
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   1:    1130183 iteraciones, 1107.847 s
+Hilos que participaron: 1 (de 3 activos globales)
+Desbalance maximo: 0.0%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo   2:       4827 iteraciones, 5.686 s
+Hilos que participaron: 1 (de 3 activos globales)
+Desbalance maximo: 0.0%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:     204916 iteraciones, 47.198 s
+Hilos que participaron: 1 (de 3 activos globales)
+Desbalance maximo: 0.0%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 2 HILOS ===
+
+============================================
+Tiempo Total Optimization: 617.106 s
+NPV Final: 71791328.96
+1. Exchange (N1):     590.00 s
+2. Shift-After (N2):  2.00 s
+3. Shift-Before (N3): 25.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    204221
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           118637
+Veces que llego a ProcessingOpt.Test:  69615
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.41
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   2:     565765 iteraciones, 585.974 s
+Hilo   3:     564418 iteraciones, 585.413 s
+Hilos que participaron: 2 (de 6 activos globales)
+Desbalance maximo: 0.1%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo   4:       2393 iteraciones, 3.024 s
+Hilo   5:       2434 iteraciones, 3.029 s
+Hilos que participaron: 2 (de 6 activos globales)
+Desbalance maximo: 0.2%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:     102065 iteraciones, 25.261 s
+Hilo   1:     102851 iteraciones, 25.248 s
+Hilos que participaron: 2 (de 6 activos globales)
+Desbalance maximo: 0.1%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 3 HILOS ===
+
+============================================
+Tiempo Total Optimization: 417.829 s
+NPV Final: 71791328.96
+1. Exchange (N1):     399.00 s
+2. Shift-After (N2):  2.00 s
+3. Shift-Before (N3): 17.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    203916
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           118273
+Veces que llego a ProcessingOpt.Test:  69558
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.42
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   3:     375525 iteraciones, 394.196 s
+Hilo   4:     378748 iteraciones, 395.525 s
+Hilo   5:     375910 iteraciones, 394.596 s
+Hilos que participaron: 3 (de 9 activos globales)
+Desbalance maximo: 0.3%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo   6:       1618 iteraciones, 2.036 s
+Hilo   7:       1595 iteraciones, 2.033 s
+Hilo   8:       1614 iteraciones, 2.032 s
+Hilos que participaron: 3 (de 9 activos globales)
+Desbalance maximo: 0.2%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      67442 iteraciones, 17.020 s
+Hilo   1:      69330 iteraciones, 17.022 s
+Hilo   2:      68144 iteraciones, 17.006 s
+Hilos que participaron: 3 (de 9 activos globales)
+Desbalance maximo: 0.1%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 4 HILOS ===
+
+============================================
+Tiempo Total Optimization: 318.885 s
+NPV Final: 71791328.96
+1. Exchange (N1):     305.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 13.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    203454
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           117993
+Veces que llego a ProcessingOpt.Test:  69415
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.44
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   4:     282928 iteraciones, 300.012 s
+Hilo   5:     284927 iteraciones, 301.107 s
+Hilo   6:     283638 iteraciones, 300.257 s
+Hilo   7:     278690 iteraciones, 298.326 s
+Hilos que participaron: 4 (de 12 activos globales)
+Desbalance maximo: 0.9%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo   8:       1192 iteraciones, 1.538 s
+Hilo   9:       1227 iteraciones, 1.544 s
+Hilo  10:       1190 iteraciones, 1.541 s
+Hilo  11:       1218 iteraciones, 1.538 s
+Hilos que participaron: 4 (de 12 activos globales)
+Desbalance maximo: 0.4%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      51279 iteraciones, 12.893 s
+Hilo   1:      50777 iteraciones, 12.897 s
+Hilo   2:      51080 iteraciones, 12.907 s
+Hilo   3:      51780 iteraciones, 12.911 s
+Hilos que participaron: 4 (de 12 activos globales)
+Desbalance maximo: 0.1%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 5 HILOS ===
+
+============================================
+Tiempo Total Optimization: 257.116 s
+NPV Final: 71791328.96
+1. Exchange (N1):     246.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 10.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    203221
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           117812
+Veces que llego a ProcessingOpt.Test:  69346
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.44
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   5:     224798 iteraciones, 239.733 s
+Hilo   6:     227548 iteraciones, 241.801 s
+Hilo   7:     226577 iteraciones, 241.249 s
+Hilo   8:     223650 iteraciones, 238.994 s
+Hilo   9:     227610 iteraciones, 242.120 s
+Hilos que participaron: 5 (de 15 activos globales)
+Desbalance maximo: 1.3%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  10:        965 iteraciones, 1.237 s
+Hilo  11:        957 iteraciones, 1.237 s
+Hilo  12:        956 iteraciones, 1.236 s
+Hilo  13:        959 iteraciones, 1.240 s
+Hilo  14:        990 iteraciones, 1.248 s
+Hilos que participaron: 5 (de 15 activos globales)
+Desbalance maximo: 0.9%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      39739 iteraciones, 10.366 s
+Hilo   1:      40566 iteraciones, 10.367 s
+Hilo   2:      41552 iteraciones, 10.371 s
+Hilo   3:      40880 iteraciones, 10.355 s
+Hilo   4:      42179 iteraciones, 10.366 s
+Hilos que participaron: 5 (de 15 activos globales)
+Desbalance maximo: 0.2%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 6 HILOS ===
+
+============================================
+Tiempo Total Optimization: 217.072 s
+NPV Final: 71791328.96
+1. Exchange (N1):     207.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 9.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    202833
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           117495
+Veces que llego a ProcessingOpt.Test:  69276
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.46
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   6:     189054 iteraciones, 203.087 s
+Hilo   7:     188471 iteraciones, 202.406 s
+Hilo   8:     187781 iteraciones, 202.022 s
+Hilo   9:     189692 iteraciones, 203.810 s
+Hilo  10:     189815 iteraciones, 203.701 s
+Hilo  11:     185370 iteraciones, 200.404 s
+Hilos que participaron: 6 (de 18 activos globales)
+Desbalance maximo: 1.7%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  12:        805 iteraciones, 1.045 s
+Hilo  13:        797 iteraciones, 1.032 s
+Hilo  14:        812 iteraciones, 1.049 s
+Hilo  15:        818 iteraciones, 1.035 s
+Hilo  16:        797 iteraciones, 1.039 s
+Hilo  17:        798 iteraciones, 1.032 s
+Hilos que participaron: 6 (de 18 activos globales)
+Desbalance maximo: 1.7%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      33983 iteraciones, 8.701 s
+Hilo   1:      34168 iteraciones, 8.752 s
+Hilo   2:      33102 iteraciones, 8.700 s
+Hilo   3:      34957 iteraciones, 8.716 s
+Hilo   4:      34648 iteraciones, 8.730 s
+Hilo   5:      34058 iteraciones, 8.715 s
+Hilos que participaron: 6 (de 18 activos globales)
+Desbalance maximo: 0.6%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 7 HILOS ===
+
+============================================
+Tiempo Total Optimization: 187.113 s
+NPV Final: 71791328.96
+1. Exchange (N1):     178.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 9.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    202598
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           117265
+Veces que llego a ProcessingOpt.Test:  69266
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.47
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   7:     163458 iteraciones, 175.581 s
+Hilo   8:     161906 iteraciones, 174.419 s
+Hilo   9:     159921 iteraciones, 172.299 s
+Hilo  10:     162006 iteraciones, 174.221 s
+Hilo  11:     160836 iteraciones, 173.225 s
+Hilo  12:     162777 iteraciones, 175.133 s
+Hilo  13:     159279 iteraciones, 171.704 s
+Hilos que participaron: 7 (de 21 activos globales)
+Desbalance maximo: 2.2%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  14:        690 iteraciones, 0.891 s
+Hilo  15:        678 iteraciones, 0.885 s
+Hilo  16:        694 iteraciones, 0.897 s
+Hilo  17:        682 iteraciones, 0.886 s
+Hilo  18:        694 iteraciones, 0.899 s
+Hilo  19:        689 iteraciones, 0.892 s
+Hilo  20:        700 iteraciones, 0.884 s
+Hilos que participaron: 7 (de 21 activos globales)
+Desbalance maximo: 1.6%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      27423 iteraciones, 7.508 s
+Hilo   1:      30044 iteraciones, 7.491 s
+Hilo   2:      29537 iteraciones, 7.517 s
+Hilo   3:      28416 iteraciones, 7.507 s
+Hilo   4:      30943 iteraciones, 7.469 s
+Hilo   5:      28302 iteraciones, 7.484 s
+Hilo   6:      30251 iteraciones, 7.506 s
+Hilos que participaron: 7 (de 21 activos globales)
+Desbalance maximo: 0.6%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 8 HILOS ===
+
+============================================
+Tiempo Total Optimization: 166.302 s
+NPV Final: 71791328.96
+1. Exchange (N1):     158.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 7.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    202265
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           117253
+Veces que llego a ProcessingOpt.Test:  69044
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.48
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   8:     141034 iteraciones, 153.298 s
+Hilo   9:     142349 iteraciones, 154.792 s
+Hilo  10:     139117 iteraciones, 151.340 s
+Hilo  11:     142583 iteraciones, 155.043 s
+Hilo  12:     142498 iteraciones, 155.010 s
+Hilo  13:     143667 iteraciones, 156.343 s
+Hilo  14:     137750 iteraciones, 150.245 s
+Hilo  15:     141185 iteraciones, 153.090 s
+Hilos que participaron: 8 (de 24 activos globales)
+Desbalance maximo: 3.9%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  16:        613 iteraciones, 0.785 s
+Hilo  17:        598 iteraciones, 0.784 s
+Hilo  18:        609 iteraciones, 0.792 s
+Hilo  19:        583 iteraciones, 0.778 s
+Hilo  20:        609 iteraciones, 0.792 s
+Hilo  21:        612 iteraciones, 0.786 s
+Hilo  22:        598 iteraciones, 0.786 s
+Hilo  23:        605 iteraciones, 0.790 s
+Hilos que participaron: 8 (de 24 activos globales)
+Desbalance maximo: 1.8%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      25853 iteraciones, 6.643 s
+Hilo   1:      24334 iteraciones, 6.600 s
+Hilo   2:      26751 iteraciones, 6.588 s
+Hilo   3:      24462 iteraciones, 6.608 s
+Hilo   4:      25095 iteraciones, 6.610 s
+Hilo   5:      25548 iteraciones, 6.629 s
+Hilo   6:      25894 iteraciones, 6.581 s
+Hilo   7:      26979 iteraciones, 6.623 s
+Hilos que participaron: 8 (de 24 activos globales)
+Desbalance maximo: 0.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 9 HILOS ===
+
+============================================
+Tiempo Total Optimization: 150.445 s
+NPV Final: 71791328.96
+1. Exchange (N1):     143.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 6.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    200185
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           116397
+Veces que llego a ProcessingOpt.Test:  68846
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.56
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo   9:     126127 iteraciones, 138.829 s
+Hilo  10:     125639 iteraciones, 137.304 s
+Hilo  11:     127717 iteraciones, 139.593 s
+Hilo  12:     127090 iteraciones, 139.050 s
+Hilo  13:     127094 iteraciones, 139.281 s
+Hilo  14:     126802 iteraciones, 139.046 s
+Hilo  15:     124365 iteraciones, 137.411 s
+Hilo  16:     126913 iteraciones, 140.089 s
+Hilo  17:     118436 iteraciones, 138.392 s
+Hilos que participaron: 9 (de 27 activos globales)
+Desbalance maximo: 2.0%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  18:        543 iteraciones, 0.711 s
+Hilo  19:        547 iteraciones, 0.710 s
+Hilo  20:        543 iteraciones, 0.712 s
+Hilo  21:        552 iteraciones, 0.719 s
+Hilo  22:        499 iteraciones, 0.720 s
+Hilo  23:        544 iteraciones, 0.723 s
+Hilo  24:        541 iteraciones, 0.715 s
+Hilo  25:        553 iteraciones, 0.716 s
+Hilo  26:        505 iteraciones, 0.724 s
+Hilos que participaron: 9 (de 27 activos globales)
+Desbalance maximo: 2.0%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      23172 iteraciones, 5.978 s
+Hilo   1:      23542 iteraciones, 5.972 s
+Hilo   2:      24572 iteraciones, 5.963 s
+Hilo   3:      22810 iteraciones, 6.004 s
+Hilo   4:      22654 iteraciones, 5.949 s
+Hilo   5:      21584 iteraciones, 5.989 s
+Hilo   6:      23389 iteraciones, 5.990 s
+Hilo   7:      22268 iteraciones, 5.991 s
+Hilo   8:      20925 iteraciones, 5.985 s
+Hilos que participaron: 9 (de 27 activos globales)
+Desbalance maximo: 0.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 10 HILOS ===
+
+============================================
+Tiempo Total Optimization: 137.153 s
+NPV Final: 71791328.96
+1. Exchange (N1):     131.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 5.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    198880
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           115704
+Veces que llego a ProcessingOpt.Test:  68598
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.60
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  10:     115971 iteraciones, 127.122 s
+Hilo  11:     114693 iteraciones, 125.892 s
+Hilo  12:     115159 iteraciones, 126.727 s
+Hilo  13:     113763 iteraciones, 125.807 s
+Hilo  14:     113128 iteraciones, 125.055 s
+Hilo  15:     112610 iteraciones, 124.964 s
+Hilo  16:     112975 iteraciones, 124.336 s
+Hilo  17:     110064 iteraciones, 125.444 s
+Hilo  18:     115943 iteraciones, 127.251 s
+Hilo  19:     105877 iteraciones, 125.966 s
+Hilos que participaron: 10 (de 30 activos globales)
+Desbalance maximo: 2.3%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  20:        489 iteraciones, 0.635 s
+Hilo  21:        496 iteraciones, 0.644 s
+Hilo  22:        493 iteraciones, 0.650 s
+Hilo  23:        485 iteraciones, 0.650 s
+Hilo  24:        495 iteraciones, 0.649 s
+Hilo  25:        489 iteraciones, 0.644 s
+Hilo  26:        507 iteraciones, 0.649 s
+Hilo  27:        424 iteraciones, 0.645 s
+Hilo  28:        471 iteraciones, 0.649 s
+Hilo  29:        478 iteraciones, 0.641 s
+Hilos que participaron: 10 (de 30 activos globales)
+Desbalance maximo: 2.4%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      21928 iteraciones, 5.391 s
+Hilo   1:      20114 iteraciones, 5.446 s
+Hilo   2:      19041 iteraciones, 5.428 s
+Hilo   3:      21974 iteraciones, 5.419 s
+Hilo   4:      20936 iteraciones, 5.402 s
+Hilo   5:      19640 iteraciones, 5.430 s
+Hilo   6:      21075 iteraciones, 5.438 s
+Hilo   7:      18962 iteraciones, 5.419 s
+Hilo   8:      20322 iteraciones, 5.433 s
+Hilo   9:      20924 iteraciones, 5.428 s
+Hilos que participaron: 10 (de 30 activos globales)
+Desbalance maximo: 1.0%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 11 HILOS ===
+
+============================================
+Tiempo Total Optimization: 125.437 s
+NPV Final: 71791328.96
+1. Exchange (N1):     120.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 4.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    197553
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           114788
+Veces que llego a ProcessingOpt.Test:  68392
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.65
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  11:     100392 iteraciones, 113.539 s
+Hilo  12:     105046 iteraciones, 115.901 s
+Hilo  13:     104158 iteraciones, 115.290 s
+Hilo  14:     105992 iteraciones, 116.842 s
+Hilo  15:     103399 iteraciones, 113.977 s
+Hilo  16:     101401 iteraciones, 114.050 s
+Hilo  17:     105560 iteraciones, 116.253 s
+Hilo  18:     105984 iteraciones, 116.760 s
+Hilo  19:      99079 iteraciones, 113.061 s
+Hilo  20:     103536 iteraciones, 114.776 s
+Hilo  21:      95636 iteraciones, 113.691 s
+Hilos que participaron: 11 (de 33 activos globales)
+Desbalance maximo: 3.2%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  22:        437 iteraciones, 0.585 s
+Hilo  23:        455 iteraciones, 0.592 s
+Hilo  24:        455 iteraciones, 0.589 s
+Hilo  25:        434 iteraciones, 0.576 s
+Hilo  26:        454 iteraciones, 0.594 s
+Hilo  27:        461 iteraciones, 0.594 s
+Hilo  28:        435 iteraciones, 0.585 s
+Hilo  29:        388 iteraciones, 0.592 s
+Hilo  30:        426 iteraciones, 0.586 s
+Hilo  31:        439 iteraciones, 0.591 s
+Hilo  32:        443 iteraciones, 0.591 s
+Hilos que participaron: 11 (de 33 activos globales)
+Desbalance maximo: 3.0%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      17508 iteraciones, 4.970 s
+Hilo   1:      19053 iteraciones, 4.969 s
+Hilo   2:      18636 iteraciones, 4.961 s
+Hilo   3:      18895 iteraciones, 4.966 s
+Hilo   4:      20139 iteraciones, 4.942 s
+Hilo   5:      19548 iteraciones, 4.981 s
+Hilo   6:      18963 iteraciones, 4.941 s
+Hilo   7:      19108 iteraciones, 4.946 s
+Hilo   8:      17357 iteraciones, 4.960 s
+Hilo   9:      18675 iteraciones, 4.968 s
+Hilo  10:      17034 iteraciones, 4.971 s
+Hilos que participaron: 11 (de 33 activos globales)
+Desbalance maximo: 0.8%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 12 HILOS ===
+
+============================================
+Tiempo Total Optimization: 116.449 s
+NPV Final: 71791328.96
+1. Exchange (N1):     111.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 4.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    197092
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           114491
+Veces que llego a ProcessingOpt.Test:  68094
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.66
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  12:      93218 iteraciones, 105.925 s
+Hilo  13:      94853 iteraciones, 106.015 s
+Hilo  14:      96884 iteraciones, 106.402 s
+Hilo  15:      96653 iteraciones, 106.002 s
+Hilo  16:      94362 iteraciones, 104.569 s
+Hilo  17:      94760 iteraciones, 104.789 s
+Hilo  18:      95042 iteraciones, 104.878 s
+Hilo  19:      94133 iteraciones, 106.025 s
+Hilo  20:      92631 iteraciones, 105.168 s
+Hilo  21:      94486 iteraciones, 105.684 s
+Hilo  22:      94524 iteraciones, 106.832 s
+Hilo  23:      88637 iteraciones, 105.665 s
+Hilos que participaron: 12 (de 36 activos globales)
+Desbalance maximo: 2.1%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  24:        410 iteraciones, 0.539 s
+Hilo  25:        432 iteraciones, 0.550 s
+Hilo  26:        427 iteraciones, 0.550 s
+Hilo  27:        396 iteraciones, 0.535 s
+Hilo  28:        406 iteraciones, 0.535 s
+Hilo  29:        405 iteraciones, 0.541 s
+Hilo  30:        404 iteraciones, 0.540 s
+Hilo  31:        381 iteraciones, 0.544 s
+Hilo  32:        390 iteraciones, 0.540 s
+Hilo  33:        396 iteraciones, 0.542 s
+Hilo  34:        386 iteraciones, 0.536 s
+Hilo  35:        394 iteraciones, 0.543 s
+Hilos que participaron: 12 (de 36 activos globales)
+Desbalance maximo: 2.7%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      16869 iteraciones, 4.566 s
+Hilo   1:      17950 iteraciones, 4.543 s
+Hilo   2:      17630 iteraciones, 4.583 s
+Hilo   3:      17170 iteraciones, 4.574 s
+Hilo   4:      18628 iteraciones, 4.560 s
+Hilo   5:      16508 iteraciones, 4.569 s
+Hilo   6:      17933 iteraciones, 4.579 s
+Hilo   7:      17560 iteraciones, 4.593 s
+Hilo   8:      15739 iteraciones, 4.570 s
+Hilo   9:      15469 iteraciones, 4.567 s
+Hilo  10:      16981 iteraciones, 4.571 s
+Hilo  11:      16479 iteraciones, 4.570 s
+Hilos que participaron: 12 (de 36 activos globales)
+Desbalance maximo: 1.1%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 13 HILOS ===
+
+============================================
+Tiempo Total Optimization: 108.11 s
+NPV Final: 71791328.96
+1. Exchange (N1):     103.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 4.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    195907
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           113784
+Veces que llego a ProcessingOpt.Test:  68148
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.70
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  13:      87524 iteraciones, 98.608 s
+Hilo  14:      85632 iteraciones, 96.962 s
+Hilo  15:      89251 iteraciones, 99.316 s
+Hilo  16:      85641 iteraciones, 96.891 s
+Hilo  17:      85857 iteraciones, 97.171 s
+Hilo  18:      87030 iteraciones, 98.159 s
+Hilo  19:      88545 iteraciones, 98.832 s
+Hilo  20:      88120 iteraciones, 98.760 s
+Hilo  21:      89161 iteraciones, 99.212 s
+Hilo  22:      87734 iteraciones, 98.598 s
+Hilo  23:      85603 iteraciones, 97.799 s
+Hilo  24:      88056 iteraciones, 98.949 s
+Hilo  25:      82029 iteraciones, 97.179 s
+Hilos que participaron: 13 (de 39 activos globales)
+Desbalance maximo: 2.4%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  26:        377 iteraciones, 0.507 s
+Hilo  27:        372 iteraciones, 0.506 s
+Hilo  28:        372 iteraciones, 0.505 s
+Hilo  29:        392 iteraciones, 0.503 s
+Hilo  30:        392 iteraciones, 0.499 s
+Hilo  31:        385 iteraciones, 0.503 s
+Hilo  32:        364 iteraciones, 0.500 s
+Hilo  33:        328 iteraciones, 0.505 s
+Hilo  34:        357 iteraciones, 0.503 s
+Hilo  35:        367 iteraciones, 0.499 s
+Hilo  36:        387 iteraciones, 0.508 s
+Hilo  37:        361 iteraciones, 0.502 s
+Hilo  38:        373 iteraciones, 0.499 s
+Hilos que participaron: 13 (de 39 activos globales)
+Desbalance maximo: 1.9%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      15941 iteraciones, 4.260 s
+Hilo   1:      16550 iteraciones, 4.285 s
+Hilo   2:      14489 iteraciones, 4.274 s
+Hilo   3:      16011 iteraciones, 4.263 s
+Hilo   4:      15286 iteraciones, 4.263 s
+Hilo   5:      15709 iteraciones, 4.273 s
+Hilo   6:      15357 iteraciones, 4.267 s
+Hilo   7:      15024 iteraciones, 4.265 s
+Hilo   8:      15957 iteraciones, 4.266 s
+Hilo   9:      16564 iteraciones, 4.287 s
+Hilo  10:      15961 iteraciones, 4.290 s
+Hilo  11:      15462 iteraciones, 4.281 s
+Hilo  12:      16605 iteraciones, 4.288 s
+Hilos que participaron: 13 (de 39 activos globales)
+Desbalance maximo: 0.7%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 14 HILOS ===
+
+============================================
+Tiempo Total Optimization: 102.299 s
+NPV Final: 71791328.96
+1. Exchange (N1):     98.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 5.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    195670
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           113558
+Veces que llego a ProcessingOpt.Test:  68194
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.70
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  14:      78785 iteraciones, 91.192 s
+Hilo  15:      84990 iteraciones, 94.282 s
+Hilo  16:      82652 iteraciones, 92.756 s
+Hilo  17:      83149 iteraciones, 92.102 s
+Hilo  18:      83969 iteraciones, 93.077 s
+Hilo  19:      81051 iteraciones, 90.857 s
+Hilo  20:      81830 iteraciones, 91.933 s
+Hilo  21:      78153 iteraciones, 90.866 s
+Hilo  22:      82150 iteraciones, 92.344 s
+Hilo  23:      78709 iteraciones, 91.076 s
+Hilo  24:      77408 iteraciones, 90.332 s
+Hilo  25:      79460 iteraciones, 90.815 s
+Hilo  26:      80081 iteraciones, 90.348 s
+Hilo  27:      77796 iteraciones, 92.148 s
+Hilos que participaron: 14 (de 42 activos globales)
+Desbalance maximo: 4.2%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  28:        343 iteraciones, 0.477 s
+Hilo  29:        303 iteraciones, 0.468 s
+Hilo  30:        346 iteraciones, 0.465 s
+Hilo  31:        351 iteraciones, 0.470 s
+Hilo  32:        346 iteraciones, 0.474 s
+Hilo  33:        353 iteraciones, 0.472 s
+Hilo  34:        363 iteraciones, 0.472 s
+Hilo  35:        371 iteraciones, 0.469 s
+Hilo  36:        356 iteraciones, 0.471 s
+Hilo  37:        357 iteraciones, 0.469 s
+Hilo  38:        336 iteraciones, 0.473 s
+Hilo  39:        322 iteraciones, 0.462 s
+Hilo  40:        335 iteraciones, 0.475 s
+Hilo  41:        345 iteraciones, 0.474 s
+Hilos que participaron: 14 (de 42 activos globales)
+Desbalance maximo: 3.2%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      15297 iteraciones, 3.956 s
+Hilo   1:      15694 iteraciones, 3.982 s
+Hilo   2:      13472 iteraciones, 3.966 s
+Hilo   3:      15532 iteraciones, 3.954 s
+Hilo   4:      14523 iteraciones, 3.962 s
+Hilo   5:      16611 iteraciones, 3.969 s
+Hilo   6:      12985 iteraciones, 3.989 s
+Hilo   7:      15250 iteraciones, 3.972 s
+Hilo   8:      13733 iteraciones, 3.955 s
+Hilo   9:      14221 iteraciones, 3.950 s
+Hilo  10:      16640 iteraciones, 3.969 s
+Hilo  11:      13911 iteraciones, 3.967 s
+Hilo  12:      13879 iteraciones, 3.971 s
+Hilo  13:      13168 iteraciones, 3.973 s
+Hilos que participaron: 14 (de 42 activos globales)
+Desbalance maximo: 1.0%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 15 HILOS ===
+
+============================================
+Tiempo Total Optimization: 95.739 s
+NPV Final: 71791328.96
+1. Exchange (N1):     90.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 5.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    195041
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           113153
+Veces que llego a ProcessingOpt.Test:  68098
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.72
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  15:      74318 iteraciones, 85.782 s
+Hilo  16:      78785 iteraciones, 87.401 s
+Hilo  17:      77884 iteraciones, 86.318 s
+Hilo  18:      77032 iteraciones, 86.211 s
+Hilo  19:      77825 iteraciones, 86.187 s
+Hilo  20:      76973 iteraciones, 85.534 s
+Hilo  21:      73617 iteraciones, 85.253 s
+Hilo  22:      77903 iteraciones, 87.020 s
+Hilo  23:      76317 iteraciones, 85.991 s
+Hilo  24:      72893 iteraciones, 84.524 s
+Hilo  25:      73602 iteraciones, 84.743 s
+Hilo  26:      72432 iteraciones, 84.217 s
+Hilo  27:      75229 iteraciones, 85.759 s
+Hilo  28:      73112 iteraciones, 84.803 s
+Hilo  29:      72261 iteraciones, 85.593 s
+Hilos que participaron: 15 (de 45 activos globales)
+Desbalance maximo: 3.6%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  30:        331 iteraciones, 0.447 s
+Hilo  31:        314 iteraciones, 0.442 s
+Hilo  32:        344 iteraciones, 0.445 s
+Hilo  33:        344 iteraciones, 0.438 s
+Hilo  34:        334 iteraciones, 0.445 s
+Hilo  35:        312 iteraciones, 0.438 s
+Hilo  36:        320 iteraciones, 0.433 s
+Hilo  37:        317 iteraciones, 0.432 s
+Hilo  38:        329 iteraciones, 0.434 s
+Hilo  39:        334 iteraciones, 0.438 s
+Hilo  40:        316 iteraciones, 0.437 s
+Hilo  41:        292 iteraciones, 0.448 s
+Hilo  42:        307 iteraciones, 0.440 s
+Hilo  43:        320 iteraciones, 0.439 s
+Hilo  44:        313 iteraciones, 0.439 s
+Hilos que participaron: 15 (de 45 activos globales)
+Desbalance maximo: 3.5%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      13846 iteraciones, 3.670 s
+Hilo   1:      14194 iteraciones, 3.666 s
+Hilo   2:      14311 iteraciones, 3.703 s
+Hilo   3:      14411 iteraciones, 3.719 s
+Hilo   4:      13753 iteraciones, 3.694 s
+Hilo   5:      13810 iteraciones, 3.706 s
+Hilo   6:      13564 iteraciones, 3.671 s
+Hilo   7:      13052 iteraciones, 3.665 s
+Hilo   8:      14440 iteraciones, 3.668 s
+Hilo   9:      12666 iteraciones, 3.677 s
+Hilo  10:      12022 iteraciones, 3.707 s
+Hilo  11:      14115 iteraciones, 3.695 s
+Hilo  12:      13477 iteraciones, 3.689 s
+Hilo  13:      14105 iteraciones, 3.664 s
+Hilo  14:      13150 iteraciones, 3.652 s
+Hilos que participaron: 15 (de 45 activos globales)
+Desbalance maximo: 1.8%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 16 HILOS ===
+
+============================================
+Tiempo Total Optimization: 90.4819 s
+NPV Final: 71791328.96
+1. Exchange (N1):     86.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 4.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    194660
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           113074
+Veces que llego a ProcessingOpt.Test:  67770
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.73
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  16:      73179 iteraciones, 82.107 s
+Hilo  17:      70313 iteraciones, 80.081 s
+Hilo  18:      74702 iteraciones, 83.259 s
+Hilo  19:      73865 iteraciones, 82.350 s
+Hilo  20:      71310 iteraciones, 80.358 s
+Hilo  21:      73372 iteraciones, 81.732 s
+Hilo  22:      71570 iteraciones, 80.362 s
+Hilo  23:      68334 iteraciones, 80.295 s
+Hilo  24:      69338 iteraciones, 81.514 s
+Hilo  25:      69505 iteraciones, 81.363 s
+Hilo  26:      68157 iteraciones, 79.784 s
+Hilo  27:      71644 iteraciones, 81.823 s
+Hilo  28:      71422 iteraciones, 81.882 s
+Hilo  29:      66979 iteraciones, 78.450 s
+Hilo  30:      70872 iteraciones, 82.034 s
+Hilo  31:      65621 iteraciones, 80.849 s
+Hilos que participaron: 16 (de 48 activos globales)
+Desbalance maximo: 5.8%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  32:        302 iteraciones, 0.412 s
+Hilo  33:        312 iteraciones, 0.422 s
+Hilo  34:        323 iteraciones, 0.420 s
+Hilo  35:        313 iteraciones, 0.418 s
+Hilo  36:        310 iteraciones, 0.416 s
+Hilo  37:        300 iteraciones, 0.412 s
+Hilo  38:        308 iteraciones, 0.417 s
+Hilo  39:        308 iteraciones, 0.418 s
+Hilo  40:        309 iteraciones, 0.414 s
+Hilo  41:        284 iteraciones, 0.411 s
+Hilo  42:        320 iteraciones, 0.419 s
+Hilo  43:        299 iteraciones, 0.415 s
+Hilo  44:        294 iteraciones, 0.406 s
+Hilo  45:        295 iteraciones, 0.406 s
+Hilo  46:        277 iteraciones, 0.407 s
+Hilo  47:        273 iteraciones, 0.413 s
+Hilos que participaron: 16 (de 48 activos globales)
+Desbalance maximo: 3.9%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      13322 iteraciones, 3.504 s
+Hilo   1:      12925 iteraciones, 3.493 s
+Hilo   2:      13834 iteraciones, 3.484 s
+Hilo   3:      14132 iteraciones, 3.508 s
+Hilo   4:      11628 iteraciones, 3.508 s
+Hilo   5:      13351 iteraciones, 3.509 s
+Hilo   6:      12815 iteraciones, 3.496 s
+Hilo   7:      14771 iteraciones, 3.505 s
+Hilo   8:      12715 iteraciones, 3.479 s
+Hilo   9:      11654 iteraciones, 3.503 s
+Hilo  10:      12691 iteraciones, 3.479 s
+Hilo  11:      13600 iteraciones, 3.510 s
+Hilo  12:      12187 iteraciones, 3.502 s
+Hilo  13:      11521 iteraciones, 3.462 s
+Hilo  14:      11605 iteraciones, 3.499 s
+Hilo  15:      12165 iteraciones, 3.473 s
+Hilos que participaron: 16 (de 48 activos globales)
+Desbalance maximo: 1.4%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 17 HILOS ===
+
+============================================
+Tiempo Total Optimization: 86.0332 s
+NPV Final: 71791328.96
+1. Exchange (N1):     80.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 6.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    192525
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           111310
+Veces que llego a ProcessingOpt.Test:  67623
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.81
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  17:      65737 iteraciones, 76.619 s
+Hilo  18:      69764 iteraciones, 78.009 s
+Hilo  19:      65083 iteraciones, 75.534 s
+Hilo  20:      69258 iteraciones, 77.769 s
+Hilo  21:      69513 iteraciones, 77.999 s
+Hilo  22:      64357 iteraciones, 75.403 s
+Hilo  23:      66983 iteraciones, 76.694 s
+Hilo  24:      69647 iteraciones, 78.395 s
+Hilo  25:      66741 iteraciones, 77.011 s
+Hilo  26:      64381 iteraciones, 76.025 s
+Hilo  27:      63608 iteraciones, 74.916 s
+Hilo  28:      68013 iteraciones, 77.773 s
+Hilo  29:      63334 iteraciones, 74.402 s
+Hilo  30:      65917 iteraciones, 76.339 s
+Hilo  31:      64833 iteraciones, 76.193 s
+Hilo  32:      69533 iteraciones, 77.893 s
+Hilo  33:      63481 iteraciones, 74.819 s
+Hilos que participaron: 17 (de 51 activos globales)
+Desbalance maximo: 5.1%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  34:        284 iteraciones, 0.389 s
+Hilo  35:        300 iteraciones, 0.392 s
+Hilo  36:        280 iteraciones, 0.386 s
+Hilo  37:        301 iteraciones, 0.392 s
+Hilo  38:        295 iteraciones, 0.394 s
+Hilo  39:        292 iteraciones, 0.390 s
+Hilo  40:        288 iteraciones, 0.390 s
+Hilo  41:        274 iteraciones, 0.389 s
+Hilo  42:        280 iteraciones, 0.388 s
+Hilo  43:        271 iteraciones, 0.387 s
+Hilo  44:        269 iteraciones, 0.391 s
+Hilo  45:        274 iteraciones, 0.389 s
+Hilo  46:        281 iteraciones, 0.399 s
+Hilo  47:        292 iteraciones, 0.397 s
+Hilo  48:        278 iteraciones, 0.396 s
+Hilo  49:        283 iteraciones, 0.392 s
+Hilo  50:        285 iteraciones, 0.395 s
+Hilos que participaron: 17 (de 51 activos globales)
+Desbalance maximo: 3.1%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      12060 iteraciones, 3.288 s
+Hilo   1:      12023 iteraciones, 3.297 s
+Hilo   2:      12249 iteraciones, 3.282 s
+Hilo   3:      13442 iteraciones, 3.292 s
+Hilo   4:      13002 iteraciones, 3.288 s
+Hilo   5:      11800 iteraciones, 3.302 s
+Hilo   6:      12019 iteraciones, 3.305 s
+Hilo   7:      13227 iteraciones, 3.284 s
+Hilo   8:      12541 iteraciones, 3.295 s
+Hilo   9:      12164 iteraciones, 3.293 s
+Hilo  10:      10912 iteraciones, 3.273 s
+Hilo  11:      11525 iteraciones, 3.290 s
+Hilo  12:      11727 iteraciones, 3.293 s
+Hilo  13:      11804 iteraciones, 3.298 s
+Hilo  14:      11183 iteraciones, 3.277 s
+Hilo  15:      11608 iteraciones, 3.295 s
+Hilo  16:      11630 iteraciones, 3.285 s
+Hilos que participaron: 17 (de 51 activos globales)
+Desbalance maximo: 1.0%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 18 HILOS ===
+
+============================================
+Tiempo Total Optimization: 81.837 s
+NPV Final: 71791328.96
+1. Exchange (N1):     78.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    191249
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           110441
+Veces que llego a ProcessingOpt.Test:  67563
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.85
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  18:      65670 iteraciones, 74.217 s
+Hilo  19:      64216 iteraciones, 73.094 s
+Hilo  20:      65982 iteraciones, 74.807 s
+Hilo  21:      66303 iteraciones, 75.131 s
+Hilo  22:      65434 iteraciones, 73.945 s
+Hilo  23:      64476 iteraciones, 72.786 s
+Hilo  24:      66199 iteraciones, 74.941 s
+Hilo  25:      65949 iteraciones, 74.837 s
+Hilo  26:      62442 iteraciones, 71.835 s
+Hilo  27:      63877 iteraciones, 72.945 s
+Hilo  28:      63101 iteraciones, 71.393 s
+Hilo  29:      60327 iteraciones, 70.147 s
+Hilo  30:      59322 iteraciones, 69.144 s
+Hilo  31:      60187 iteraciones, 70.133 s
+Hilo  32:      59198 iteraciones, 68.812 s
+Hilo  33:      59190 iteraciones, 68.889 s
+Hilo  34:      60235 iteraciones, 70.187 s
+Hilo  35:      58075 iteraciones, 73.392 s
+Hilos que participaron: 18 (de 54 activos globales)
+Desbalance maximo: 8.4%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  36:        254 iteraciones, 0.365 s
+Hilo  37:        287 iteraciones, 0.375 s
+Hilo  38:        281 iteraciones, 0.372 s
+Hilo  39:        264 iteraciones, 0.364 s
+Hilo  40:        272 iteraciones, 0.374 s
+Hilo  41:        283 iteraciones, 0.375 s
+Hilo  42:        275 iteraciones, 0.376 s
+Hilo  43:        283 iteraciones, 0.378 s
+Hilo  44:        279 iteraciones, 0.374 s
+Hilo  45:        266 iteraciones, 0.370 s
+Hilo  46:        266 iteraciones, 0.372 s
+Hilo  47:        267 iteraciones, 0.374 s
+Hilo  48:        266 iteraciones, 0.364 s
+Hilo  49:        259 iteraciones, 0.360 s
+Hilo  50:        266 iteraciones, 0.367 s
+Hilo  51:        247 iteraciones, 0.368 s
+Hilo  52:        261 iteraciones, 0.359 s
+Hilo  53:        251 iteraciones, 0.361 s
+Hilos que participaron: 18 (de 54 activos globales)
+Desbalance maximo: 5.2%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      11386 iteraciones, 3.151 s
+Hilo   1:      11607 iteraciones, 3.149 s
+Hilo   2:      11432 iteraciones, 3.158 s
+Hilo   3:      10520 iteraciones, 3.158 s
+Hilo   4:      12919 iteraciones, 3.164 s
+Hilo   5:      11115 iteraciones, 3.146 s
+Hilo   6:      11297 iteraciones, 3.086 s
+Hilo   7:      11811 iteraciones, 3.155 s
+Hilo   8:      10973 iteraciones, 3.109 s
+Hilo   9:      12367 iteraciones, 3.137 s
+Hilo  10:      11336 iteraciones, 3.106 s
+Hilo  11:      11473 iteraciones, 3.118 s
+Hilo  12:      11421 iteraciones, 3.100 s
+Hilo  13:      10998 iteraciones, 3.101 s
+Hilo  14:      10788 iteraciones, 3.108 s
+Hilo  15:      11041 iteraciones, 3.106 s
+Hilo  16:      11124 iteraciones, 3.125 s
+Hilo  17:      11308 iteraciones, 3.154 s
+Hilos que participaron: 18 (de 54 activos globales)
+Desbalance maximo: 2.5%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 19 HILOS ===
+
+============================================
+Tiempo Total Optimization: 79.3055 s
+NPV Final: 71791328.96
+1. Exchange (N1):     76.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    190787
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           109899
+Veces que llego a ProcessingOpt.Test:  67509
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.85
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  19:      63068 iteraciones, 70.996 s
+Hilo  20:      62774 iteraciones, 70.798 s
+Hilo  21:      64007 iteraciones, 72.068 s
+Hilo  22:      64860 iteraciones, 73.409 s
+Hilo  23:      61395 iteraciones, 70.008 s
+Hilo  24:      61559 iteraciones, 69.229 s
+Hilo  25:      60378 iteraciones, 69.267 s
+Hilo  26:      59481 iteraciones, 68.365 s
+Hilo  27:      57338 iteraciones, 67.587 s
+Hilo  28:      57379 iteraciones, 67.300 s
+Hilo  29:      56820 iteraciones, 67.076 s
+Hilo  30:      56782 iteraciones, 67.189 s
+Hilo  31:      57413 iteraciones, 67.169 s
+Hilo  32:      56792 iteraciones, 67.142 s
+Hilo  33:      56893 iteraciones, 67.131 s
+Hilo  34:      60837 iteraciones, 68.596 s
+Hilo  35:      58479 iteraciones, 67.637 s
+Hilo  36:      56824 iteraciones, 67.798 s
+Hilo  37:      57104 iteraciones, 71.500 s
+Hilos que participaron: 19 (de 57 activos globales)
+Desbalance maximo: 8.6%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  38:        266 iteraciones, 0.360 s
+Hilo  39:        249 iteraciones, 0.353 s
+Hilo  40:        262 iteraciones, 0.347 s
+Hilo  41:        266 iteraciones, 0.356 s
+Hilo  42:        256 iteraciones, 0.350 s
+Hilo  43:        266 iteraciones, 0.361 s
+Hilo  44:        256 iteraciones, 0.349 s
+Hilo  45:        221 iteraciones, 0.364 s
+Hilo  46:        247 iteraciones, 0.358 s
+Hilo  47:        270 iteraciones, 0.361 s
+Hilo  48:        257 iteraciones, 0.359 s
+Hilo  49:        253 iteraciones, 0.355 s
+Hilo  50:        263 iteraciones, 0.354 s
+Hilo  51:        249 iteraciones, 0.349 s
+Hilo  52:        260 iteraciones, 0.352 s
+Hilo  53:        250 iteraciones, 0.353 s
+Hilo  54:        240 iteraciones, 0.350 s
+Hilo  55:        249 iteraciones, 0.350 s
+Hilo  56:        247 iteraciones, 0.352 s
+Hilos que participaron: 19 (de 57 activos globales)
+Desbalance maximo: 4.7%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      11828 iteraciones, 2.979 s
+Hilo   1:      11152 iteraciones, 2.962 s
+Hilo   2:      11619 iteraciones, 2.988 s
+Hilo   3:      12051 iteraciones, 2.982 s
+Hilo   4:      11163 iteraciones, 2.964 s
+Hilo   5:      10546 iteraciones, 2.989 s
+Hilo   6:      10567 iteraciones, 2.961 s
+Hilo   7:      11075 iteraciones, 2.955 s
+Hilo   8:      10075 iteraciones, 2.969 s
+Hilo   9:      10624 iteraciones, 2.967 s
+Hilo  10:       9328 iteraciones, 2.974 s
+Hilo  11:      11768 iteraciones, 2.953 s
+Hilo  12:      11587 iteraciones, 2.967 s
+Hilo  13:      10521 iteraciones, 2.995 s
+Hilo  14:       9552 iteraciones, 2.983 s
+Hilo  15:      11440 iteraciones, 2.968 s
+Hilo  16:       9577 iteraciones, 2.971 s
+Hilo  17:       9976 iteraciones, 2.984 s
+Hilo  18:      10467 iteraciones, 2.961 s
+Hilos que participaron: 19 (de 57 activos globales)
+Desbalance maximo: 1.4%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 20 HILOS ===
+
+============================================
+Tiempo Total Optimization: 75.2779 s
+NPV Final: 71791328.96
+1. Exchange (N1):     72.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    189606
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           109316
+Veces que llego a ProcessingOpt.Test:  67213
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.90
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  20:      57622 iteraciones, 66.372 s
+Hilo  21:      58811 iteraciones, 66.348 s
+Hilo  22:      56419 iteraciones, 65.047 s
+Hilo  23:      58253 iteraciones, 65.512 s
+Hilo  24:      55914 iteraciones, 65.429 s
+Hilo  25:      59323 iteraciones, 67.137 s
+Hilo  26:      57622 iteraciones, 65.186 s
+Hilo  27:      58479 iteraciones, 65.761 s
+Hilo  28:      55396 iteraciones, 65.389 s
+Hilo  29:      56305 iteraciones, 65.284 s
+Hilo  30:      55391 iteraciones, 65.407 s
+Hilo  31:      57092 iteraciones, 65.092 s
+Hilo  32:      54936 iteraciones, 65.132 s
+Hilo  33:      55659 iteraciones, 65.143 s
+Hilo  34:      56695 iteraciones, 64.471 s
+Hilo  35:      56447 iteraciones, 64.630 s
+Hilo  36:      57882 iteraciones, 65.654 s
+Hilo  37:      57027 iteraciones, 64.979 s
+Hilo  38:      53528 iteraciones, 64.277 s
+Hilo  39:      51382 iteraciones, 67.809 s
+Hilos que participaron: 20 (de 60 activos globales)
+Desbalance maximo: 5.2%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  40:        232 iteraciones, 0.323 s
+Hilo  41:        252 iteraciones, 0.342 s
+Hilo  42:        254 iteraciones, 0.343 s
+Hilo  43:        260 iteraciones, 0.341 s
+Hilo  44:        249 iteraciones, 0.345 s
+Hilo  45:        254 iteraciones, 0.338 s
+Hilo  46:        250 iteraciones, 0.341 s
+Hilo  47:        248 iteraciones, 0.339 s
+Hilo  48:        224 iteraciones, 0.327 s
+Hilo  49:        238 iteraciones, 0.335 s
+Hilo  50:        242 iteraciones, 0.340 s
+Hilo  51:        237 iteraciones, 0.333 s
+Hilo  52:        246 iteraciones, 0.339 s
+Hilo  53:        246 iteraciones, 0.336 s
+Hilo  54:        260 iteraciones, 0.338 s
+Hilo  55:        245 iteraciones, 0.335 s
+Hilo  56:        242 iteraciones, 0.330 s
+Hilo  57:        230 iteraciones, 0.325 s
+Hilo  58:        226 iteraciones, 0.321 s
+Hilo  59:        192 iteraciones, 0.335 s
+Hilos que participaron: 20 (de 60 activos globales)
+Desbalance maximo: 6.9%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      10831 iteraciones, 2.843 s
+Hilo   1:      10088 iteraciones, 2.830 s
+Hilo   2:      10514 iteraciones, 2.861 s
+Hilo   3:      11113 iteraciones, 2.836 s
+Hilo   4:       9457 iteraciones, 2.823 s
+Hilo   5:      11468 iteraciones, 2.839 s
+Hilo   6:      11184 iteraciones, 2.856 s
+Hilo   7:      11027 iteraciones, 2.842 s
+Hilo   8:       9421 iteraciones, 2.813 s
+Hilo   9:      10528 iteraciones, 2.859 s
+Hilo  10:      10981 iteraciones, 2.844 s
+Hilo  11:      10191 iteraciones, 2.817 s
+Hilo  12:       9095 iteraciones, 2.855 s
+Hilo  13:       9862 iteraciones, 2.821 s
+Hilo  14:       9736 iteraciones, 2.835 s
+Hilo  15:      10251 iteraciones, 2.829 s
+Hilo  16:      10012 iteraciones, 2.831 s
+Hilo  17:       9283 iteraciones, 2.793 s
+Hilo  18:       9916 iteraciones, 2.810 s
+Hilo  19:       9958 iteraciones, 2.807 s
+Hilos que participaron: 20 (de 60 activos globales)
+Desbalance maximo: 2.4%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 21 HILOS ===
+
+============================================
+Tiempo Total Optimization: 70.597 s
+NPV Final: 71791328.96
+1. Exchange (N1):     68.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    189345
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           109327
+Veces que llego a ProcessingOpt.Test:  66905
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.90
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  21:      56053 iteraciones, 62.696 s
+Hilo  22:      54467 iteraciones, 62.284 s
+Hilo  23:      56197 iteraciones, 62.906 s
+Hilo  24:      54114 iteraciones, 61.339 s
+Hilo  25:      55145 iteraciones, 62.486 s
+Hilo  26:      55703 iteraciones, 62.574 s
+Hilo  27:      56100 iteraciones, 63.238 s
+Hilo  28:      54053 iteraciones, 63.423 s
+Hilo  29:      53543 iteraciones, 62.433 s
+Hilo  30:      52799 iteraciones, 61.357 s
+Hilo  31:      54141 iteraciones, 63.304 s
+Hilo  32:      52503 iteraciones, 62.912 s
+Hilo  33:      54016 iteraciones, 63.377 s
+Hilo  34:      53366 iteraciones, 62.942 s
+Hilo  35:      52752 iteraciones, 63.153 s
+Hilo  36:      53933 iteraciones, 62.759 s
+Hilo  37:      54270 iteraciones, 63.422 s
+Hilo  38:      52227 iteraciones, 62.492 s
+Hilo  39:      52657 iteraciones, 63.047 s
+Hilo  40:      52535 iteraciones, 62.317 s
+Hilo  41:      49609 iteraciones, 60.846 s
+Hilos que participaron: 21 (de 63 activos globales)
+Desbalance maximo: 4.1%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  42:        236 iteraciones, 0.316 s
+Hilo  43:        236 iteraciones, 0.323 s
+Hilo  44:        242 iteraciones, 0.328 s
+Hilo  45:        232 iteraciones, 0.324 s
+Hilo  46:        234 iteraciones, 0.328 s
+Hilo  47:        229 iteraciones, 0.322 s
+Hilo  48:        245 iteraciones, 0.325 s
+Hilo  49:        238 iteraciones, 0.326 s
+Hilo  50:        236 iteraciones, 0.328 s
+Hilo  51:        232 iteraciones, 0.321 s
+Hilo  52:        224 iteraciones, 0.317 s
+Hilo  53:        217 iteraciones, 0.311 s
+Hilo  54:        234 iteraciones, 0.320 s
+Hilo  55:        239 iteraciones, 0.314 s
+Hilo  56:        236 iteraciones, 0.324 s
+Hilo  57:        225 iteraciones, 0.316 s
+Hilo  58:        237 iteraciones, 0.323 s
+Hilo  59:        224 iteraciones, 0.316 s
+Hilo  60:        221 iteraciones, 0.314 s
+Hilo  61:        220 iteraciones, 0.312 s
+Hilo  62:        190 iteraciones, 0.331 s
+Hilos que participaron: 21 (de 63 activos globales)
+Desbalance maximo: 6.2%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      10369 iteraciones, 2.729 s
+Hilo   1:      10657 iteraciones, 2.741 s
+Hilo   2:      10661 iteraciones, 2.737 s
+Hilo   3:       9921 iteraciones, 2.731 s
+Hilo   4:       9428 iteraciones, 2.726 s
+Hilo   5:      10418 iteraciones, 2.734 s
+Hilo   6:       8681 iteraciones, 2.738 s
+Hilo   7:      10200 iteraciones, 2.726 s
+Hilo   8:       9344 iteraciones, 2.709 s
+Hilo   9:       9331 iteraciones, 2.715 s
+Hilo  10:       9348 iteraciones, 2.718 s
+Hilo  11:       9467 iteraciones, 2.719 s
+Hilo  12:       8702 iteraciones, 2.702 s
+Hilo  13:      10104 iteraciones, 2.699 s
+Hilo  14:       8971 iteraciones, 2.702 s
+Hilo  15:       9758 iteraciones, 2.700 s
+Hilo  16:      10489 iteraciones, 2.694 s
+Hilo  17:      10173 iteraciones, 2.703 s
+Hilo  18:       9539 iteraciones, 2.689 s
+Hilo  19:      10201 iteraciones, 2.691 s
+Hilo  20:       9154 iteraciones, 2.697 s
+Hilos que participaron: 21 (de 63 activos globales)
+Desbalance maximo: 1.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 22 HILOS ===
+
+============================================
+Tiempo Total Optimization: 67.2791 s
+NPV Final: 71791328.96
+1. Exchange (N1):     64.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 4.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    189073
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           109104
+Veces que llego a ProcessingOpt.Test:  66866
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.89
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  22:      54093 iteraciones, 60.739 s
+Hilo  23:      54113 iteraciones, 60.540 s
+Hilo  24:      54128 iteraciones, 60.735 s
+Hilo  25:      54095 iteraciones, 60.549 s
+Hilo  26:      53320 iteraciones, 61.109 s
+Hilo  27:      54126 iteraciones, 61.130 s
+Hilo  28:      53914 iteraciones, 61.243 s
+Hilo  29:      52592 iteraciones, 62.402 s
+Hilo  30:      52608 iteraciones, 62.455 s
+Hilo  31:      52636 iteraciones, 62.441 s
+Hilo  32:      53669 iteraciones, 61.683 s
+Hilo  33:      52295 iteraciones, 62.130 s
+Hilo  34:      52595 iteraciones, 62.423 s
+Hilo  35:      51101 iteraciones, 61.580 s
+Hilo  36:      49505 iteraciones, 59.170 s
+Hilo  37:      48980 iteraciones, 58.185 s
+Hilo  38:      48433 iteraciones, 57.490 s
+Hilo  39:      47002 iteraciones, 55.103 s
+Hilo  40:      47938 iteraciones, 56.551 s
+Hilo  41:      47446 iteraciones, 55.866 s
+Hilo  42:      50198 iteraciones, 60.198 s
+Hilo  43:      45396 iteraciones, 55.733 s
+Hilos que participaron: 22 (de 66 activos globales)
+Desbalance maximo: 11.8%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  44:        222 iteraciones, 0.311 s
+Hilo  45:        220 iteraciones, 0.310 s
+Hilo  46:        228 iteraciones, 0.302 s
+Hilo  47:        223 iteraciones, 0.307 s
+Hilo  48:        219 iteraciones, 0.307 s
+Hilo  49:        228 iteraciones, 0.313 s
+Hilo  50:        222 iteraciones, 0.305 s
+Hilo  51:        223 iteraciones, 0.305 s
+Hilo  52:        232 iteraciones, 0.312 s
+Hilo  53:        229 iteraciones, 0.313 s
+Hilo  54:        225 iteraciones, 0.306 s
+Hilo  55:        227 iteraciones, 0.311 s
+Hilo  56:        220 iteraciones, 0.309 s
+Hilo  57:        230 iteraciones, 0.312 s
+Hilo  58:        213 iteraciones, 0.301 s
+Hilo  59:        215 iteraciones, 0.307 s
+Hilo  60:        210 iteraciones, 0.296 s
+Hilo  61:        204 iteraciones, 0.299 s
+Hilo  62:        215 iteraciones, 0.300 s
+Hilo  63:        219 iteraciones, 0.306 s
+Hilo  64:        219 iteraciones, 0.300 s
+Hilo  65:        184 iteraciones, 0.305 s
+Hilos que participaron: 22 (de 66 activos globales)
+Desbalance maximo: 5.6%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:      10214 iteraciones, 2.611 s
+Hilo   1:       8567 iteraciones, 2.579 s
+Hilo   2:       9567 iteraciones, 2.596 s
+Hilo   3:       9352 iteraciones, 2.589 s
+Hilo   4:      10536 iteraciones, 2.600 s
+Hilo   5:      10181 iteraciones, 2.611 s
+Hilo   6:       9961 iteraciones, 2.605 s
+Hilo   7:       8070 iteraciones, 2.619 s
+Hilo   8:       8813 iteraciones, 2.569 s
+Hilo   9:       9241 iteraciones, 2.594 s
+Hilo  10:       8486 iteraciones, 2.587 s
+Hilo  11:       9259 iteraciones, 2.568 s
+Hilo  12:       9525 iteraciones, 2.592 s
+Hilo  13:       8869 iteraciones, 2.572 s
+Hilo  14:       9503 iteraciones, 2.597 s
+Hilo  15:       9560 iteraciones, 2.592 s
+Hilo  16:       9492 iteraciones, 2.589 s
+Hilo  17:       9379 iteraciones, 2.594 s
+Hilo  18:       9025 iteraciones, 2.616 s
+Hilo  19:       8503 iteraciones, 2.575 s
+Hilo  20:       8944 iteraciones, 2.573 s
+Hilo  21:       9869 iteraciones, 2.573 s
+Hilos que participaron: 22 (de 66 activos globales)
+Desbalance maximo: 1.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 23 HILOS ===
+
+============================================
+Tiempo Total Optimization: 65.4311 s
+NPV Final: 71791328.96
+1. Exchange (N1):     63.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    186815
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           106976
+Veces que llego a ProcessingOpt.Test:  66538
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.97
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  23:      52121 iteraciones, 59.498 s
+Hilo  24:      52673 iteraciones, 59.805 s
+Hilo  25:      50821 iteraciones, 58.763 s
+Hilo  26:      52470 iteraciones, 59.750 s
+Hilo  27:      52620 iteraciones, 60.052 s
+Hilo  28:      51277 iteraciones, 59.867 s
+Hilo  29:      52651 iteraciones, 60.190 s
+Hilo  30:      51474 iteraciones, 59.640 s
+Hilo  31:      51202 iteraciones, 60.098 s
+Hilo  32:      52516 iteraciones, 60.150 s
+Hilo  33:      52116 iteraciones, 59.995 s
+Hilo  34:      50665 iteraciones, 59.419 s
+Hilo  35:      50379 iteraciones, 58.523 s
+Hilo  36:      50279 iteraciones, 58.942 s
+Hilo  37:      45731 iteraciones, 54.006 s
+Hilo  38:      46023 iteraciones, 54.231 s
+Hilo  39:      45478 iteraciones, 53.722 s
+Hilo  40:      45291 iteraciones, 53.426 s
+Hilo  41:      45472 iteraciones, 53.706 s
+Hilo  42:      45444 iteraciones, 53.627 s
+Hilo  43:      44229 iteraciones, 51.861 s
+Hilo  44:      45901 iteraciones, 53.591 s
+Hilo  45:      43350 iteraciones, 54.798 s
+Hilos que participaron: 23 (de 69 activos globales)
+Desbalance maximo: 13.8%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  46:        195 iteraciones, 0.281 s
+Hilo  47:        210 iteraciones, 0.298 s
+Hilo  48:        213 iteraciones, 0.298 s
+Hilo  49:        215 iteraciones, 0.299 s
+Hilo  50:        232 iteraciones, 0.298 s
+Hilo  51:        214 iteraciones, 0.299 s
+Hilo  52:        218 iteraciones, 0.293 s
+Hilo  53:        217 iteraciones, 0.298 s
+Hilo  54:        229 iteraciones, 0.304 s
+Hilo  55:        224 iteraciones, 0.298 s
+Hilo  56:        226 iteraciones, 0.299 s
+Hilo  57:        224 iteraciones, 0.296 s
+Hilo  58:        221 iteraciones, 0.297 s
+Hilo  59:        217 iteraciones, 0.298 s
+Hilo  60:        214 iteraciones, 0.293 s
+Hilo  61:        196 iteraciones, 0.287 s
+Hilo  62:        201 iteraciones, 0.283 s
+Hilo  63:        201 iteraciones, 0.287 s
+Hilo  64:        198 iteraciones, 0.283 s
+Hilo  65:        202 iteraciones, 0.287 s
+Hilo  66:        198 iteraciones, 0.288 s
+Hilo  67:        192 iteraciones, 0.276 s
+Hilo  68:        170 iteraciones, 0.297 s
+Hilos que participaron: 23 (de 69 activos globales)
+Desbalance maximo: 9.1%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       9619 iteraciones, 2.528 s
+Hilo   1:       8879 iteraciones, 2.524 s
+Hilo   2:       9526 iteraciones, 2.520 s
+Hilo   3:       9006 iteraciones, 2.522 s
+Hilo   4:       9447 iteraciones, 2.532 s
+Hilo   5:       7601 iteraciones, 2.526 s
+Hilo   6:       8901 iteraciones, 2.510 s
+Hilo   7:       9587 iteraciones, 2.523 s
+Hilo   8:       8963 iteraciones, 2.513 s
+Hilo   9:       9654 iteraciones, 2.489 s
+Hilo  10:       8555 iteraciones, 2.496 s
+Hilo  11:       8667 iteraciones, 2.458 s
+Hilo  12:       8903 iteraciones, 2.495 s
+Hilo  13:       8590 iteraciones, 2.487 s
+Hilo  14:       8762 iteraciones, 2.519 s
+Hilo  15:       8121 iteraciones, 2.515 s
+Hilo  16:       9089 iteraciones, 2.509 s
+Hilo  17:       8229 iteraciones, 2.490 s
+Hilo  18:       8610 iteraciones, 2.478 s
+Hilo  19:       8881 iteraciones, 2.490 s
+Hilo  20:       9240 iteraciones, 2.530 s
+Hilo  21:       8623 iteraciones, 2.518 s
+Hilo  22:       9463 iteraciones, 2.526 s
+Hilos que participaron: 23 (de 69 activos globales)
+Desbalance maximo: 2.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 24 HILOS ===
+
+============================================
+Tiempo Total Optimization: 64.2474 s
+NPV Final: 71791328.96
+1. Exchange (N1):     62.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    186463
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           106592
+Veces que llego a ProcessingOpt.Test:  66855
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.98
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  24:      51173 iteraciones, 58.724 s
+Hilo  25:      51230 iteraciones, 58.713 s
+Hilo  26:      45021 iteraciones, 52.663 s
+Hilo  27:      51209 iteraciones, 58.770 s
+Hilo  28:      51112 iteraciones, 58.733 s
+Hilo  29:      51311 iteraciones, 58.737 s
+Hilo  30:      47875 iteraciones, 55.962 s
+Hilo  31:      50250 iteraciones, 58.391 s
+Hilo  32:      49470 iteraciones, 59.109 s
+Hilo  33:      48368 iteraciones, 57.381 s
+Hilo  34:      44503 iteraciones, 51.725 s
+Hilo  35:      46996 iteraciones, 55.166 s
+Hilo  36:      49166 iteraciones, 57.216 s
+Hilo  37:      49120 iteraciones, 56.838 s
+Hilo  38:      44441 iteraciones, 52.072 s
+Hilo  39:      43930 iteraciones, 51.521 s
+Hilo  40:      43900 iteraciones, 51.505 s
+Hilo  41:      42979 iteraciones, 50.463 s
+Hilo  42:      42870 iteraciones, 50.424 s
+Hilo  43:      49571 iteraciones, 57.715 s
+Hilo  44:      43818 iteraciones, 51.399 s
+Hilo  45:      43473 iteraciones, 51.071 s
+Hilo  46:      47272 iteraciones, 55.967 s
+Hilo  47:      41125 iteraciones, 53.565 s
+Hilos que participaron: 24 (de 72 activos globales)
+Desbalance maximo: 14.7%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  48:        212 iteraciones, 0.286 s
+Hilo  49:        212 iteraciones, 0.286 s
+Hilo  50:        212 iteraciones, 0.291 s
+Hilo  51:        218 iteraciones, 0.295 s
+Hilo  52:        198 iteraciones, 0.284 s
+Hilo  53:        222 iteraciones, 0.286 s
+Hilo  54:        223 iteraciones, 0.291 s
+Hilo  55:        220 iteraciones, 0.291 s
+Hilo  56:        209 iteraciones, 0.283 s
+Hilo  57:        223 iteraciones, 0.289 s
+Hilo  58:        213 iteraciones, 0.292 s
+Hilo  59:        204 iteraciones, 0.285 s
+Hilo  60:        194 iteraciones, 0.279 s
+Hilo  61:        205 iteraciones, 0.279 s
+Hilo  62:        208 iteraciones, 0.283 s
+Hilo  63:        184 iteraciones, 0.268 s
+Hilo  64:        182 iteraciones, 0.273 s
+Hilo  65:        194 iteraciones, 0.275 s
+Hilo  66:        181 iteraciones, 0.268 s
+Hilo  67:        197 iteraciones, 0.278 s
+Hilo  68:        182 iteraciones, 0.266 s
+Hilo  69:        184 iteraciones, 0.268 s
+Hilo  70:        181 iteraciones, 0.266 s
+Hilo  71:        169 iteraciones, 0.292 s
+Hilos que participaron: 24 (de 72 activos globales)
+Desbalance maximo: 10.0%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       8843 iteraciones, 2.416 s
+Hilo   1:       9295 iteraciones, 2.417 s
+Hilo   2:       7759 iteraciones, 2.404 s
+Hilo   3:       8367 iteraciones, 2.383 s
+Hilo   4:       8442 iteraciones, 2.376 s
+Hilo   5:       8149 iteraciones, 2.402 s
+Hilo   6:       8957 iteraciones, 2.407 s
+Hilo   7:       8510 iteraciones, 2.357 s
+Hilo   8:       9261 iteraciones, 2.410 s
+Hilo   9:       8477 iteraciones, 2.403 s
+Hilo  10:       8468 iteraciones, 2.384 s
+Hilo  11:       7881 iteraciones, 2.381 s
+Hilo  12:       8535 iteraciones, 2.384 s
+Hilo  13:       8575 iteraciones, 2.346 s
+Hilo  14:       8343 iteraciones, 2.355 s
+Hilo  15:       8722 iteraciones, 2.368 s
+Hilo  16:       8300 iteraciones, 2.357 s
+Hilo  17:       8288 iteraciones, 2.354 s
+Hilo  18:       7770 iteraciones, 2.404 s
+Hilo  19:       9108 iteraciones, 2.369 s
+Hilo  20:       8495 iteraciones, 2.410 s
+Hilo  21:       8712 iteraciones, 2.400 s
+Hilo  22:       9042 iteraciones, 2.332 s
+Hilo  23:       8617 iteraciones, 2.360 s
+Hilos que participaron: 24 (de 72 activos globales)
+Desbalance maximo: 3.5%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 25 HILOS ===
+
+============================================
+Tiempo Total Optimization: 62.6386 s
+NPV Final: 71791328.96
+1. Exchange (N1):     60.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    186943
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           107454
+Veces que llego a ProcessingOpt.Test:  66941
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.97
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  25:      44865 iteraciones, 52.245 s
+Hilo  26:      48643 iteraciones, 56.571 s
+Hilo  27:      46534 iteraciones, 54.124 s
+Hilo  28:      46272 iteraciones, 53.814 s
+Hilo  29:      48449 iteraciones, 56.499 s
+Hilo  30:      49664 iteraciones, 57.552 s
+Hilo  31:      45755 iteraciones, 53.133 s
+Hilo  32:      49425 iteraciones, 57.363 s
+Hilo  33:      42665 iteraciones, 50.014 s
+Hilo  34:      46550 iteraciones, 54.527 s
+Hilo  35:      42498 iteraciones, 49.895 s
+Hilo  36:      42264 iteraciones, 49.656 s
+Hilo  37:      43275 iteraciones, 50.411 s
+Hilo  38:      42023 iteraciones, 49.511 s
+Hilo  39:      48883 iteraciones, 56.933 s
+Hilo  40:      41732 iteraciones, 49.337 s
+Hilo  41:      47740 iteraciones, 55.733 s
+Hilo  42:      44434 iteraciones, 51.978 s
+Hilo  43:      45509 iteraciones, 53.266 s
+Hilo  44:      42735 iteraciones, 49.623 s
+Hilo  45:      44184 iteraciones, 51.583 s
+Hilo  46:      43895 iteraciones, 51.123 s
+Hilo  47:      42729 iteraciones, 50.052 s
+Hilo  48:      48055 iteraciones, 55.795 s
+Hilo  49:      41405 iteraciones, 53.932 s
+Hilos que participaron: 25 (de 75 activos globales)
+Desbalance maximo: 14.3%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  50:        201 iteraciones, 0.279 s
+Hilo  51:        208 iteraciones, 0.275 s
+Hilo  52:        178 iteraciones, 0.264 s
+Hilo  53:        218 iteraciones, 0.278 s
+Hilo  54:        217 iteraciones, 0.284 s
+Hilo  55:        221 iteraciones, 0.281 s
+Hilo  56:        211 iteraciones, 0.277 s
+Hilo  57:        211 iteraciones, 0.273 s
+Hilo  58:        186 iteraciones, 0.264 s
+Hilo  59:        182 iteraciones, 0.266 s
+Hilo  60:        202 iteraciones, 0.277 s
+Hilo  61:        192 iteraciones, 0.271 s
+Hilo  62:        194 iteraciones, 0.269 s
+Hilo  63:        198 iteraciones, 0.269 s
+Hilo  64:        177 iteraciones, 0.263 s
+Hilo  65:        190 iteraciones, 0.267 s
+Hilo  66:        188 iteraciones, 0.266 s
+Hilo  67:        178 iteraciones, 0.261 s
+Hilo  68:        196 iteraciones, 0.271 s
+Hilo  69:        196 iteraciones, 0.266 s
+Hilo  70:        178 iteraciones, 0.261 s
+Hilo  71:        182 iteraciones, 0.263 s
+Hilo  72:        183 iteraciones, 0.265 s
+Hilo  73:        186 iteraciones, 0.266 s
+Hilo  74:        154 iteraciones, 0.280 s
+Hilos que participaron: 25 (de 75 activos globales)
+Desbalance maximo: 8.0%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       9626 iteraciones, 2.295 s
+Hilo   1:       8462 iteraciones, 2.300 s
+Hilo   2:       8402 iteraciones, 2.303 s
+Hilo   3:       8328 iteraciones, 2.299 s
+Hilo   4:       8207 iteraciones, 2.307 s
+Hilo   5:       8447 iteraciones, 2.307 s
+Hilo   6:       8180 iteraciones, 2.263 s
+Hilo   7:       7525 iteraciones, 2.245 s
+Hilo   8:       8288 iteraciones, 2.272 s
+Hilo   9:       7899 iteraciones, 2.261 s
+Hilo  10:       7841 iteraciones, 2.259 s
+Hilo  11:       7482 iteraciones, 2.259 s
+Hilo  12:       8036 iteraciones, 2.280 s
+Hilo  13:       8404 iteraciones, 2.244 s
+Hilo  14:       7511 iteraciones, 2.266 s
+Hilo  15:       8701 iteraciones, 2.286 s
+Hilo  16:       8835 iteraciones, 2.264 s
+Hilo  17:       8515 iteraciones, 2.297 s
+Hilo  18:       8623 iteraciones, 2.274 s
+Hilo  19:       9797 iteraciones, 2.291 s
+Hilo  20:       7276 iteraciones, 2.272 s
+Hilo  21:       7174 iteraciones, 2.274 s
+Hilo  22:       7910 iteraciones, 2.297 s
+Hilo  23:       8012 iteraciones, 2.294 s
+Hilo  24:       7435 iteraciones, 2.275 s
+Hilos que participaron: 25 (de 75 activos globales)
+Desbalance maximo: 2.7%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 26 HILOS ===
+
+============================================
+Tiempo Total Optimization: 61.1371 s
+NPV Final: 71791328.96
+1. Exchange (N1):     57.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 5.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    185957
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           106704
+Veces que llego a ProcessingOpt.Test:  66607
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 9.99
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  26:      48038 iteraciones, 55.735 s
+Hilo  27:      45345 iteraciones, 52.550 s
+Hilo  28:      45049 iteraciones, 52.565 s
+Hilo  29:      47908 iteraciones, 55.509 s
+Hilo  30:      45175 iteraciones, 52.133 s
+Hilo  31:      46093 iteraciones, 53.667 s
+Hilo  32:      47493 iteraciones, 55.039 s
+Hilo  33:      46705 iteraciones, 54.062 s
+Hilo  34:      43010 iteraciones, 50.488 s
+Hilo  35:      41689 iteraciones, 49.629 s
+Hilo  36:      47838 iteraciones, 55.418 s
+Hilo  37:      41483 iteraciones, 48.557 s
+Hilo  38:      42045 iteraciones, 49.235 s
+Hilo  39:      41725 iteraciones, 48.842 s
+Hilo  40:      41992 iteraciones, 49.176 s
+Hilo  41:      41552 iteraciones, 48.675 s
+Hilo  42:      44234 iteraciones, 52.053 s
+Hilo  43:      41466 iteraciones, 49.196 s
+Hilo  44:      42128 iteraciones, 49.787 s
+Hilo  45:      41470 iteraciones, 49.252 s
+Hilo  46:      41436 iteraciones, 49.271 s
+Hilo  47:      41677 iteraciones, 49.032 s
+Hilo  48:      41952 iteraciones, 49.213 s
+Hilo  49:      41479 iteraciones, 49.231 s
+Hilo  50:      41656 iteraciones, 49.139 s
+Hilo  51:      39545 iteraciones, 52.669 s
+Hilos que participaron: 26 (de 78 activos globales)
+Desbalance maximo: 12.9%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  52:        183 iteraciones, 0.266 s
+Hilo  53:        211 iteraciones, 0.270 s
+Hilo  54:        195 iteraciones, 0.265 s
+Hilo  55:        210 iteraciones, 0.270 s
+Hilo  56:        210 iteraciones, 0.270 s
+Hilo  57:        192 iteraciones, 0.258 s
+Hilo  58:        186 iteraciones, 0.267 s
+Hilo  59:        183 iteraciones, 0.259 s
+Hilo  60:        192 iteraciones, 0.265 s
+Hilo  61:        196 iteraciones, 0.263 s
+Hilo  62:        185 iteraciones, 0.263 s
+Hilo  63:        188 iteraciones, 0.264 s
+Hilo  64:        194 iteraciones, 0.266 s
+Hilo  65:        180 iteraciones, 0.258 s
+Hilo  66:        172 iteraciones, 0.254 s
+Hilo  67:        184 iteraciones, 0.255 s
+Hilo  68:        185 iteraciones, 0.259 s
+Hilo  69:        176 iteraciones, 0.256 s
+Hilo  70:        195 iteraciones, 0.261 s
+Hilo  71:        176 iteraciones, 0.261 s
+Hilo  72:        176 iteraciones, 0.260 s
+Hilo  73:        196 iteraciones, 0.263 s
+Hilo  74:        174 iteraciones, 0.257 s
+Hilo  75:        179 iteraciones, 0.252 s
+Hilo  76:        163 iteraciones, 0.246 s
+Hilo  77:        146 iteraciones, 0.263 s
+Hilos que participaron: 26 (de 78 activos globales)
+Desbalance maximo: 9.0%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       8148 iteraciones, 2.241 s
+Hilo   1:       8334 iteraciones, 2.234 s
+Hilo   2:       7159 iteraciones, 2.223 s
+Hilo   3:       8852 iteraciones, 2.224 s
+Hilo   4:       8604 iteraciones, 2.228 s
+Hilo   5:       8596 iteraciones, 2.236 s
+Hilo   6:       9098 iteraciones, 2.233 s
+Hilo   7:       7984 iteraciones, 2.240 s
+Hilo   8:       7967 iteraciones, 2.183 s
+Hilo   9:       8070 iteraciones, 2.181 s
+Hilo  10:       8233 iteraciones, 2.223 s
+Hilo  11:       8627 iteraciones, 2.179 s
+Hilo  12:       7698 iteraciones, 2.180 s
+Hilo  13:       8490 iteraciones, 2.184 s
+Hilo  14:       8926 iteraciones, 2.190 s
+Hilo  15:       6914 iteraciones, 2.199 s
+Hilo  16:       6972 iteraciones, 2.194 s
+Hilo  17:       7553 iteraciones, 2.190 s
+Hilo  18:       7696 iteraciones, 2.210 s
+Hilo  19:       7393 iteraciones, 2.197 s
+Hilo  20:       7585 iteraciones, 2.192 s
+Hilo  21:       7840 iteraciones, 2.204 s
+Hilo  22:       6915 iteraciones, 2.223 s
+Hilo  23:       7034 iteraciones, 2.219 s
+Hilo  24:       7127 iteraciones, 2.209 s
+Hilo  25:       7101 iteraciones, 2.203 s
+Hilos que participaron: 26 (de 78 activos globales)
+Desbalance maximo: 2.7%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 27 HILOS ===
+
+============================================
+Tiempo Total Optimization: 59.6814 s
+NPV Final: 71791328.96
+1. Exchange (N1):     58.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    184559
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           105331
+Veces que llego a ProcessingOpt.Test:  66395
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.04
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  27:      47862 iteraciones, 55.239 s
+Hilo  28:      47493 iteraciones, 54.803 s
+Hilo  29:      45901 iteraciones, 52.866 s
+Hilo  30:      46203 iteraciones, 52.871 s
+Hilo  31:      42047 iteraciones, 49.423 s
+Hilo  32:      43561 iteraciones, 49.501 s
+Hilo  33:      43079 iteraciones, 49.309 s
+Hilo  34:      40745 iteraciones, 47.845 s
+Hilo  35:      45635 iteraciones, 53.070 s
+Hilo  36:      40721 iteraciones, 47.837 s
+Hilo  37:      40011 iteraciones, 47.654 s
+Hilo  38:      40787 iteraciones, 48.051 s
+Hilo  39:      40374 iteraciones, 47.657 s
+Hilo  40:      40003 iteraciones, 47.405 s
+Hilo  41:      40418 iteraciones, 47.726 s
+Hilo  42:      44980 iteraciones, 52.211 s
+Hilo  43:      40443 iteraciones, 47.760 s
+Hilo  44:      40519 iteraciones, 47.830 s
+Hilo  45:      40063 iteraciones, 48.110 s
+Hilo  46:      40072 iteraciones, 48.145 s
+Hilo  47:      40016 iteraciones, 47.969 s
+Hilo  48:      40100 iteraciones, 48.142 s
+Hilo  49:      40057 iteraciones, 48.201 s
+Hilo  50:      39939 iteraciones, 48.087 s
+Hilo  51:      40078 iteraciones, 48.174 s
+Hilo  52:      40797 iteraciones, 47.971 s
+Hilo  53:      38279 iteraciones, 51.563 s
+Hilos que participaron: 27 (de 81 activos globales)
+Desbalance maximo: 14.2%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  54:        201 iteraciones, 0.255 s
+Hilo  55:        207 iteraciones, 0.261 s
+Hilo  56:        200 iteraciones, 0.258 s
+Hilo  57:        201 iteraciones, 0.252 s
+Hilo  58:        194 iteraciones, 0.253 s
+Hilo  59:        202 iteraciones, 0.257 s
+Hilo  60:        202 iteraciones, 0.255 s
+Hilo  61:        198 iteraciones, 0.253 s
+Hilo  62:        174 iteraciones, 0.258 s
+Hilo  63:        167 iteraciones, 0.253 s
+Hilo  64:        181 iteraciones, 0.255 s
+Hilo  65:        163 iteraciones, 0.247 s
+Hilo  66:        182 iteraciones, 0.259 s
+Hilo  67:        162 iteraciones, 0.248 s
+Hilo  68:        171 iteraciones, 0.249 s
+Hilo  69:        162 iteraciones, 0.246 s
+Hilo  70:        161 iteraciones, 0.241 s
+Hilo  71:        186 iteraciones, 0.258 s
+Hilo  72:        172 iteraciones, 0.258 s
+Hilo  73:        176 iteraciones, 0.252 s
+Hilo  74:        169 iteraciones, 0.249 s
+Hilo  75:        170 iteraciones, 0.255 s
+Hilo  76:        173 iteraciones, 0.251 s
+Hilo  77:        165 iteraciones, 0.249 s
+Hilo  78:        170 iteraciones, 0.245 s
+Hilo  79:        172 iteraciones, 0.257 s
+Hilo  80:        146 iteraciones, 0.254 s
+Hilos que participaron: 27 (de 81 activos globales)
+Desbalance maximo: 7.6%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       6239 iteraciones, 2.181 s
+Hilo   1:       8817 iteraciones, 2.175 s
+Hilo   2:       8716 iteraciones, 2.124 s
+Hilo   3:       8054 iteraciones, 2.162 s
+Hilo   4:       8650 iteraciones, 2.173 s
+Hilo   5:       8378 iteraciones, 2.188 s
+Hilo   6:       8699 iteraciones, 2.161 s
+Hilo   7:       7903 iteraciones, 2.174 s
+Hilo   8:       7560 iteraciones, 2.150 s
+Hilo   9:       7461 iteraciones, 2.139 s
+Hilo  10:       7106 iteraciones, 2.152 s
+Hilo  11:       6645 iteraciones, 2.147 s
+Hilo  12:       7033 iteraciones, 2.158 s
+Hilo  13:       7100 iteraciones, 2.165 s
+Hilo  14:       7230 iteraciones, 2.155 s
+Hilo  15:       8159 iteraciones, 2.125 s
+Hilo  16:       7230 iteraciones, 2.131 s
+Hilo  17:       8120 iteraciones, 2.128 s
+Hilo  18:       7164 iteraciones, 2.131 s
+Hilo  19:       6790 iteraciones, 2.166 s
+Hilo  20:       7228 iteraciones, 2.170 s
+Hilo  21:       6708 iteraciones, 2.148 s
+Hilo  22:       7912 iteraciones, 2.143 s
+Hilo  23:       7308 iteraciones, 2.142 s
+Hilo  24:       7144 iteraciones, 2.137 s
+Hilo  25:       8199 iteraciones, 2.124 s
+Hilo  26:       7363 iteraciones, 2.159 s
+Hilos que participaron: 27 (de 81 activos globales)
+Desbalance maximo: 2.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 28 HILOS ===
+
+============================================
+Tiempo Total Optimization: 57.2184 s
+NPV Final: 71791328.96
+1. Exchange (N1):     55.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 3.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    184772
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           105340
+Veces que llego a ProcessingOpt.Test:  66423
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.03
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  28:      39246 iteraciones, 47.071 s
+Hilo  29:      44990 iteraciones, 51.525 s
+Hilo  30:      42978 iteraciones, 49.460 s
+Hilo  31:      44446 iteraciones, 50.670 s
+Hilo  32:      42125 iteraciones, 48.977 s
+Hilo  33:      43393 iteraciones, 49.222 s
+Hilo  34:      39463 iteraciones, 47.084 s
+Hilo  35:      39895 iteraciones, 47.303 s
+Hilo  36:      39375 iteraciones, 46.818 s
+Hilo  37:      39860 iteraciones, 47.241 s
+Hilo  38:      39518 iteraciones, 46.890 s
+Hilo  39:      39729 iteraciones, 47.125 s
+Hilo  40:      39569 iteraciones, 46.936 s
+Hilo  41:      42933 iteraciones, 49.614 s
+Hilo  42:      40990 iteraciones, 47.428 s
+Hilo  43:      39400 iteraciones, 46.948 s
+Hilo  44:      41636 iteraciones, 48.295 s
+Hilo  45:      39146 iteraciones, 47.176 s
+Hilo  46:      39477 iteraciones, 47.043 s
+Hilo  47:      38819 iteraciones, 46.847 s
+Hilo  48:      38791 iteraciones, 46.843 s
+Hilo  49:      40531 iteraciones, 46.520 s
+Hilo  50:      38356 iteraciones, 46.368 s
+Hilo  51:      39614 iteraciones, 47.049 s
+Hilo  52:      39079 iteraciones, 47.111 s
+Hilo  53:      39932 iteraciones, 47.290 s
+Hilo  54:      38840 iteraciones, 46.963 s
+Hilo  55:      38052 iteraciones, 47.695 s
+Hilos que participaron: 28 (de 84 activos globales)
+Desbalance maximo: 10.0%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  56:        186 iteraciones, 0.248 s
+Hilo  57:        200 iteraciones, 0.250 s
+Hilo  58:        196 iteraciones, 0.250 s
+Hilo  59:        192 iteraciones, 0.250 s
+Hilo  60:        185 iteraciones, 0.250 s
+Hilo  61:        193 iteraciones, 0.249 s
+Hilo  62:        187 iteraciones, 0.246 s
+Hilo  63:        158 iteraciones, 0.234 s
+Hilo  64:        150 iteraciones, 0.221 s
+Hilo  65:        155 iteraciones, 0.222 s
+Hilo  66:        179 iteraciones, 0.252 s
+Hilo  67:        166 iteraciones, 0.230 s
+Hilo  68:        176 iteraciones, 0.249 s
+Hilo  69:        159 iteraciones, 0.231 s
+Hilo  70:        178 iteraciones, 0.254 s
+Hilo  71:        166 iteraciones, 0.242 s
+Hilo  72:        171 iteraciones, 0.250 s
+Hilo  73:        164 iteraciones, 0.243 s
+Hilo  74:        152 iteraciones, 0.226 s
+Hilo  75:        180 iteraciones, 0.249 s
+Hilo  76:        162 iteraciones, 0.240 s
+Hilo  77:        166 iteraciones, 0.242 s
+Hilo  78:        175 iteraciones, 0.249 s
+Hilo  79:        178 iteraciones, 0.255 s
+Hilo  80:        162 iteraciones, 0.240 s
+Hilo  81:        162 iteraciones, 0.243 s
+Hilo  82:        186 iteraciones, 0.246 s
+Hilo  83:        143 iteraciones, 0.244 s
+Hilos que participaron: 28 (de 84 activos globales)
+Desbalance maximo: 13.1%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       7763 iteraciones, 2.090 s
+Hilo   1:       8522 iteraciones, 2.107 s
+Hilo   2:       7917 iteraciones, 2.105 s
+Hilo   3:       7787 iteraciones, 2.044 s
+Hilo   4:       8023 iteraciones, 2.092 s
+Hilo   5:       8395 iteraciones, 2.080 s
+Hilo   6:       7243 iteraciones, 2.097 s
+Hilo   7:       6738 iteraciones, 2.079 s
+Hilo   8:       7250 iteraciones, 2.091 s
+Hilo   9:       6752 iteraciones, 2.083 s
+Hilo  10:       6867 iteraciones, 2.085 s
+Hilo  11:       7083 iteraciones, 2.051 s
+Hilo  12:       8007 iteraciones, 2.055 s
+Hilo  13:       6842 iteraciones, 2.078 s
+Hilo  14:       7337 iteraciones, 2.049 s
+Hilo  15:       8353 iteraciones, 2.051 s
+Hilo  16:       7685 iteraciones, 2.059 s
+Hilo  17:       6988 iteraciones, 2.049 s
+Hilo  18:       6732 iteraciones, 2.070 s
+Hilo  19:       8355 iteraciones, 2.100 s
+Hilo  20:       7042 iteraciones, 2.058 s
+Hilo  21:       6621 iteraciones, 2.059 s
+Hilo  22:       6931 iteraciones, 2.045 s
+Hilo  23:       6942 iteraciones, 2.072 s
+Hilo  24:       6414 iteraciones, 2.049 s
+Hilo  25:       6124 iteraciones, 2.082 s
+Hilo  26:       7540 iteraciones, 2.097 s
+Hilo  27:       6663 iteraciones, 2.069 s
+Hilos que participaron: 28 (de 84 activos globales)
+Desbalance maximo: 3.0%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 29 HILOS ===
+
+============================================
+Tiempo Total Optimization: 54.719 s
+NPV Final: 71791328.96
+1. Exchange (N1):     53.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    184075
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           105370
+Veces que llego a ProcessingOpt.Test:  66518
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.04
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  29:      42194 iteraciones, 48.208 s
+Hilo  30:      42806 iteraciones, 48.957 s
+Hilo  31:      41342 iteraciones, 46.939 s
+Hilo  32:      41213 iteraciones, 46.899 s
+Hilo  33:      40587 iteraciones, 46.017 s
+Hilo  34:      40971 iteraciones, 46.750 s
+Hilo  35:      40666 iteraciones, 46.162 s
+Hilo  36:      38678 iteraciones, 46.516 s
+Hilo  37:      37987 iteraciones, 45.658 s
+Hilo  38:      38344 iteraciones, 46.198 s
+Hilo  39:      38616 iteraciones, 46.488 s
+Hilo  40:      37938 iteraciones, 45.603 s
+Hilo  41:      38806 iteraciones, 46.596 s
+Hilo  42:      38544 iteraciones, 46.420 s
+Hilo  43:      38240 iteraciones, 46.324 s
+Hilo  44:      37472 iteraciones, 44.957 s
+Hilo  45:      38114 iteraciones, 46.135 s
+Hilo  46:      38497 iteraciones, 46.415 s
+Hilo  47:      38361 iteraciones, 46.230 s
+Hilo  48:      38549 iteraciones, 46.656 s
+Hilo  49:      38181 iteraciones, 46.054 s
+Hilo  50:      38584 iteraciones, 46.601 s
+Hilo  51:      37989 iteraciones, 46.016 s
+Hilo  52:      38568 iteraciones, 46.710 s
+Hilo  53:      38408 iteraciones, 46.331 s
+Hilo  54:      38462 iteraciones, 46.619 s
+Hilo  55:      38589 iteraciones, 46.655 s
+Hilo  56:      38588 iteraciones, 46.620 s
+Hilo  57:      34889 iteraciones, 45.255 s
+Hilos que participaron: 29 (de 87 activos globales)
+Desbalance maximo: 8.2%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  58:        165 iteraciones, 0.245 s
+Hilo  59:        182 iteraciones, 0.246 s
+Hilo  60:        179 iteraciones, 0.243 s
+Hilo  61:        178 iteraciones, 0.241 s
+Hilo  62:        190 iteraciones, 0.245 s
+Hilo  63:        191 iteraciones, 0.248 s
+Hilo  64:        196 iteraciones, 0.248 s
+Hilo  65:        185 iteraciones, 0.241 s
+Hilo  66:        171 iteraciones, 0.243 s
+Hilo  67:        161 iteraciones, 0.236 s
+Hilo  68:        148 iteraciones, 0.220 s
+Hilo  69:        163 iteraciones, 0.237 s
+Hilo  70:        162 iteraciones, 0.245 s
+Hilo  71:        165 iteraciones, 0.235 s
+Hilo  72:        171 iteraciones, 0.234 s
+Hilo  73:        158 iteraciones, 0.238 s
+Hilo  74:        160 iteraciones, 0.230 s
+Hilo  75:        157 iteraciones, 0.231 s
+Hilo  76:        175 iteraciones, 0.238 s
+Hilo  77:        157 iteraciones, 0.229 s
+Hilo  78:        156 iteraciones, 0.228 s
+Hilo  79:        158 iteraciones, 0.230 s
+Hilo  80:        162 iteraciones, 0.233 s
+Hilo  81:        166 iteraciones, 0.228 s
+Hilo  82:        152 iteraciones, 0.222 s
+Hilo  83:        154 iteraciones, 0.225 s
+Hilo  84:        155 iteraciones, 0.219 s
+Hilo  85:        163 iteraciones, 0.240 s
+Hilo  86:        147 iteraciones, 0.240 s
+Hilos que participaron: 29 (de 87 activos globales)
+Desbalance maximo: 11.6%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       8381 iteraciones, 2.039 s
+Hilo   1:       6704 iteraciones, 2.043 s
+Hilo   2:       7608 iteraciones, 2.037 s
+Hilo   3:       6702 iteraciones, 2.007 s
+Hilo   4:       6982 iteraciones, 2.037 s
+Hilo   5:       6921 iteraciones, 2.034 s
+Hilo   6:       6471 iteraciones, 2.040 s
+Hilo   7:       6770 iteraciones, 1.981 s
+Hilo   8:       7521 iteraciones, 2.010 s
+Hilo   9:       7424 iteraciones, 2.012 s
+Hilo  10:       6346 iteraciones, 2.006 s
+Hilo  11:       6980 iteraciones, 2.013 s
+Hilo  12:       7473 iteraciones, 2.015 s
+Hilo  13:       7300 iteraciones, 1.995 s
+Hilo  14:       6442 iteraciones, 2.016 s
+Hilo  15:       7114 iteraciones, 2.019 s
+Hilo  16:       6708 iteraciones, 2.006 s
+Hilo  17:       7273 iteraciones, 1.998 s
+Hilo  18:       6868 iteraciones, 2.001 s
+Hilo  19:       6773 iteraciones, 2.012 s
+Hilo  20:       7269 iteraciones, 2.005 s
+Hilo  21:       7276 iteraciones, 2.035 s
+Hilo  22:       6829 iteraciones, 2.039 s
+Hilo  23:       7339 iteraciones, 1.982 s
+Hilo  24:       7145 iteraciones, 2.019 s
+Hilo  25:       7108 iteraciones, 2.014 s
+Hilo  26:       7137 iteraciones, 2.023 s
+Hilo  27:       6834 iteraciones, 2.008 s
+Hilo  28:       7218 iteraciones, 1.992 s
+Hilos que participaron: 29 (de 87 activos globales)
+Desbalance maximo: 3.1%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 30 HILOS ===
+
+============================================
+Tiempo Total Optimization: 52.1805 s
+NPV Final: 71791328.96
+1. Exchange (N1):     49.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    182943
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           104316
+Veces que llego a ProcessingOpt.Test:  66120
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.08
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  30:      40466 iteraciones, 46.222 s
+Hilo  31:      38375 iteraciones, 44.891 s
+Hilo  32:      38876 iteraciones, 45.115 s
+Hilo  33:      40606 iteraciones, 45.720 s
+Hilo  34:      40376 iteraciones, 45.497 s
+Hilo  35:      38280 iteraciones, 45.080 s
+Hilo  36:      38255 iteraciones, 43.971 s
+Hilo  37:      37487 iteraciones, 45.482 s
+Hilo  38:      37664 iteraciones, 45.536 s
+Hilo  39:      37626 iteraciones, 45.556 s
+Hilo  40:      37220 iteraciones, 44.926 s
+Hilo  41:      38105 iteraciones, 45.877 s
+Hilo  42:      37052 iteraciones, 45.075 s
+Hilo  43:      37309 iteraciones, 45.350 s
+Hilo  44:      37072 iteraciones, 45.026 s
+Hilo  45:      37759 iteraciones, 44.886 s
+Hilo  46:      37609 iteraciones, 45.580 s
+Hilo  47:      38457 iteraciones, 45.637 s
+Hilo  48:      37476 iteraciones, 45.410 s
+Hilo  49:      36997 iteraciones, 44.363 s
+Hilo  50:      36675 iteraciones, 44.153 s
+Hilo  51:      36405 iteraciones, 43.810 s
+Hilo  52:      36691 iteraciones, 44.368 s
+Hilo  53:      37338 iteraciones, 44.150 s
+Hilo  54:      37447 iteraciones, 44.356 s
+Hilo  55:      36643 iteraciones, 44.241 s
+Hilo  56:      37005 iteraciones, 43.539 s
+Hilo  57:      37774 iteraciones, 44.105 s
+Hilo  58:      36226 iteraciones, 43.978 s
+Hilo  59:      34912 iteraciones, 42.820 s
+Hilos que participaron: 30 (de 90 activos globales)
+Desbalance maximo: 7.4%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  60:        149 iteraciones, 0.221 s
+Hilo  61:        141 iteraciones, 0.233 s
+Hilo  62:        168 iteraciones, 0.233 s
+Hilo  63:        186 iteraciones, 0.241 s
+Hilo  64:        159 iteraciones, 0.224 s
+Hilo  65:        184 iteraciones, 0.234 s
+Hilo  66:        184 iteraciones, 0.239 s
+Hilo  67:        185 iteraciones, 0.238 s
+Hilo  68:        164 iteraciones, 0.230 s
+Hilo  69:        177 iteraciones, 0.229 s
+Hilo  70:        150 iteraciones, 0.224 s
+Hilo  71:        164 iteraciones, 0.227 s
+Hilo  72:        151 iteraciones, 0.215 s
+Hilo  73:        157 iteraciones, 0.231 s
+Hilo  74:        163 iteraciones, 0.227 s
+Hilo  75:        156 iteraciones, 0.226 s
+Hilo  76:        157 iteraciones, 0.236 s
+Hilo  77:        159 iteraciones, 0.229 s
+Hilo  78:        172 iteraciones, 0.235 s
+Hilo  79:        150 iteraciones, 0.216 s
+Hilo  80:        156 iteraciones, 0.230 s
+Hilo  81:        154 iteraciones, 0.232 s
+Hilo  82:        161 iteraciones, 0.223 s
+Hilo  83:        151 iteraciones, 0.225 s
+Hilo  84:        180 iteraciones, 0.235 s
+Hilo  85:        152 iteraciones, 0.221 s
+Hilo  86:        151 iteraciones, 0.218 s
+Hilo  87:        151 iteraciones, 0.224 s
+Hilo  88:        145 iteraciones, 0.219 s
+Hilo  89:        150 iteraciones, 0.221 s
+Hilos que participaron: 30 (de 90 activos globales)
+Desbalance maximo: 10.8%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       7573 iteraciones, 1.961 s
+Hilo   1:       7879 iteraciones, 1.954 s
+Hilo   2:       7211 iteraciones, 1.973 s
+Hilo   3:       6866 iteraciones, 1.965 s
+Hilo   4:       8080 iteraciones, 1.956 s
+Hilo   5:       6527 iteraciones, 1.921 s
+Hilo   6:       7710 iteraciones, 1.959 s
+Hilo   7:       7405 iteraciones, 1.946 s
+Hilo   8:       7271 iteraciones, 1.944 s
+Hilo   9:       7399 iteraciones, 1.949 s
+Hilo  10:       6485 iteraciones, 1.916 s
+Hilo  11:       6666 iteraciones, 1.935 s
+Hilo  12:       6524 iteraciones, 1.935 s
+Hilo  13:       6842 iteraciones, 1.944 s
+Hilo  14:       6651 iteraciones, 1.944 s
+Hilo  15:       6012 iteraciones, 1.895 s
+Hilo  16:       6539 iteraciones, 1.933 s
+Hilo  17:       7162 iteraciones, 1.950 s
+Hilo  18:       6266 iteraciones, 1.951 s
+Hilo  19:       7254 iteraciones, 1.925 s
+Hilo  20:       7163 iteraciones, 1.911 s
+Hilo  21:       5912 iteraciones, 1.916 s
+Hilo  22:       6381 iteraciones, 1.924 s
+Hilo  23:       6521 iteraciones, 1.949 s
+Hilo  24:       6382 iteraciones, 1.958 s
+Hilo  25:       6247 iteraciones, 1.941 s
+Hilo  26:       6621 iteraciones, 1.923 s
+Hilo  27:       6631 iteraciones, 1.949 s
+Hilo  28:       6240 iteraciones, 1.952 s
+Hilo  29:       6496 iteraciones, 1.946 s
+Hilos que participaron: 30 (de 90 activos globales)
+Desbalance maximo: 3.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 31 HILOS ===
+
+============================================
+Tiempo Total Optimization: 49.9378 s
+NPV Final: 71791328.96
+1. Exchange (N1):     48.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    180890
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           101580
+Veces que llego a ProcessingOpt.Test:  66340
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.18
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  31:      39290 iteraciones, 44.440 s
+Hilo  32:      39031 iteraciones, 44.139 s
+Hilo  33:      39002 iteraciones, 44.015 s
+Hilo  34:      38975 iteraciones, 44.013 s
+Hilo  35:      38904 iteraciones, 43.939 s
+Hilo  36:      38864 iteraciones, 43.965 s
+Hilo  37:      38609 iteraciones, 44.153 s
+Hilo  38:      35793 iteraciones, 43.474 s
+Hilo  39:      35704 iteraciones, 43.575 s
+Hilo  40:      36092 iteraciones, 44.013 s
+Hilo  41:      36616 iteraciones, 44.555 s
+Hilo  42:      34733 iteraciones, 41.924 s
+Hilo  43:      35712 iteraciones, 43.370 s
+Hilo  44:      35428 iteraciones, 42.970 s
+Hilo  45:      36772 iteraciones, 44.730 s
+Hilo  46:      35889 iteraciones, 43.563 s
+Hilo  47:      35549 iteraciones, 43.382 s
+Hilo  48:      36290 iteraciones, 44.279 s
+Hilo  49:      36652 iteraciones, 44.606 s
+Hilo  50:      36714 iteraciones, 44.687 s
+Hilo  51:      35346 iteraciones, 42.921 s
+Hilo  52:      35783 iteraciones, 43.466 s
+Hilo  53:      36528 iteraciones, 44.602 s
+Hilo  54:      34397 iteraciones, 41.456 s
+Hilo  55:      35193 iteraciones, 42.828 s
+Hilo  56:      36421 iteraciones, 44.447 s
+Hilo  57:      35950 iteraciones, 43.653 s
+Hilo  58:      34612 iteraciones, 41.942 s
+Hilo  59:      35539 iteraciones, 43.262 s
+Hilo  60:      34743 iteraciones, 42.138 s
+Hilo  61:      35052 iteraciones, 40.251 s
+Hilos que participaron: 31 (de 93 activos globales)
+Desbalance maximo: 10.0%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  62:        179 iteraciones, 0.229 s
+Hilo  63:        148 iteraciones, 0.220 s
+Hilo  64:        149 iteraciones, 0.229 s
+Hilo  65:        183 iteraciones, 0.232 s
+Hilo  66:        172 iteraciones, 0.234 s
+Hilo  67:        163 iteraciones, 0.229 s
+Hilo  68:        178 iteraciones, 0.232 s
+Hilo  69:        186 iteraciones, 0.233 s
+Hilo  70:        179 iteraciones, 0.229 s
+Hilo  71:        153 iteraciones, 0.220 s
+Hilo  72:        150 iteraciones, 0.213 s
+Hilo  73:        146 iteraciones, 0.216 s
+Hilo  74:        143 iteraciones, 0.216 s
+Hilo  75:        149 iteraciones, 0.225 s
+Hilo  76:        147 iteraciones, 0.220 s
+Hilo  77:        154 iteraciones, 0.216 s
+Hilo  78:        148 iteraciones, 0.218 s
+Hilo  79:        148 iteraciones, 0.223 s
+Hilo  80:        151 iteraciones, 0.223 s
+Hilo  81:        141 iteraciones, 0.213 s
+Hilo  82:        148 iteraciones, 0.217 s
+Hilo  83:        142 iteraciones, 0.213 s
+Hilo  84:        144 iteraciones, 0.219 s
+Hilo  85:        154 iteraciones, 0.224 s
+Hilo  86:        152 iteraciones, 0.224 s
+Hilo  87:        159 iteraciones, 0.222 s
+Hilo  88:        151 iteraciones, 0.219 s
+Hilo  89:        153 iteraciones, 0.219 s
+Hilo  90:        154 iteraciones, 0.210 s
+Hilo  91:        152 iteraciones, 0.219 s
+Hilo  92:        151 iteraciones, 0.218 s
+Hilos que participaron: 31 (de 93 activos globales)
+Desbalance maximo: 10.3%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       5774 iteraciones, 1.905 s
+Hilo   1:       6722 iteraciones, 1.915 s
+Hilo   2:       6259 iteraciones, 1.917 s
+Hilo   3:       6821 iteraciones, 1.920 s
+Hilo   4:       6554 iteraciones, 1.917 s
+Hilo   5:       6751 iteraciones, 1.920 s
+Hilo   6:       7187 iteraciones, 1.918 s
+Hilo   7:       6625 iteraciones, 1.892 s
+Hilo   8:       7257 iteraciones, 1.880 s
+Hilo   9:       7083 iteraciones, 1.883 s
+Hilo  10:       6562 iteraciones, 1.864 s
+Hilo  11:       6632 iteraciones, 1.920 s
+Hilo  12:       6899 iteraciones, 1.869 s
+Hilo  13:       6827 iteraciones, 1.917 s
+Hilo  14:       6378 iteraciones, 1.889 s
+Hilo  15:       6535 iteraciones, 1.900 s
+Hilo  16:       6896 iteraciones, 1.881 s
+Hilo  17:       6591 iteraciones, 1.898 s
+Hilo  18:       6523 iteraciones, 1.889 s
+Hilo  19:       6276 iteraciones, 1.889 s
+Hilo  20:       6426 iteraciones, 1.913 s
+Hilo  21:       6062 iteraciones, 1.900 s
+Hilo  22:       6847 iteraciones, 1.903 s
+Hilo  23:       6600 iteraciones, 1.894 s
+Hilo  24:       6933 iteraciones, 1.909 s
+Hilo  25:       6297 iteraciones, 1.896 s
+Hilo  26:       6108 iteraciones, 1.877 s
+Hilo  27:       6587 iteraciones, 1.882 s
+Hilo  28:       6492 iteraciones, 1.891 s
+Hilo  29:       6876 iteraciones, 1.899 s
+Hilo  30:       6536 iteraciones, 1.905 s
+Hilos que participaron: 31 (de 93 activos globales)
+Desbalance maximo: 2.9%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 32 HILOS ===
+
+============================================
+Tiempo Total Optimization: 49.3559 s
+NPV Final: 71791328.96
+1. Exchange (N1):     47.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    182684
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           104298
+Veces que llego a ProcessingOpt.Test:  66229
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.07
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  32:      38794 iteraciones, 43.873 s
+Hilo  33:      38335 iteraciones, 43.745 s
+Hilo  34:      38581 iteraciones, 43.766 s
+Hilo  35:      38710 iteraciones, 43.843 s
+Hilo  36:      38451 iteraciones, 43.871 s
+Hilo  37:      38779 iteraciones, 43.815 s
+Hilo  38:      38675 iteraciones, 43.874 s
+Hilo  39:      34969 iteraciones, 42.915 s
+Hilo  40:      34914 iteraciones, 42.971 s
+Hilo  41:      33348 iteraciones, 40.489 s
+Hilo  42:      34927 iteraciones, 43.199 s
+Hilo  43:      34217 iteraciones, 42.006 s
+Hilo  44:      34549 iteraciones, 42.394 s
+Hilo  45:      35555 iteraciones, 43.808 s
+Hilo  46:      34551 iteraciones, 42.820 s
+Hilo  47:      35140 iteraciones, 43.286 s
+Hilo  48:      34859 iteraciones, 42.912 s
+Hilo  49:      35542 iteraciones, 43.739 s
+Hilo  50:      34887 iteraciones, 42.913 s
+Hilo  51:      34768 iteraciones, 42.884 s
+Hilo  52:      34813 iteraciones, 42.887 s
+Hilo  53:      34490 iteraciones, 42.314 s
+Hilo  54:      34617 iteraciones, 42.569 s
+Hilo  55:      34277 iteraciones, 42.032 s
+Hilo  56:      33103 iteraciones, 40.123 s
+Hilo  57:      33088 iteraciones, 40.070 s
+Hilo  58:      33179 iteraciones, 40.492 s
+Hilo  59:      35588 iteraciones, 43.772 s
+Hilo  60:      34904 iteraciones, 43.049 s
+Hilo  61:      34127 iteraciones, 41.813 s
+Hilo  62:      32797 iteraciones, 39.957 s
+Hilo  63:      32649 iteraciones, 39.350 s
+Hilos que participaron: 32 (de 96 activos globales)
+Desbalance maximo: 10.3%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  64:        169 iteraciones, 0.225 s
+Hilo  65:        139 iteraciones, 0.208 s
+Hilo  66:        170 iteraciones, 0.225 s
+Hilo  67:        170 iteraciones, 0.224 s
+Hilo  68:        184 iteraciones, 0.224 s
+Hilo  69:        166 iteraciones, 0.223 s
+Hilo  70:        166 iteraciones, 0.225 s
+Hilo  71:        165 iteraciones, 0.226 s
+Hilo  72:        130 iteraciones, 0.219 s
+Hilo  73:        144 iteraciones, 0.215 s
+Hilo  74:        153 iteraciones, 0.219 s
+Hilo  75:        152 iteraciones, 0.222 s
+Hilo  76:        147 iteraciones, 0.216 s
+Hilo  77:        148 iteraciones, 0.217 s
+Hilo  78:        144 iteraciones, 0.209 s
+Hilo  79:        150 iteraciones, 0.215 s
+Hilo  80:        146 iteraciones, 0.211 s
+Hilo  81:        160 iteraciones, 0.219 s
+Hilo  82:        152 iteraciones, 0.216 s
+Hilo  83:        152 iteraciones, 0.217 s
+Hilo  84:        144 iteraciones, 0.214 s
+Hilo  85:        139 iteraciones, 0.212 s
+Hilo  86:        144 iteraciones, 0.213 s
+Hilo  87:        143 iteraciones, 0.215 s
+Hilo  88:        151 iteraciones, 0.215 s
+Hilo  89:        140 iteraciones, 0.210 s
+Hilo  90:        141 iteraciones, 0.215 s
+Hilo  91:        147 iteraciones, 0.213 s
+Hilo  92:        144 iteraciones, 0.213 s
+Hilo  93:        153 iteraciones, 0.216 s
+Hilo  94:        135 iteraciones, 0.210 s
+Hilo  95:        139 iteraciones, 0.211 s
+Hilos que participaron: 32 (de 96 activos globales)
+Desbalance maximo: 8.3%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       7673 iteraciones, 1.869 s
+Hilo   1:       6847 iteraciones, 1.873 s
+Hilo   2:       7160 iteraciones, 1.850 s
+Hilo   3:       7473 iteraciones, 1.871 s
+Hilo   4:       7508 iteraciones, 1.873 s
+Hilo   5:       5725 iteraciones, 1.863 s
+Hilo   6:       6836 iteraciones, 1.834 s
+Hilo   7:       6119 iteraciones, 1.814 s
+Hilo   8:       5504 iteraciones, 1.866 s
+Hilo   9:       6514 iteraciones, 1.821 s
+Hilo  10:       5779 iteraciones, 1.844 s
+Hilo  11:       7297 iteraciones, 1.840 s
+Hilo  12:       6217 iteraciones, 1.831 s
+Hilo  13:       6539 iteraciones, 1.796 s
+Hilo  14:       5789 iteraciones, 1.847 s
+Hilo  15:       5633 iteraciones, 1.832 s
+Hilo  16:       6697 iteraciones, 1.789 s
+Hilo  17:       6541 iteraciones, 1.869 s
+Hilo  18:       5715 iteraciones, 1.849 s
+Hilo  19:       6099 iteraciones, 1.823 s
+Hilo  20:       5723 iteraciones, 1.858 s
+Hilo  21:       6487 iteraciones, 1.811 s
+Hilo  22:       5678 iteraciones, 1.807 s
+Hilo  23:       6355 iteraciones, 1.844 s
+Hilo  24:       6374 iteraciones, 1.827 s
+Hilo  25:       6130 iteraciones, 1.817 s
+Hilo  26:       6152 iteraciones, 1.844 s
+Hilo  27:       6593 iteraciones, 1.871 s
+Hilo  28:       6114 iteraciones, 1.836 s
+Hilo  29:       7009 iteraciones, 1.830 s
+Hilo  30:       5943 iteraciones, 1.814 s
+Hilo  31:       6693 iteraciones, 1.866 s
+Hilos que participaron: 32 (de 96 activos globales)
+Desbalance maximo: 4.5%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 33 HILOS ===
+
+============================================
+Tiempo Total Optimization: 49.5341 s
+NPV Final: 71791328.96
+1. Exchange (N1):     47.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    181914
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           103274
+Veces que llego a ProcessingOpt.Test:  65894
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.12
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  33:      37952 iteraciones, 43.212 s
+Hilo  34:      37807 iteraciones, 43.108 s
+Hilo  35:      38050 iteraciones, 43.169 s
+Hilo  36:      37945 iteraciones, 43.117 s
+Hilo  37:      38443 iteraciones, 43.338 s
+Hilo  38:      37729 iteraciones, 43.030 s
+Hilo  39:      37881 iteraciones, 43.120 s
+Hilo  40:      35776 iteraciones, 44.507 s
+Hilo  41:      35793 iteraciones, 44.459 s
+Hilo  42:      34922 iteraciones, 43.297 s
+Hilo  43:      35810 iteraciones, 44.485 s
+Hilo  44:      35232 iteraciones, 44.432 s
+Hilo  45:      35170 iteraciones, 43.719 s
+Hilo  46:      35330 iteraciones, 44.240 s
+Hilo  47:      35244 iteraciones, 44.151 s
+Hilo  48:      33766 iteraciones, 41.729 s
+Hilo  49:      33728 iteraciones, 41.672 s
+Hilo  50:      34940 iteraciones, 43.553 s
+Hilo  51:      34626 iteraciones, 43.137 s
+Hilo  52:      33941 iteraciones, 41.919 s
+Hilo  53:      33610 iteraciones, 41.391 s
+Hilo  54:      33565 iteraciones, 41.307 s
+Hilo  55:      33367 iteraciones, 40.942 s
+Hilo  56:      33198 iteraciones, 40.635 s
+Hilo  57:      33302 iteraciones, 40.828 s
+Hilo  58:      33106 iteraciones, 40.497 s
+Hilo  59:      32793 iteraciones, 40.006 s
+Hilo  60:      32737 iteraciones, 40.118 s
+Hilo  61:      33428 iteraciones, 41.036 s
+Hilo  62:      33340 iteraciones, 40.920 s
+Hilo  63:      30681 iteraciones, 38.707 s
+Hilo  64:      23499 iteraciones, 43.302 s
+Hilo  65:      23472 iteraciones, 43.236 s
+Hilos que participaron: 33 (de 99 activos globales)
+Desbalance maximo: 13.0%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  66:        164 iteraciones, 0.223 s
+Hilo  67:        141 iteraciones, 0.216 s
+Hilo  68:        165 iteraciones, 0.218 s
+Hilo  69:        168 iteraciones, 0.219 s
+Hilo  70:        159 iteraciones, 0.219 s
+Hilo  71:        170 iteraciones, 0.219 s
+Hilo  72:        181 iteraciones, 0.222 s
+Hilo  73:        178 iteraciones, 0.224 s
+Hilo  74:        151 iteraciones, 0.218 s
+Hilo  75:        154 iteraciones, 0.218 s
+Hilo  76:        155 iteraciones, 0.220 s
+Hilo  77:        132 iteraciones, 0.209 s
+Hilo  78:        142 iteraciones, 0.211 s
+Hilo  79:        143 iteraciones, 0.210 s
+Hilo  80:        146 iteraciones, 0.211 s
+Hilo  81:        154 iteraciones, 0.219 s
+Hilo  82:        154 iteraciones, 0.217 s
+Hilo  83:        143 iteraciones, 0.217 s
+Hilo  84:        146 iteraciones, 0.217 s
+Hilo  85:        135 iteraciones, 0.213 s
+Hilo  86:        143 iteraciones, 0.215 s
+Hilo  87:        141 iteraciones, 0.211 s
+Hilo  88:        139 iteraciones, 0.212 s
+Hilo  89:        143 iteraciones, 0.217 s
+Hilo  90:        144 iteraciones, 0.215 s
+Hilo  91:        138 iteraciones, 0.212 s
+Hilo  92:        139 iteraciones, 0.217 s
+Hilo  93:        145 iteraciones, 0.217 s
+Hilo  94:        156 iteraciones, 0.216 s
+Hilo  95:        139 iteraciones, 0.210 s
+Hilo  96:        118 iteraciones, 0.221 s
+Hilo  97:        101 iteraciones, 0.235 s
+Hilo  98:        100 iteraciones, 0.235 s
+Hilos que participaron: 33 (de 99 activos globales)
+Desbalance maximo: 10.8%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       5968 iteraciones, 1.879 s
+Hilo   1:       6946 iteraciones, 1.879 s
+Hilo   2:       7380 iteraciones, 1.875 s
+Hilo   3:       5314 iteraciones, 1.875 s
+Hilo   4:       5744 iteraciones, 1.864 s
+Hilo   5:       5849 iteraciones, 1.867 s
+Hilo   6:       6461 iteraciones, 1.856 s
+Hilo   7:       6518 iteraciones, 1.836 s
+Hilo   8:       6833 iteraciones, 1.834 s
+Hilo   9:       7144 iteraciones, 1.837 s
+Hilo  10:       6615 iteraciones, 1.839 s
+Hilo  11:       5572 iteraciones, 1.861 s
+Hilo  12:       6327 iteraciones, 1.848 s
+Hilo  13:       6414 iteraciones, 1.837 s
+Hilo  14:       5393 iteraciones, 1.865 s
+Hilo  15:       6342 iteraciones, 1.820 s
+Hilo  16:       6300 iteraciones, 1.827 s
+Hilo  17:       6959 iteraciones, 1.876 s
+Hilo  18:       6280 iteraciones, 1.812 s
+Hilo  19:       6488 iteraciones, 1.855 s
+Hilo  20:       6044 iteraciones, 1.872 s
+Hilo  21:       5957 iteraciones, 1.819 s
+Hilo  22:       6012 iteraciones, 1.821 s
+Hilo  23:       6259 iteraciones, 1.824 s
+Hilo  24:       6252 iteraciones, 1.823 s
+Hilo  25:       6331 iteraciones, 1.876 s
+Hilo  26:       6740 iteraciones, 1.874 s
+Hilo  27:       6736 iteraciones, 1.879 s
+Hilo  28:       6645 iteraciones, 1.876 s
+Hilo  29:       4124 iteraciones, 1.912 s
+Hilo  30:       6666 iteraciones, 1.846 s
+Hilo  31:       6672 iteraciones, 1.824 s
+Hilo  32:       3631 iteraciones, 1.920 s
+Hilos que participaron: 33 (de 99 activos globales)
+Desbalance maximo: 5.6%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 34 HILOS ===
+
+============================================
+Tiempo Total Optimization: 49.4368 s
+NPV Final: 71791328.96
+1. Exchange (N1):     47.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    180566
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           102234
+Veces que llego a ProcessingOpt.Test:  65908
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.18
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  34:      37242 iteraciones, 43.618 s
+Hilo  35:      37372 iteraciones, 43.337 s
+Hilo  36:      37336 iteraciones, 43.344 s
+Hilo  37:      37097 iteraciones, 43.396 s
+Hilo  38:      37254 iteraciones, 43.478 s
+Hilo  39:      37343 iteraciones, 43.502 s
+Hilo  40:      35288 iteraciones, 43.978 s
+Hilo  41:      35145 iteraciones, 43.583 s
+Hilo  42:      35726 iteraciones, 44.395 s
+Hilo  43:      35763 iteraciones, 44.469 s
+Hilo  44:      35719 iteraciones, 44.366 s
+Hilo  45:      34796 iteraciones, 42.939 s
+Hilo  46:      33186 iteraciones, 40.946 s
+Hilo  47:      34007 iteraciones, 41.780 s
+Hilo  48:      28924 iteraciones, 41.995 s
+Hilo  49:      33311 iteraciones, 40.621 s
+Hilo  50:      34215 iteraciones, 42.060 s
+Hilo  51:      33502 iteraciones, 41.250 s
+Hilo  52:      32130 iteraciones, 38.739 s
+Hilo  53:      32391 iteraciones, 39.128 s
+Hilo  54:      33056 iteraciones, 40.536 s
+Hilo  55:      36730 iteraciones, 43.706 s
+Hilo  56:      32538 iteraciones, 40.076 s
+Hilo  57:      32399 iteraciones, 39.739 s
+Hilo  58:      33715 iteraciones, 41.377 s
+Hilo  59:      33707 iteraciones, 41.383 s
+Hilo  60:      33681 iteraciones, 41.366 s
+Hilo  61:      33572 iteraciones, 41.249 s
+Hilo  62:      33692 iteraciones, 41.339 s
+Hilo  63:      30160 iteraciones, 42.203 s
+Hilo  64:      23625 iteraciones, 41.877 s
+Hilo  65:      23311 iteraciones, 42.936 s
+Hilo  66:      23321 iteraciones, 42.951 s
+Hilo  67:      28929 iteraciones, 40.247 s
+Hilos que participaron: 34 (de 102 activos globales)
+Desbalance maximo: 12.9%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  68:        143 iteraciones, 0.205 s
+Hilo  69:        171 iteraciones, 0.222 s
+Hilo  70:        162 iteraciones, 0.221 s
+Hilo  71:        144 iteraciones, 0.216 s
+Hilo  72:        151 iteraciones, 0.210 s
+Hilo  73:        150 iteraciones, 0.215 s
+Hilo  74:        172 iteraciones, 0.219 s
+Hilo  75:        171 iteraciones, 0.227 s
+Hilo  76:        172 iteraciones, 0.220 s
+Hilo  77:        146 iteraciones, 0.218 s
+Hilo  78:        171 iteraciones, 0.216 s
+Hilo  79:        147 iteraciones, 0.219 s
+Hilo  80:        142 iteraciones, 0.213 s
+Hilo  81:        149 iteraciones, 0.214 s
+Hilo  82:        132 iteraciones, 0.203 s
+Hilo  83:        145 iteraciones, 0.213 s
+Hilo  84:        152 iteraciones, 0.212 s
+Hilo  85:        144 iteraciones, 0.208 s
+Hilo  86:        147 iteraciones, 0.215 s
+Hilo  87:        142 iteraciones, 0.213 s
+Hilo  88:        149 iteraciones, 0.210 s
+Hilo  89:        141 iteraciones, 0.211 s
+Hilo  90:        142 iteraciones, 0.210 s
+Hilo  91:        138 iteraciones, 0.213 s
+Hilo  92:        136 iteraciones, 0.213 s
+Hilo  93:        130 iteraciones, 0.200 s
+Hilo  94:        140 iteraciones, 0.211 s
+Hilo  95:        137 iteraciones, 0.200 s
+Hilo  96:        134 iteraciones, 0.202 s
+Hilo  97:        108 iteraciones, 0.216 s
+Hilo  98:         97 iteraciones, 0.233 s
+Hilo  99:        115 iteraciones, 0.233 s
+Hilo 100:        105 iteraciones, 0.231 s
+Hilo 101:        102 iteraciones, 0.231 s
+Hilos que participaron: 34 (de 102 activos globales)
+Desbalance maximo: 14.1%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       6730 iteraciones, 1.850 s
+Hilo   1:       6841 iteraciones, 1.831 s
+Hilo   2:       5672 iteraciones, 1.863 s
+Hilo   3:       6533 iteraciones, 1.841 s
+Hilo   4:       7038 iteraciones, 1.846 s
+Hilo   5:       6646 iteraciones, 1.835 s
+Hilo   6:       6491 iteraciones, 1.795 s
+Hilo   7:       6352 iteraciones, 1.794 s
+Hilo   8:       5056 iteraciones, 1.807 s
+Hilo   9:       5926 iteraciones, 1.811 s
+Hilo  10:       6335 iteraciones, 1.780 s
+Hilo  11:       6478 iteraciones, 1.780 s
+Hilo  12:       6058 iteraciones, 1.757 s
+Hilo  13:       6287 iteraciones, 1.776 s
+Hilo  14:       6228 iteraciones, 1.803 s
+Hilo  15:       6107 iteraciones, 1.817 s
+Hilo  16:       6635 iteraciones, 1.800 s
+Hilo  17:       6559 iteraciones, 1.832 s
+Hilo  18:       6821 iteraciones, 1.834 s
+Hilo  19:       6131 iteraciones, 1.763 s
+Hilo  20:       5950 iteraciones, 1.799 s
+Hilo  21:       6288 iteraciones, 1.774 s
+Hilo  22:       6080 iteraciones, 1.809 s
+Hilo  23:       5374 iteraciones, 1.850 s
+Hilo  24:       6098 iteraciones, 1.758 s
+Hilo  25:       6100 iteraciones, 1.817 s
+Hilo  26:       6337 iteraciones, 1.762 s
+Hilo  27:       6633 iteraciones, 1.777 s
+Hilo  28:       6304 iteraciones, 1.828 s
+Hilo  29:       4233 iteraciones, 1.845 s
+Hilo  30:       4061 iteraciones, 1.843 s
+Hilo  31:       6147 iteraciones, 1.850 s
+Hilo  32:       4366 iteraciones, 1.857 s
+Hilo  33:       4021 iteraciones, 1.859 s
+Hilos que participaron: 34 (de 102 activos globales)
+Desbalance maximo: 5.7%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 35 HILOS ===
+
+============================================
+Tiempo Total Optimization: 49.47 s
+NPV Final: 71791328.96
+1. Exchange (N1):     47.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    181595
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           103486
+Veces que llego a ProcessingOpt.Test:  66208
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.14
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  35:      37433 iteraciones, 43.107 s
+Hilo  36:      37430 iteraciones, 43.065 s
+Hilo  37:      37442 iteraciones, 43.320 s
+Hilo  38:      37423 iteraciones, 43.344 s
+Hilo  39:      37418 iteraciones, 43.189 s
+Hilo  40:      37434 iteraciones, 43.520 s
+Hilo  41:      33813 iteraciones, 42.350 s
+Hilo  42:      33952 iteraciones, 42.553 s
+Hilo  43:      34017 iteraciones, 42.669 s
+Hilo  44:      34737 iteraciones, 43.448 s
+Hilo  45:      33045 iteraciones, 41.272 s
+Hilo  46:      32124 iteraciones, 39.932 s
+Hilo  47:      31744 iteraciones, 39.351 s
+Hilo  48:      34597 iteraciones, 43.081 s
+Hilo  49:      33783 iteraciones, 41.957 s
+Hilo  50:      24222 iteraciones, 42.929 s
+Hilo  51:      34304 iteraciones, 42.843 s
+Hilo  52:      34538 iteraciones, 42.921 s
+Hilo  53:      32452 iteraciones, 39.867 s
+Hilo  54:      24191 iteraciones, 42.892 s
+Hilo  55:      34349 iteraciones, 42.602 s
+Hilo  56:      33863 iteraciones, 41.895 s
+Hilo  57:      33263 iteraciones, 40.978 s
+Hilo  58:      31332 iteraciones, 38.198 s
+Hilo  59:      34122 iteraciones, 42.316 s
+Hilo  60:      33335 iteraciones, 41.174 s
+Hilo  61:      32545 iteraciones, 39.817 s
+Hilo  62:      31783 iteraciones, 38.872 s
+Hilo  63:      30063 iteraciones, 37.708 s
+Hilo  64:      23598 iteraciones, 40.019 s
+Hilo  65:      23666 iteraciones, 40.163 s
+Hilo  66:      22523 iteraciones, 42.099 s
+Hilo  67:      22547 iteraciones, 42.128 s
+Hilo  68:      33452 iteraciones, 43.360 s
+Hilo  69:      33643 iteraciones, 42.906 s
+Hilos que participaron: 35 (de 105 activos globales)
+Desbalance maximo: 13.4%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  70:        146 iteraciones, 0.213 s
+Hilo  71:        169 iteraciones, 0.210 s
+Hilo  72:        164 iteraciones, 0.216 s
+Hilo  73:        165 iteraciones, 0.208 s
+Hilo  74:        166 iteraciones, 0.214 s
+Hilo  75:        145 iteraciones, 0.210 s
+Hilo  76:        143 iteraciones, 0.210 s
+Hilo  77:        147 iteraciones, 0.209 s
+Hilo  78:        160 iteraciones, 0.217 s
+Hilo  79:        154 iteraciones, 0.217 s
+Hilo  80:        151 iteraciones, 0.214 s
+Hilo  81:        143 iteraciones, 0.215 s
+Hilo  82:        139 iteraciones, 0.207 s
+Hilo  83:        138 iteraciones, 0.210 s
+Hilo  84:        132 iteraciones, 0.198 s
+Hilo  85:        132 iteraciones, 0.207 s
+Hilo  86:        154 iteraciones, 0.214 s
+Hilo  87:        144 iteraciones, 0.217 s
+Hilo  88:        153 iteraciones, 0.209 s
+Hilo  89:        145 iteraciones, 0.213 s
+Hilo  90:        141 iteraciones, 0.213 s
+Hilo  91:        141 iteraciones, 0.207 s
+Hilo  92:        133 iteraciones, 0.200 s
+Hilo  93:        144 iteraciones, 0.212 s
+Hilo  94:        140 iteraciones, 0.209 s
+Hilo  95:        132 iteraciones, 0.207 s
+Hilo  96:        119 iteraciones, 0.211 s
+Hilo  97:        134 iteraciones, 0.205 s
+Hilo  98:        126 iteraciones, 0.200 s
+Hilo  99:        106 iteraciones, 0.218 s
+Hilo 100:        103 iteraciones, 0.218 s
+Hilo 101:        107 iteraciones, 0.233 s
+Hilo 102:         98 iteraciones, 0.233 s
+Hilo 103:        113 iteraciones, 0.236 s
+Hilo 104:        100 iteraciones, 0.236 s
+Hilos que participaron: 35 (de 105 activos globales)
+Desbalance maximo: 16.1%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       6619 iteraciones, 1.831 s
+Hilo   1:       6282 iteraciones, 1.839 s
+Hilo   2:       6841 iteraciones, 1.837 s
+Hilo   3:       5974 iteraciones, 1.850 s
+Hilo   4:       6540 iteraciones, 1.838 s
+Hilo   5:       4656 iteraciones, 1.854 s
+Hilo   6:       7403 iteraciones, 1.835 s
+Hilo   7:       6677 iteraciones, 1.853 s
+Hilo   8:       6430 iteraciones, 1.806 s
+Hilo   9:       5476 iteraciones, 1.831 s
+Hilo  10:       5895 iteraciones, 1.794 s
+Hilo  11:       6028 iteraciones, 1.788 s
+Hilo  12:       6195 iteraciones, 1.810 s
+Hilo  13:       5869 iteraciones, 1.792 s
+Hilo  14:       4442 iteraciones, 1.867 s
+Hilo  15:       5625 iteraciones, 1.800 s
+Hilo  16:       6567 iteraciones, 1.807 s
+Hilo  17:       6333 iteraciones, 1.810 s
+Hilo  18:       6086 iteraciones, 1.799 s
+Hilo  19:       6451 iteraciones, 1.784 s
+Hilo  20:       6046 iteraciones, 1.799 s
+Hilo  21:       6178 iteraciones, 1.797 s
+Hilo  22:       6120 iteraciones, 1.804 s
+Hilo  23:       5536 iteraciones, 1.769 s
+Hilo  24:       6022 iteraciones, 1.828 s
+Hilo  25:       6089 iteraciones, 1.804 s
+Hilo  26:       6123 iteraciones, 1.833 s
+Hilo  27:       5280 iteraciones, 1.775 s
+Hilo  28:       4857 iteraciones, 1.869 s
+Hilo  29:       4518 iteraciones, 1.851 s
+Hilo  30:       5911 iteraciones, 1.807 s
+Hilo  31:       5975 iteraciones, 1.787 s
+Hilo  32:       4368 iteraciones, 1.867 s
+Hilo  33:       5357 iteraciones, 1.765 s
+Hilo  34:       4147 iteraciones, 1.865 s
+Hilos que participaron: 35 (de 105 activos globales)
+Desbalance maximo: 5.6%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 36 HILOS ===
+
+============================================
+Tiempo Total Optimization: 49.6025 s
+NPV Final: 71791328.96
+1. Exchange (N1):     46.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 4.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    182598
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           104399
+Veces que llego a ProcessingOpt.Test:  65665
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.09
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  36:      37431 iteraciones, 43.130 s
+Hilo  37:      37423 iteraciones, 43.186 s
+Hilo  38:      37296 iteraciones, 43.250 s
+Hilo  39:      37440 iteraciones, 43.336 s
+Hilo  40:      37321 iteraciones, 43.279 s
+Hilo  41:      37326 iteraciones, 43.409 s
+Hilo  42:      33781 iteraciones, 42.523 s
+Hilo  43:      33833 iteraciones, 42.350 s
+Hilo  44:      33536 iteraciones, 42.235 s
+Hilo  45:      33499 iteraciones, 42.194 s
+Hilo  46:      32022 iteraciones, 39.937 s
+Hilo  47:      31489 iteraciones, 39.136 s
+Hilo  48:      32881 iteraciones, 41.059 s
+Hilo  49:      33944 iteraciones, 42.481 s
+Hilo  50:      33507 iteraciones, 41.590 s
+Hilo  51:      33404 iteraciones, 41.794 s
+Hilo  52:      33912 iteraciones, 42.169 s
+Hilo  53:      34075 iteraciones, 42.369 s
+Hilo  54:      31360 iteraciones, 38.920 s
+Hilo  55:      31902 iteraciones, 39.832 s
+Hilo  56:      33386 iteraciones, 41.706 s
+Hilo  57:      33543 iteraciones, 41.873 s
+Hilo  58:      32507 iteraciones, 40.517 s
+Hilo  59:      33700 iteraciones, 42.114 s
+Hilo  60:      31447 iteraciones, 38.881 s
+Hilo  61:      33001 iteraciones, 40.989 s
+Hilo  62:      30907 iteraciones, 38.000 s
+Hilo  63:      29157 iteraciones, 38.671 s
+Hilo  64:      23635 iteraciones, 40.089 s
+Hilo  65:      23657 iteraciones, 40.135 s
+Hilo  66:      22701 iteraciones, 42.341 s
+Hilo  67:      22714 iteraciones, 42.359 s
+Hilo  68:      23355 iteraciones, 42.998 s
+Hilo  69:      23364 iteraciones, 43.013 s
+Hilo  70:      22852 iteraciones, 42.459 s
+Hilo  71:      22875 iteraciones, 42.485 s
+Hilos que participaron: 36 (de 108 activos globales)
+Desbalance maximo: 12.5%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  72:        137 iteraciones, 0.210 s
+Hilo  73:        163 iteraciones, 0.209 s
+Hilo  74:        159 iteraciones, 0.209 s
+Hilo  75:        152 iteraciones, 0.207 s
+Hilo  76:        162 iteraciones, 0.208 s
+Hilo  77:        145 iteraciones, 0.207 s
+Hilo  78:        151 iteraciones, 0.208 s
+Hilo  79:        140 iteraciones, 0.210 s
+Hilo  80:        131 iteraciones, 0.209 s
+Hilo  81:        115 iteraciones, 0.211 s
+Hilo  82:        134 iteraciones, 0.207 s
+Hilo  83:        141 iteraciones, 0.209 s
+Hilo  84:        147 iteraciones, 0.211 s
+Hilo  85:        146 iteraciones, 0.208 s
+Hilo  86:        140 iteraciones, 0.213 s
+Hilo  87:        134 iteraciones, 0.205 s
+Hilo  88:        146 iteraciones, 0.207 s
+Hilo  89:        144 iteraciones, 0.212 s
+Hilo  90:        151 iteraciones, 0.212 s
+Hilo  91:        134 iteraciones, 0.208 s
+Hilo  92:        137 iteraciones, 0.210 s
+Hilo  93:        143 iteraciones, 0.203 s
+Hilo  94:        137 iteraciones, 0.209 s
+Hilo  95:        134 iteraciones, 0.202 s
+Hilo  96:        145 iteraciones, 0.208 s
+Hilo  97:        140 iteraciones, 0.213 s
+Hilo  98:        133 iteraciones, 0.198 s
+Hilo  99:        122 iteraciones, 0.196 s
+Hilo 100:        104 iteraciones, 0.218 s
+Hilo 101:        112 iteraciones, 0.218 s
+Hilo 102:        103 iteraciones, 0.236 s
+Hilo 103:        108 iteraciones, 0.236 s
+Hilo 104:        110 iteraciones, 0.234 s
+Hilo 105:        110 iteraciones, 0.234 s
+Hilo 106:        105 iteraciones, 0.234 s
+Hilo 107:        112 iteraciones, 0.234 s
+Hilos que participaron: 36 (de 108 activos globales)
+Desbalance maximo: 16.9%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       7613 iteraciones, 1.824 s
+Hilo   1:       6890 iteraciones, 1.827 s
+Hilo   2:       7438 iteraciones, 1.825 s
+Hilo   3:       4021 iteraciones, 1.880 s
+Hilo   4:       6020 iteraciones, 1.842 s
+Hilo   5:       6152 iteraciones, 1.804 s
+Hilo   6:       6130 iteraciones, 1.764 s
+Hilo   7:       5227 iteraciones, 1.845 s
+Hilo   8:       6625 iteraciones, 1.754 s
+Hilo   9:       5196 iteraciones, 1.787 s
+Hilo  10:       4283 iteraciones, 1.852 s
+Hilo  11:       5988 iteraciones, 1.769 s
+Hilo  12:       5354 iteraciones, 1.774 s
+Hilo  13:       6285 iteraciones, 1.791 s
+Hilo  14:       5706 iteraciones, 1.787 s
+Hilo  15:       6359 iteraciones, 1.793 s
+Hilo  16:       5801 iteraciones, 1.815 s
+Hilo  17:       4151 iteraciones, 1.861 s
+Hilo  18:       5577 iteraciones, 1.812 s
+Hilo  19:       5672 iteraciones, 1.782 s
+Hilo  20:       5239 iteraciones, 1.773 s
+Hilo  21:       5757 iteraciones, 1.788 s
+Hilo  22:       5930 iteraciones, 1.781 s
+Hilo  23:       5717 iteraciones, 1.761 s
+Hilo  24:       6279 iteraciones, 1.826 s
+Hilo  25:       4713 iteraciones, 1.841 s
+Hilo  26:       4696 iteraciones, 1.840 s
+Hilo  27:       5714 iteraciones, 1.781 s
+Hilo  28:       6748 iteraciones, 1.827 s
+Hilo  29:       5620 iteraciones, 1.813 s
+Hilo  30:       6706 iteraciones, 1.818 s
+Hilo  31:       6150 iteraciones, 1.807 s
+Hilo  32:       3797 iteraciones, 1.855 s
+Hilo  33:       5901 iteraciones, 1.759 s
+Hilo  34:       4408 iteraciones, 1.851 s
+Hilo  35:       5053 iteraciones, 1.766 s
+Hilos que participaron: 36 (de 108 activos globales)
+Desbalance maximo: 6.7%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 37 HILOS ===
+
+============================================
+Tiempo Total Optimization: 48.9531 s
+NPV Final: 71791328.96
+1. Exchange (N1):     47.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    182079
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           104185
+Veces que llego a ProcessingOpt.Test:  65449
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.12
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  37:      37137 iteraciones, 43.326 s
+Hilo  38:      36729 iteraciones, 43.021 s
+Hilo  39:      36788 iteraciones, 43.023 s
+Hilo  40:      37059 iteraciones, 43.258 s
+Hilo  41:      37129 iteraciones, 43.321 s
+Hilo  42:      36041 iteraciones, 42.582 s
+Hilo  43:      34289 iteraciones, 42.651 s
+Hilo  44:      33056 iteraciones, 40.862 s
+Hilo  45:      32598 iteraciones, 40.578 s
+Hilo  46:      31219 iteraciones, 38.187 s
+Hilo  47:      33785 iteraciones, 41.546 s
+Hilo  48:      30111 iteraciones, 36.652 s
+Hilo  49:      32672 iteraciones, 40.589 s
+Hilo  50:      31607 iteraciones, 38.718 s
+Hilo  51:      33588 iteraciones, 41.235 s
+Hilo  52:      32766 iteraciones, 40.119 s
+Hilo  53:      33342 iteraciones, 40.840 s
+Hilo  54:      33443 iteraciones, 41.028 s
+Hilo  55:      32679 iteraciones, 40.166 s
+Hilo  56:      33442 iteraciones, 41.384 s
+Hilo  57:      32424 iteraciones, 40.150 s
+Hilo  58:      32176 iteraciones, 39.807 s
+Hilo  59:      32092 iteraciones, 39.633 s
+Hilo  60:      31961 iteraciones, 39.481 s
+Hilo  61:      33564 iteraciones, 41.615 s
+Hilo  62:      32374 iteraciones, 40.214 s
+Hilo  63:      28741 iteraciones, 39.272 s
+Hilo  64:      23456 iteraciones, 40.295 s
+Hilo  65:      23446 iteraciones, 40.275 s
+Hilo  66:      23410 iteraciones, 40.245 s
+Hilo  67:      23402 iteraciones, 40.228 s
+Hilo  68:      22143 iteraciones, 41.197 s
+Hilo  69:      22133 iteraciones, 41.198 s
+Hilo  70:      22578 iteraciones, 41.837 s
+Hilo  71:      22565 iteraciones, 41.822 s
+Hilo  72:      22119 iteraciones, 41.453 s
+Hilo  73:      22119 iteraciones, 41.453 s
+Hilos que participaron: 37 (de 111 activos globales)
+Desbalance maximo: 15.4%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  74:        131 iteraciones, 0.184 s
+Hilo  75:        158 iteraciones, 0.207 s
+Hilo  76:        163 iteraciones, 0.210 s
+Hilo  77:        163 iteraciones, 0.207 s
+Hilo  78:        143 iteraciones, 0.209 s
+Hilo  79:        152 iteraciones, 0.209 s
+Hilo  80:        152 iteraciones, 0.208 s
+Hilo  81:        148 iteraciones, 0.213 s
+Hilo  82:        141 iteraciones, 0.202 s
+Hilo  83:        128 iteraciones, 0.195 s
+Hilo  84:        143 iteraciones, 0.208 s
+Hilo  85:        139 iteraciones, 0.203 s
+Hilo  86:        132 iteraciones, 0.204 s
+Hilo  87:        136 iteraciones, 0.198 s
+Hilo  88:        144 iteraciones, 0.206 s
+Hilo  89:        136 iteraciones, 0.202 s
+Hilo  90:        121 iteraciones, 0.182 s
+Hilo  91:        131 iteraciones, 0.198 s
+Hilo  92:        141 iteraciones, 0.202 s
+Hilo  93:        132 iteraciones, 0.195 s
+Hilo  94:        132 iteraciones, 0.194 s
+Hilo  95:        133 iteraciones, 0.206 s
+Hilo  96:        137 iteraciones, 0.210 s
+Hilo  97:        141 iteraciones, 0.211 s
+Hilo  98:        132 iteraciones, 0.199 s
+Hilo  99:        134 iteraciones, 0.203 s
+Hilo 100:        112 iteraciones, 0.208 s
+Hilo 101:        103 iteraciones, 0.233 s
+Hilo 102:         99 iteraciones, 0.233 s
+Hilo 103:        103 iteraciones, 0.219 s
+Hilo 104:        114 iteraciones, 0.219 s
+Hilo 105:        115 iteraciones, 0.219 s
+Hilo 106:        108 iteraciones, 0.219 s
+Hilo 107:        106 iteraciones, 0.232 s
+Hilo 108:        116 iteraciones, 0.232 s
+Hilo 109:        103 iteraciones, 0.234 s
+Hilo 110:        105 iteraciones, 0.234 s
+Hilos que participaron: 37 (de 111 activos globales)
+Desbalance maximo: 22.3%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       5621 iteraciones, 1.722 s
+Hilo   1:       5490 iteraciones, 1.737 s
+Hilo   2:       5894 iteraciones, 1.731 s
+Hilo   3:       6385 iteraciones, 1.743 s
+Hilo   4:       6107 iteraciones, 1.735 s
+Hilo   5:       6734 iteraciones, 1.726 s
+Hilo   6:       5550 iteraciones, 1.740 s
+Hilo   7:       5639 iteraciones, 1.741 s
+Hilo   8:       4435 iteraciones, 1.819 s
+Hilo   9:       5495 iteraciones, 1.737 s
+Hilo  10:       5480 iteraciones, 1.742 s
+Hilo  11:       5524 iteraciones, 1.733 s
+Hilo  12:       6251 iteraciones, 1.778 s
+Hilo  13:       6167 iteraciones, 1.774 s
+Hilo  14:       6499 iteraciones, 1.784 s
+Hilo  15:       4714 iteraciones, 1.805 s
+Hilo  16:       5683 iteraciones, 1.748 s
+Hilo  17:       5713 iteraciones, 1.749 s
+Hilo  18:       5122 iteraciones, 1.739 s
+Hilo  19:       5517 iteraciones, 1.802 s
+Hilo  20:       4490 iteraciones, 1.807 s
+Hilo  21:       3844 iteraciones, 1.800 s
+Hilo  22:       4288 iteraciones, 1.796 s
+Hilo  23:       4931 iteraciones, 1.806 s
+Hilo  24:       4432 iteraciones, 1.807 s
+Hilo  25:       6017 iteraciones, 1.782 s
+Hilo  26:       3744 iteraciones, 1.807 s
+Hilo  27:       5981 iteraciones, 1.787 s
+Hilo  28:       5922 iteraciones, 1.709 s
+Hilo  29:       5762 iteraciones, 1.747 s
+Hilo  30:       4563 iteraciones, 1.815 s
+Hilo  31:       6606 iteraciones, 1.737 s
+Hilo  32:       7273 iteraciones, 1.712 s
+Hilo  33:       6622 iteraciones, 1.750 s
+Hilo  34:       5946 iteraciones, 1.741 s
+Hilo  35:       6093 iteraciones, 1.767 s
+Hilo  36:       4382 iteraciones, 1.800 s
+Hilos que participaron: 37 (de 111 activos globales)
+Desbalance maximo: 6.1%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 38 HILOS ===
+
+============================================
+Tiempo Total Optimization: 48.837 s
+NPV Final: 71791328.96
+1. Exchange (N1):     46.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 1.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    181469
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           103861
+Veces que llego a ProcessingOpt.Test:  65318
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.15
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  38:      37031 iteraciones, 42.864 s
+Hilo  39:      37094 iteraciones, 42.874 s
+Hilo  40:      36399 iteraciones, 42.710 s
+Hilo  41:      36469 iteraciones, 42.405 s
+Hilo  42:      36530 iteraciones, 42.410 s
+Hilo  43:      32767 iteraciones, 40.254 s
+Hilo  44:      33630 iteraciones, 41.216 s
+Hilo  45:      32438 iteraciones, 39.905 s
+Hilo  46:      32662 iteraciones, 40.056 s
+Hilo  47:      22378 iteraciones, 41.247 s
+Hilo  48:      32898 iteraciones, 40.290 s
+Hilo  49:      32030 iteraciones, 39.294 s
+Hilo  50:      22365 iteraciones, 41.225 s
+Hilo  51:      31524 iteraciones, 38.627 s
+Hilo  52:      31601 iteraciones, 38.783 s
+Hilo  53:      31136 iteraciones, 38.093 s
+Hilo  54:      30726 iteraciones, 37.397 s
+Hilo  55:      31139 iteraciones, 38.064 s
+Hilo  56:      31616 iteraciones, 38.782 s
+Hilo  57:      32233 iteraciones, 40.545 s
+Hilo  58:      33186 iteraciones, 41.205 s
+Hilo  59:      32493 iteraciones, 40.802 s
+Hilo  60:      32708 iteraciones, 40.574 s
+Hilo  61:      32754 iteraciones, 40.676 s
+Hilo  62:      33094 iteraciones, 41.322 s
+Hilo  63:      23575 iteraciones, 39.975 s
+Hilo  64:      23494 iteraciones, 39.811 s
+Hilo  65:      23433 iteraciones, 39.767 s
+Hilo  66:      23429 iteraciones, 39.789 s
+Hilo  67:      27258 iteraciones, 38.069 s
+Hilo  68:      22960 iteraciones, 42.091 s
+Hilo  69:      22944 iteraciones, 42.076 s
+Hilo  70:      22101 iteraciones, 41.185 s
+Hilo  71:      22092 iteraciones, 41.173 s
+Hilo  72:      22264 iteraciones, 41.268 s
+Hilo  73:      22268 iteraciones, 41.274 s
+Hilo  74:      33069 iteraciones, 40.874 s
+Hilo  75:      32395 iteraciones, 40.140 s
+Hilos que participaron: 38 (de 114 activos globales)
+Desbalance maximo: 12.8%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  76:        135 iteraciones, 0.204 s
+Hilo  77:        145 iteraciones, 0.204 s
+Hilo  78:        156 iteraciones, 0.206 s
+Hilo  79:        145 iteraciones, 0.208 s
+Hilo  80:        141 iteraciones, 0.206 s
+Hilo  81:        142 iteraciones, 0.206 s
+Hilo  82:        140 iteraciones, 0.214 s
+Hilo  83:        141 iteraciones, 0.210 s
+Hilo  84:        139 iteraciones, 0.206 s
+Hilo  85:        137 iteraciones, 0.204 s
+Hilo  86:        137 iteraciones, 0.198 s
+Hilo  87:        139 iteraciones, 0.208 s
+Hilo  88:        136 iteraciones, 0.188 s
+Hilo  89:        128 iteraciones, 0.195 s
+Hilo  90:        145 iteraciones, 0.209 s
+Hilo  91:        140 iteraciones, 0.197 s
+Hilo  92:        125 iteraciones, 0.180 s
+Hilo  93:        140 iteraciones, 0.203 s
+Hilo  94:        125 iteraciones, 0.177 s
+Hilo  95:        133 iteraciones, 0.185 s
+Hilo  96:        131 iteraciones, 0.202 s
+Hilo  97:        136 iteraciones, 0.204 s
+Hilo  98:        127 iteraciones, 0.175 s
+Hilo  99:        130 iteraciones, 0.191 s
+Hilo 100:        126 iteraciones, 0.178 s
+Hilo 101:        119 iteraciones, 0.209 s
+Hilo 102:        101 iteraciones, 0.216 s
+Hilo 103:        109 iteraciones, 0.216 s
+Hilo 104:        105 iteraciones, 0.232 s
+Hilo 105:        102 iteraciones, 0.216 s
+Hilo 106:        103 iteraciones, 0.216 s
+Hilo 107:        105 iteraciones, 0.233 s
+Hilo 108:        107 iteraciones, 0.230 s
+Hilo 109:        124 iteraciones, 0.230 s
+Hilo 110:        109 iteraciones, 0.232 s
+Hilo 111:        104 iteraciones, 0.232 s
+Hilo 112:        112 iteraciones, 0.233 s
+Hilo 113:        108 iteraciones, 0.233 s
+Hilos que participaron: 38 (de 114 activos globales)
+Desbalance maximo: 24.8%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       5323 iteraciones, 1.777 s
+Hilo   1:       6849 iteraciones, 1.763 s
+Hilo   2:       6719 iteraciones, 1.770 s
+Hilo   3:       4259 iteraciones, 1.793 s
+Hilo   4:       6744 iteraciones, 1.765 s
+Hilo   5:       5732 iteraciones, 1.768 s
+Hilo   6:       6241 iteraciones, 1.768 s
+Hilo   7:       5642 iteraciones, 1.721 s
+Hilo   8:       6053 iteraciones, 1.726 s
+Hilo   9:       5722 iteraciones, 1.745 s
+Hilo  10:       4854 iteraciones, 1.746 s
+Hilo  11:       5366 iteraciones, 1.725 s
+Hilo  12:       5637 iteraciones, 1.726 s
+Hilo  13:       6106 iteraciones, 1.730 s
+Hilo  14:       5929 iteraciones, 1.720 s
+Hilo  15:       4932 iteraciones, 1.729 s
+Hilo  16:       5961 iteraciones, 1.703 s
+Hilo  17:       6243 iteraciones, 1.700 s
+Hilo  18:       6827 iteraciones, 1.686 s
+Hilo  19:       5997 iteraciones, 1.718 s
+Hilo  20:       7020 iteraciones, 1.683 s
+Hilo  21:       6051 iteraciones, 1.698 s
+Hilo  22:       5385 iteraciones, 1.730 s
+Hilo  23:       5275 iteraciones, 1.722 s
+Hilo  24:       7221 iteraciones, 1.685 s
+Hilo  25:       6181 iteraciones, 1.703 s
+Hilo  26:       5816 iteraciones, 1.722 s
+Hilo  27:       4071 iteraciones, 1.795 s
+Hilo  28:       4355 iteraciones, 1.789 s
+Hilo  29:       4339 iteraciones, 1.791 s
+Hilo  30:       4501 iteraciones, 1.791 s
+Hilo  31:       3644 iteraciones, 1.782 s
+Hilo  32:       4196 iteraciones, 1.794 s
+Hilo  33:       4009 iteraciones, 1.780 s
+Hilo  34:       3983 iteraciones, 1.792 s
+Hilo  35:       4232 iteraciones, 1.767 s
+Hilo  36:       3808 iteraciones, 1.774 s
+Hilo  37:       3693 iteraciones, 1.794 s
+Hilos que participaron: 38 (de 114 activos globales)
+Desbalance maximo: 6.2%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 39 HILOS ===
+
+============================================
+Tiempo Total Optimization: 48.5026 s
+NPV Final: 71791328.96
+1. Exchange (N1):     46.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    180201
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           102245
+Veces que llego a ProcessingOpt.Test:  65386
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.21
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  39:      36718 iteraciones, 42.291 s
+Hilo  40:      36496 iteraciones, 42.042 s
+Hilo  41:      36748 iteraciones, 42.312 s
+Hilo  42:      36440 iteraciones, 42.060 s
+Hilo  43:      36786 iteraciones, 42.296 s
+Hilo  44:      31181 iteraciones, 38.498 s
+Hilo  45:      31421 iteraciones, 38.906 s
+Hilo  46:      31564 iteraciones, 39.135 s
+Hilo  47:      30529 iteraciones, 37.465 s
+Hilo  48:      22045 iteraciones, 41.359 s
+Hilo  49:      31012 iteraciones, 38.256 s
+Hilo  50:      31795 iteraciones, 39.501 s
+Hilo  51:      32462 iteraciones, 40.464 s
+Hilo  52:      32589 iteraciones, 40.627 s
+Hilo  53:      32923 iteraciones, 41.148 s
+Hilo  54:      32819 iteraciones, 41.014 s
+Hilo  55:      31661 iteraciones, 39.192 s
+Hilo  56:      32167 iteraciones, 39.954 s
+Hilo  57:      32007 iteraciones, 39.702 s
+Hilo  58:      31783 iteraciones, 39.619 s
+Hilo  59:      31458 iteraciones, 39.272 s
+Hilo  60:      31548 iteraciones, 39.027 s
+Hilo  61:      31540 iteraciones, 39.652 s
+Hilo  62:      28876 iteraciones, 38.443 s
+Hilo  63:      23465 iteraciones, 39.926 s
+Hilo  64:      23479 iteraciones, 39.986 s
+Hilo  65:      23482 iteraciones, 39.928 s
+Hilo  66:      23512 iteraciones, 40.006 s
+Hilo  67:      31857 iteraciones, 40.076 s
+Hilo  68:      21966 iteraciones, 41.236 s
+Hilo  69:      21994 iteraciones, 41.293 s
+Hilo  70:      31935 iteraciones, 39.886 s
+Hilo  71:      21956 iteraciones, 41.299 s
+Hilo  72:      21978 iteraciones, 41.355 s
+Hilo  73:      21994 iteraciones, 41.339 s
+Hilo  74:      21996 iteraciones, 41.289 s
+Hilo  75:      21998 iteraciones, 41.295 s
+Hilo  76:      22001 iteraciones, 41.234 s
+Hilo  77:      22002 iteraciones, 41.239 s
+Hilos que participaron: 39 (de 117 activos globales)
+Desbalance maximo: 11.5%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  78:        143 iteraciones, 0.204 s
+Hilo  79:        147 iteraciones, 0.206 s
+Hilo  80:        144 iteraciones, 0.205 s
+Hilo  81:        146 iteraciones, 0.205 s
+Hilo  82:        140 iteraciones, 0.204 s
+Hilo  83:        122 iteraciones, 0.182 s
+Hilo  84:        141 iteraciones, 0.212 s
+Hilo  85:        140 iteraciones, 0.185 s
+Hilo  86:        139 iteraciones, 0.209 s
+Hilo  87:        139 iteraciones, 0.209 s
+Hilo  88:        141 iteraciones, 0.212 s
+Hilo  89:        126 iteraciones, 0.178 s
+Hilo  90:        120 iteraciones, 0.184 s
+Hilo  91:        130 iteraciones, 0.192 s
+Hilo  92:        137 iteraciones, 0.202 s
+Hilo  93:        127 iteraciones, 0.179 s
+Hilo  94:        138 iteraciones, 0.194 s
+Hilo  95:        135 iteraciones, 0.200 s
+Hilo  96:        132 iteraciones, 0.182 s
+Hilo  97:        126 iteraciones, 0.196 s
+Hilo  98:        130 iteraciones, 0.191 s
+Hilo  99:        133 iteraciones, 0.192 s
+Hilo 100:        127 iteraciones, 0.191 s
+Hilo 101:        108 iteraciones, 0.218 s
+Hilo 102:        115 iteraciones, 0.206 s
+Hilo 103:        109 iteraciones, 0.218 s
+Hilo 104:        111 iteraciones, 0.217 s
+Hilo 105:        100 iteraciones, 0.217 s
+Hilo 106:        106 iteraciones, 0.234 s
+Hilo 107:        104 iteraciones, 0.234 s
+Hilo 108:        109 iteraciones, 0.234 s
+Hilo 109:        103 iteraciones, 0.234 s
+Hilo 110:        112 iteraciones, 0.235 s
+Hilo 111:        103 iteraciones, 0.235 s
+Hilo 112:        114 iteraciones, 0.234 s
+Hilo 113:        107 iteraciones, 0.234 s
+Hilo 114:        102 iteraciones, 0.235 s
+Hilo 115:        109 iteraciones, 0.235 s
+Hilo 116:        112 iteraciones, 0.209 s
+Hilos que participaron: 39 (de 117 activos globales)
+Desbalance maximo: 24.3%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       6359 iteraciones, 1.765 s
+Hilo   1:       4822 iteraciones, 1.760 s
+Hilo   2:       6192 iteraciones, 1.715 s
+Hilo   3:       4448 iteraciones, 1.802 s
+Hilo   4:       6500 iteraciones, 1.729 s
+Hilo   5:       6216 iteraciones, 1.731 s
+Hilo   6:       6354 iteraciones, 1.742 s
+Hilo   7:       6473 iteraciones, 1.704 s
+Hilo   8:       6273 iteraciones, 1.714 s
+Hilo   9:       6348 iteraciones, 1.731 s
+Hilo  10:       5662 iteraciones, 1.732 s
+Hilo  11:       5919 iteraciones, 1.711 s
+Hilo  12:       5897 iteraciones, 1.730 s
+Hilo  13:       5982 iteraciones, 1.706 s
+Hilo  14:       4124 iteraciones, 1.783 s
+Hilo  15:       6442 iteraciones, 1.710 s
+Hilo  16:       3458 iteraciones, 1.796 s
+Hilo  17:       4078 iteraciones, 1.785 s
+Hilo  18:       3600 iteraciones, 1.793 s
+Hilo  19:       5963 iteraciones, 1.757 s
+Hilo  20:       4218 iteraciones, 1.780 s
+Hilo  21:       5920 iteraciones, 1.701 s
+Hilo  22:       5569 iteraciones, 1.766 s
+Hilo  23:       4443 iteraciones, 1.800 s
+Hilo  24:       5555 iteraciones, 1.768 s
+Hilo  25:       4530 iteraciones, 1.799 s
+Hilo  26:       5886 iteraciones, 1.725 s
+Hilo  27:       5278 iteraciones, 1.774 s
+Hilo  28:       6120 iteraciones, 1.699 s
+Hilo  29:       6081 iteraciones, 1.717 s
+Hilo  30:       4267 iteraciones, 1.796 s
+Hilo  31:       3997 iteraciones, 1.787 s
+Hilo  32:       4074 iteraciones, 1.785 s
+Hilo  33:       3903 iteraciones, 1.802 s
+Hilo  34:       4030 iteraciones, 1.789 s
+Hilo  35:       3695 iteraciones, 1.804 s
+Hilo  36:       5664 iteraciones, 1.738 s
+Hilo  37:       5056 iteraciones, 1.740 s
+Hilo  38:       5520 iteraciones, 1.711 s
+Hilos que participaron: 39 (de 117 activos globales)
+Desbalance maximo: 5.8%
+Total iteraciones: 204916
+====================================
+
+
+
+=== CORRIDA CON 40 HILOS ===
+
+============================================
+Tiempo Total Optimization: 48.9046 s
+NPV Final: 71791328.96
+1. Exchange (N1):     47.00 s
+2. Shift-After (N2):  0.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    179174
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           101639
+Veces que llego a ProcessingOpt.Test:  64858
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.25
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  40:      34809 iteraciones, 40.696 s
+Hilo  41:      34405 iteraciones, 40.203 s
+Hilo  42:      35058 iteraciones, 40.823 s
+Hilo  43:      35271 iteraciones, 41.006 s
+Hilo  44:      35535 iteraciones, 41.414 s
+Hilo  45:      35032 iteraciones, 40.832 s
+Hilo  46:      31351 iteraciones, 38.604 s
+Hilo  47:      31770 iteraciones, 39.125 s
+Hilo  48:      31560 iteraciones, 38.851 s
+Hilo  49:      31857 iteraciones, 39.370 s
+Hilo  50:      31758 iteraciones, 39.287 s
+Hilo  51:      31393 iteraciones, 38.779 s
+Hilo  52:      31280 iteraciones, 39.176 s
+Hilo  53:      31308 iteraciones, 38.961 s
+Hilo  54:      31322 iteraciones, 38.528 s
+Hilo  55:      31308 iteraciones, 38.652 s
+Hilo  56:      30875 iteraciones, 37.942 s
+Hilo  57:      31671 iteraciones, 39.078 s
+Hilo  58:      30844 iteraciones, 38.178 s
+Hilo  59:      31401 iteraciones, 38.577 s
+Hilo  60:      31878 iteraciones, 39.339 s
+Hilo  61:      31322 iteraciones, 38.499 s
+Hilo  62:      31348 iteraciones, 38.936 s
+Hilo  63:      30207 iteraciones, 37.316 s
+Hilo  64:      23440 iteraciones, 40.088 s
+Hilo  65:      23411 iteraciones, 40.076 s
+Hilo  66:      23392 iteraciones, 40.027 s
+Hilo  67:      23459 iteraciones, 40.127 s
+Hilo  68:      22075 iteraciones, 40.558 s
+Hilo  69:      22039 iteraciones, 41.152 s
+Hilo  70:      22051 iteraciones, 41.155 s
+Hilo  71:      21895 iteraciones, 40.973 s
+Hilo  72:      21884 iteraciones, 40.948 s
+Hilo  73:      21933 iteraciones, 40.996 s
+Hilo  74:      21924 iteraciones, 40.979 s
+Hilo  75:      21997 iteraciones, 41.017 s
+Hilo  76:      21980 iteraciones, 40.948 s
+Hilo  77:      21983 iteraciones, 40.951 s
+Hilo  78:      21984 iteraciones, 40.984 s
+Hilo  79:      20173 iteraciones, 42.223 s
+Hilos que participaron: 40 (de 120 activos globales)
+Desbalance maximo: 11.6%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  80:        139 iteraciones, 0.199 s
+Hilo  81:        149 iteraciones, 0.205 s
+Hilo  82:        129 iteraciones, 0.181 s
+Hilo  83:        142 iteraciones, 0.204 s
+Hilo  84:        148 iteraciones, 0.205 s
+Hilo  85:        156 iteraciones, 0.205 s
+Hilo  86:        145 iteraciones, 0.202 s
+Hilo  87:        148 iteraciones, 0.205 s
+Hilo  88:        121 iteraciones, 0.178 s
+Hilo  89:        118 iteraciones, 0.175 s
+Hilo  90:        130 iteraciones, 0.190 s
+Hilo  91:        116 iteraciones, 0.180 s
+Hilo  92:        118 iteraciones, 0.175 s
+Hilo  93:        123 iteraciones, 0.183 s
+Hilo  94:        127 iteraciones, 0.190 s
+Hilo  95:        124 iteraciones, 0.185 s
+Hilo  96:        139 iteraciones, 0.202 s
+Hilo  97:        114 iteraciones, 0.179 s
+Hilo  98:        125 iteraciones, 0.178 s
+Hilo  99:        147 iteraciones, 0.195 s
+Hilo 100:        132 iteraciones, 0.196 s
+Hilo 101:        127 iteraciones, 0.177 s
+Hilo 102:        120 iteraciones, 0.172 s
+Hilo 103:        142 iteraciones, 0.194 s
+Hilo 104:        100 iteraciones, 0.218 s
+Hilo 105:        108 iteraciones, 0.218 s
+Hilo 106:        103 iteraciones, 0.218 s
+Hilo 107:        107 iteraciones, 0.218 s
+Hilo 108:        103 iteraciones, 0.232 s
+Hilo 109:        106 iteraciones, 0.232 s
+Hilo 110:        104 iteraciones, 0.225 s
+Hilo 111:        102 iteraciones, 0.227 s
+Hilo 112:        103 iteraciones, 0.227 s
+Hilo 113:         97 iteraciones, 0.222 s
+Hilo 114:        108 iteraciones, 0.232 s
+Hilo 115:        104 iteraciones, 0.232 s
+Hilo 116:        110 iteraciones, 0.231 s
+Hilo 117:        122 iteraciones, 0.231 s
+Hilo 118:         98 iteraciones, 0.224 s
+Hilo 119:         73 iteraciones, 0.200 s
+Hilos que participaron: 40 (de 120 activos globales)
+Desbalance maximo: 26.0%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       5813 iteraciones, 1.663 s
+Hilo   1:       5899 iteraciones, 1.676 s
+Hilo   2:       5400 iteraciones, 1.656 s
+Hilo   3:       5995 iteraciones, 1.671 s
+Hilo   4:       5930 iteraciones, 1.661 s
+Hilo   5:       5958 iteraciones, 1.666 s
+Hilo   6:       5882 iteraciones, 1.668 s
+Hilo   7:       5370 iteraciones, 1.667 s
+Hilo   8:       5961 iteraciones, 1.667 s
+Hilo   9:       4123 iteraciones, 1.748 s
+Hilo  10:       6023 iteraciones, 1.674 s
+Hilo  11:       5858 iteraciones, 1.665 s
+Hilo  12:       5741 iteraciones, 1.680 s
+Hilo  13:       5964 iteraciones, 1.661 s
+Hilo  14:       6425 iteraciones, 1.732 s
+Hilo  15:       3130 iteraciones, 1.763 s
+Hilo  16:       3596 iteraciones, 1.767 s
+Hilo  17:       3542 iteraciones, 1.766 s
+Hilo  18:       6130 iteraciones, 1.676 s
+Hilo  19:       4552 iteraciones, 1.729 s
+Hilo  20:       6189 iteraciones, 1.673 s
+Hilo  21:       5718 iteraciones, 1.740 s
+Hilo  22:       4310 iteraciones, 1.767 s
+Hilo  23:       5965 iteraciones, 1.694 s
+Hilo  24:       4227 iteraciones, 1.746 s
+Hilo  25:       4202 iteraciones, 1.750 s
+Hilo  26:       3574 iteraciones, 1.742 s
+Hilo  27:       3814 iteraciones, 1.736 s
+Hilo  28:       6509 iteraciones, 1.730 s
+Hilo  29:       3848 iteraciones, 1.769 s
+Hilo  30:       6134 iteraciones, 1.724 s
+Hilo  31:       6181 iteraciones, 1.722 s
+Hilo  32:       4171 iteraciones, 1.767 s
+Hilo  33:       6195 iteraciones, 1.681 s
+Hilo  34:       6004 iteraciones, 1.740 s
+Hilo  35:       5888 iteraciones, 1.674 s
+Hilo  36:       3743 iteraciones, 1.757 s
+Hilo  37:       3418 iteraciones, 1.746 s
+Hilo  38:       3739 iteraciones, 1.749 s
+Hilo  39:       3795 iteraciones, 1.746 s
+Hilos que participaron: 40 (de 120 activos globales)
+Desbalance maximo: 6.4%
+Total iteraciones: 204916
+====================================
+
+
+============================================
+Tiempo Total Optimization: 47.4836 s
+NPV Final: 71791328.96
+1. Exchange (N1):     45.00 s
+2. Shift-After (N2):  1.00 s
+3. Shift-Before (N3): 2.00 s
+============================================
+
+--- INSTRUMENTACION EXCHANGE ---
+Total pares evaluados (post x exp):    1130183
+Rechazados por tonnage:                0
+Rechazados por predecessors de b:      0
+Rechazados por predecessors de bp:     0
+Rechazados por feasibility:            1018
+Llegaron a ProcessingOpt.Test:         1129165
+Max postBlocks en un periodo:          39
+Max expBlocks en un periodo:           897
+Total pasadas Exchange:                52
+Tasa de rechazo rapido:                0.09%
+====================================
+
+--- INSTRUMENTACION SHIFT-BEFORE ---
+Total llamadas a TestShiftBefore:    179383
+Veces que el limite se activo:        0
+Veces cortado por tonelaje:           102476
+Veces que llego a ProcessingOpt.Test:  65242
+Cadena mas larga (comparaciones):     158
+Cadena promedio: 10.27
+====================================
+
+--- BALANCE DE CARGA (Exchange N1) ---
+Hilo  40:      35706 iteraciones, 40.788 s
+Hilo  41:      35544 iteraciones, 40.667 s
+Hilo  42:      34823 iteraciones, 39.895 s
+Hilo  43:      35144 iteraciones, 40.238 s
+Hilo  44:      34925 iteraciones, 39.881 s
+Hilo  45:      31824 iteraciones, 38.591 s
+Hilo  46:      32024 iteraciones, 38.920 s
+Hilo  47:      31827 iteraciones, 38.672 s
+Hilo  48:      31936 iteraciones, 38.897 s
+Hilo  49:      31262 iteraciones, 37.973 s
+Hilo  50:      31964 iteraciones, 38.835 s
+Hilo  51:      31835 iteraciones, 38.570 s
+Hilo  52:      32108 iteraciones, 39.183 s
+Hilo  53:      32228 iteraciones, 39.102 s
+Hilo  54:      30636 iteraciones, 36.984 s
+Hilo  55:      32112 iteraciones, 38.916 s
+Hilo  56:      31793 iteraciones, 38.532 s
+Hilo  57:      31947 iteraciones, 38.816 s
+Hilo  58:      30063 iteraciones, 35.997 s
+Hilo  59:      31780 iteraciones, 38.525 s
+Hilo  60:      29982 iteraciones, 35.850 s
+Hilo  61:      32043 iteraciones, 38.889 s
+Hilo  62:      31637 iteraciones, 38.440 s
+Hilo  63:      23508 iteraciones, 39.583 s
+Hilo  64:      23516 iteraciones, 39.576 s
+Hilo  65:      23446 iteraciones, 39.530 s
+Hilo  66:      23464 iteraciones, 39.550 s
+Hilo  67:      21854 iteraciones, 40.128 s
+Hilo  68:      21952 iteraciones, 40.402 s
+Hilo  69:      21949 iteraciones, 40.391 s
+Hilo  70:      21947 iteraciones, 40.390 s
+Hilo  71:      21964 iteraciones, 40.230 s
+Hilo  72:      21906 iteraciones, 40.252 s
+Hilo  73:      21861 iteraciones, 40.141 s
+Hilo  74:      21959 iteraciones, 40.222 s
+Hilo  75:      21977 iteraciones, 40.208 s
+Hilo  76:      21950 iteraciones, 40.397 s
+Hilo  77:      21997 iteraciones, 40.238 s
+Hilo  78:      21867 iteraciones, 40.152 s
+Hilo  79:      27923 iteraciones, 38.263 s
+Hilos que participaron: 40 (de 120 activos globales)
+Desbalance maximo: 12.1%
+Total iteraciones: 1130183
+====================================
+
+--- BALANCE DE CARGA (Shift-After N2) ---
+Hilo  80:        126 iteraciones, 0.188 s
+Hilo  81:        144 iteraciones, 0.202 s
+Hilo  82:        145 iteraciones, 0.202 s
+Hilo  83:        144 iteraciones, 0.203 s
+Hilo  84:        142 iteraciones, 0.202 s
+Hilo  85:        149 iteraciones, 0.202 s
+Hilo  86:        129 iteraciones, 0.189 s
+Hilo  87:        127 iteraciones, 0.196 s
+Hilo  88:        131 iteraciones, 0.178 s
+Hilo  89:        123 iteraciones, 0.186 s
+Hilo  90:        125 iteraciones, 0.187 s
+Hilo  91:        125 iteraciones, 0.192 s
+Hilo  92:        129 iteraciones, 0.181 s
+Hilo  93:        130 iteraciones, 0.193 s
+Hilo  94:        131 iteraciones, 0.192 s
+Hilo  95:        136 iteraciones, 0.182 s
+Hilo  96:        126 iteraciones, 0.173 s
+Hilo  97:        122 iteraciones, 0.190 s
+Hilo  98:        122 iteraciones, 0.168 s
+Hilo  99:        119 iteraciones, 0.175 s
+Hilo 100:        130 iteraciones, 0.171 s
+Hilo 101:        128 iteraciones, 0.177 s
+Hilo 102:        132 iteraciones, 0.179 s
+Hilo 103:        110 iteraciones, 0.202 s
+Hilo 104:        118 iteraciones, 0.228 s
+Hilo 105:        103 iteraciones, 0.228 s
+Hilo 106:        111 iteraciones, 0.228 s
+Hilo 107:        109 iteraciones, 0.226 s
+Hilo 108:        103 iteraciones, 0.215 s
+Hilo 109:        105 iteraciones, 0.214 s
+Hilo 110:        100 iteraciones, 0.215 s
+Hilo 111:         99 iteraciones, 0.214 s
+Hilo 112:         99 iteraciones, 0.221 s
+Hilo 113:        106 iteraciones, 0.226 s
+Hilo 114:        101 iteraciones, 0.224 s
+Hilo 115:         99 iteraciones, 0.226 s
+Hilo 116:        108 iteraciones, 0.228 s
+Hilo 117:        113 iteraciones, 0.228 s
+Hilo 118:        112 iteraciones, 0.227 s
+Hilo 119:        116 iteraciones, 0.227 s
+Hilos que participaron: 40 (de 120 activos globales)
+Desbalance maximo: 26.4%
+Total iteraciones: 4827
+====================================
+
+--- BALANCE DE CARGA (Shift-Before N3) ---
+Hilo   0:       3924 iteraciones, 1.758 s
+Hilo   1:       5795 iteraciones, 1.719 s
+Hilo   2:       5924 iteraciones, 1.730 s
+Hilo   3:       5060 iteraciones, 1.731 s
+Hilo   4:       6138 iteraciones, 1.725 s
+Hilo   5:       4052 iteraciones, 1.756 s
+Hilo   6:       5840 iteraciones, 1.669 s
+Hilo   7:       4094 iteraciones, 1.730 s
+Hilo   8:       5738 iteraciones, 1.672 s
+Hilo   9:       4414 iteraciones, 1.734 s
+Hilo  10:       5614 iteraciones, 1.640 s
+Hilo  11:       6417 iteraciones, 1.665 s
+Hilo  12:       5699 iteraciones, 1.662 s
+Hilo  13:       5553 iteraciones, 1.648 s
+Hilo  14:       5563 iteraciones, 1.641 s
+Hilo  15:       4125 iteraciones, 1.750 s
+Hilo  16:       4149 iteraciones, 1.740 s
+Hilo  17:       5663 iteraciones, 1.688 s
+Hilo  18:       6556 iteraciones, 1.721 s
+Hilo  19:       5606 iteraciones, 1.665 s
+Hilo  20:       3824 iteraciones, 1.742 s
+Hilo  21:       5724 iteraciones, 1.682 s
+Hilo  22:       3678 iteraciones, 1.732 s
+Hilo  23:       4138 iteraciones, 1.722 s
+Hilo  24:       3901 iteraciones, 1.749 s
+Hilo  25:       5991 iteraciones, 1.662 s
+Hilo  26:       3900 iteraciones, 1.751 s
+Hilo  27:       5393 iteraciones, 1.645 s
+Hilo  28:       6139 iteraciones, 1.716 s
+Hilo  29:       5919 iteraciones, 1.653 s
+Hilo  30:       3734 iteraciones, 1.740 s
+Hilo  31:       6254 iteraciones, 1.667 s
+Hilo  32:       6432 iteraciones, 1.665 s
+Hilo  33:       6573 iteraciones, 1.662 s
+Hilo  34:       5762 iteraciones, 1.645 s
+Hilo  35:       3460 iteraciones, 1.737 s
+Hilo  36:       3862 iteraciones, 1.732 s
+Hilo  37:       4112 iteraciones, 1.730 s
+Hilo  38:       5903 iteraciones, 1.646 s
+Hilo  39:       4293 iteraciones, 1.727 s
+Hilos que participaron: 40 (de 120 activos globales)
+Desbalance maximo: 6.7%
+Total iteraciones: 204916
+====================================
+

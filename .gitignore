@@ -1,0 +1,29 @@
+# --- Binarios compilados -------------------------------------------------
+Optimizer_3.1_FV/mineplan
+Optimizer_3.1_FV/mineplan_seq
+Optimizer_3.1_FV/mineplan_mac
+Optimizer_3.1_FV/mineplan.orig
+Optimizer_3.1_FV/benchmark
+Optimizer_3.1_FV/trace_mejor_permutacion
+MineFlow/mineflow
+*.o
+*.out
+
+# --- Salidas regenerables ------------------------------------------------
+Optimizer_3.1_FV/dataForUPL/*.dat
+Optimizer_3.1_FV/dataForUPL/UPLscenario*.txt
+Optimizer_3.1_FV/sensor/result.txt
+Optimizer_3.1_FV/sensor/period_results.csv
+Optimizer_3.1_FV/resultados_sweep/
+Optimizer_3.1_FV/sweep.out
+Optimizer_3.1_FV/nohup.out
+
+# --- Respaldos locales del port ------------------------------------------
+*.preport
+*.bak
+
+# --- Datos de ejemplo del upstream de MineFlow (46 MB, no se usan aqui) --
+MineFlow/data/
+
+# --- Basura del sistema --------------------------------------------------
+.DS_Store

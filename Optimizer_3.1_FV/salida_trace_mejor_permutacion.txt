@@ -1,0 +1,691 @@
+###########################################################################
+##                                                                       ##
+##     TRAZABILIDAD EXHAUSTIVA: MEJOR PERMUTACION FIJA [SB, SA, E]       ##
+##     Instancia: configuration/configuration1.txt
+##                                                                       ##
+###########################################################################
+
+------------------------------------------------------------
+->Loading configuration file.....
+  NumberOfThreads=all detected. Using 40 hardware threads.
+  OK
+
+------------------------------------------------------------
+->Creating the structure of the orebody and establishing connections of precedence between mineblocks.....
+  OK
+->Loading data from a single scenario file (validation mode).....
+  mineblocks/escenario00.txt
+  OK
+->Assigning ConsecutivePosition and costs (skipping MineFlow / UPL).....
+  The number of blocks considered for the validation is: 14040
+  OK
+
+------------------------------------------------------------
+->WarmStart disabled. Starting from empty initial solution...
+->Calculating MiningCapacity Constraint
+  Period: 0 -> Total Mining Capacity: 1000000 - Period Mining Capacity: 0.000000
+  Period: 1 -> Total Mining Capacity: 1000000 - Period Mining Capacity: 0.000000
+  Period: 2 -> Total Mining Capacity: 1000000 - Period Mining Capacity: 0.000000
+  Period: 3 -> Total Mining Capacity: 1000000 - Period Mining Capacity: 0.000000
+  Period: 4 -> Total Mining Capacity: 1000000 - Period Mining Capacity: 0.000000
+  OK
+
+------------------------------------------------------------
+->Initializing processing optimization state (matheuristic).....
+  Period: 0 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 1 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 2 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 3 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 4 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Initial solution -> Expected mining cost: 0.000000 - Processing value: 0.000000 - NPV: 0.000000
+  OK
+
+===========================================================================
+ESTADO INICIAL:
+  NPV Inicial de la Solucion: $0.00
+  Numero de Periodos: 5
+  Secuencia VND Fija: [Shift-Before (3) -> Shift-After (2) -> Exchange (1)]
+===========================================================================
+
+
+================================================================================
+>>> INICIO DEL CICLO 1 | NPV al iniciar ciclo: $0.00
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P5 -> P4 | Bloque ID  9891 (X=10, Y=7, Z=10) | $0.00 -> $16274167.02 | Delta: +$16274167.02 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] P4 -> P3 | Bloque ID  9891 (X=10, Y=7, Z=10) | $16274167.02 -> $17576099.96 | Delta: +$1301932.94 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] P5 -> P4 | Bloque ID  8763 (X=16, Y=5, Z=9) | $17576099.96 -> $28566078.92 | Delta: +$10989978.96 [MEJORA ESTRICTA]
+    [MOVIMIENTO 4] P3 -> P2 | Bloque ID  9891 (X=10, Y=7, Z=10) | $28566078.92 -> $29972166.47 | Delta: +$1406087.55 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] P4 -> P3 | Bloque ID  8763 (X=16, Y=5, Z=9) | $29972166.47 -> $30851364.02 | Delta: +$879197.56 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] P5 -> P4 | Bloque ID 10346 (X=6, Y=24, Z=10) | $30851364.02 -> $34852063.48 | Delta: +$4000699.45 [MEJORA ESTRICTA]
+    [MOVIMIENTO 7] P2 -> P1 | Bloque ID  9891 (X=10, Y=7, Z=10) | $34852063.48 -> $36370637.99 | Delta: +$1518574.51 [MEJORA ESTRICTA]
+    [MOVIMIENTO 8] P3 -> P2 | Bloque ID  8763 (X=16, Y=5, Z=9) | $36370637.99 -> $37320171.29 | Delta: +$949533.30 [MEJORA ESTRICTA]
+    [MOVIMIENTO 9] P4 -> P3 | Bloque ID 10346 (X=6, Y=24, Z=10) | $37320171.29 -> $37640226.83 | Delta: +$320055.54 [MEJORA ESTRICTA]
+    [MOVIMIENTO 10] P5 -> P4 | Bloque ID  7706 (X=12, Y=6, Z=8) | $37640226.83 -> $41569627.30 | Delta: +$3929400.48 [MEJORA ESTRICTA]
+    [MOVIMIENTO 11] P1 -> P0 | Bloque ID  9891 (X=10, Y=7, Z=10) | $41569627.30 -> $43209687.74 | Delta: +$1640060.44 [MEJORA ESTRICTA]
+    [MOVIMIENTO 12] P2 -> P1 | Bloque ID  8763 (X=16, Y=5, Z=9) | $43209687.74 -> $44235183.64 | Delta: +$1025495.90 [MEJORA ESTRICTA]
+    [MOVIMIENTO 13] P3 -> P2 | Bloque ID 10346 (X=6, Y=24, Z=10) | $44235183.64 -> $44580843.59 | Delta: +$345659.95 [MEJORA ESTRICTA]
+    [MOVIMIENTO 14] P4 -> P3 | Bloque ID  7706 (X=12, Y=6, Z=8) | $44580843.59 -> $44895195.02 | Delta: +$314351.43 [MEJORA ESTRICTA]
+    [MOVIMIENTO 15] P5 -> P4 | Bloque ID  8890 (X=8, Y=10, Z=9) | $44895195.02 -> $46585623.22 | Delta: +$1690428.20 [MEJORA ESTRICTA]
+    [MOVIMIENTO 16] P1 -> P0 | Bloque ID 11921 (X=15, Y=2, Z=12) | $46585623.22 -> $47564835.15 | Delta: +$979211.93 [MEJORA ESTRICTA]
+    [MOVIMIENTO 17] P2 -> P1 | Bloque ID 12558 (X=4, Y=26, Z=12) | $47564835.15 -> $50958278.18 | Delta: +$3393443.02 [MEJORA ESTRICTA]
+    [MOVIMIENTO 18] P3 -> P2 | Bloque ID  8785 (X=11, Y=6, Z=9) | $50958278.18 -> $51710872.95 | Delta: +$752594.78 [MEJORA ESTRICTA]
+    [MOVIMIENTO 19] P4 -> P3 | Bloque ID 12127 (X=5, Y=10, Z=12) | $51710872.95 -> $52648960.04 | Delta: +$938087.08 [MEJORA ESTRICTA]
+    [MOVIMIENTO 20] P5 -> P4 | Bloque ID  8765 (X=18, Y=5, Z=9) | $52648960.04 -> $54617144.59 | Delta: +$1968184.55 [MEJORA ESTRICTA]
+    [MOVIMIENTO 21] P1 -> P0 | Bloque ID 12972 (X=13, Y=1, Z=13) | $54617144.59 -> $55017864.26 | Delta: +$400719.67 [MEJORA ESTRICTA]
+    [MOVIMIENTO 22] P2 -> P1 | Bloque ID 12532 (X=5, Y=25, Z=12) | $55017864.26 -> $55552005.93 | Delta: +$534141.68 [MEJORA ESTRICTA]
+    [MOVIMIENTO 23] P3 -> P2 | Bloque ID 11917 (X=11, Y=2, Z=12) | $55552005.93 -> $55901536.71 | Delta: +$349530.78 [MEJORA ESTRICTA]
+    [MOVIMIENTO 24] P4 -> P3 | Bloque ID  9942 (X=7, Y=9, Z=10) | $55901536.71 -> $56314625.62 | Delta: +$413088.91 [MEJORA ESTRICTA]
+    [MOVIMIENTO 25] P5 -> P4 | Bloque ID 11622 (X=13, Y=31, Z=11) | $56314625.62 -> $58856535.29 | Delta: +$2541909.67 [MEJORA ESTRICTA]
+    [MOVIMIENTO 26] P1 -> P0 | Bloque ID 11979 (X=19, Y=4, Z=12) | $58856535.29 -> $59108856.25 | Delta: +$252320.96 [MEJORA ESTRICTA]
+    [MOVIMIENTO 27] P2 -> P1 | Bloque ID 12452 (X=6, Y=22, Z=12) | $59108856.25 -> $59210047.49 | Delta: +$101191.24 [MEJORA ESTRICTA]
+    [MOVIMIENTO 28] P3 -> P2 | Bloque ID 13234 (X=5, Y=11, Z=13) | $59210047.49 -> $59372426.97 | Delta: +$162379.48 [MEJORA ESTRICTA]
+    [MOVIMIENTO 29] P4 -> P3 | Bloque ID 12675 (X=13, Y=30, Z=12) | $59372426.97 -> $59512989.96 | Delta: +$140563.00 [MEJORA ESTRICTA]
+    [MOVIMIENTO 30] P5 -> P4 | Bloque ID 12310 (X=26, Y=16, Z=12) | $59512989.96 -> $60720353.47 | Delta: +$1207363.50 [MEJORA ESTRICTA]
+    [MOVIMIENTO 31] P1 -> P0 | Bloque ID 12452 (X=6, Y=22, Z=12) | $60720353.47 -> $61242018.99 | Delta: +$521665.52 [MEJORA ESTRICTA]
+    [MOVIMIENTO 32] P2 -> P1 | Bloque ID 12970 (X=11, Y=1, Z=13) | $61242018.99 -> $61368503.94 | Delta: +$126484.95 [MEJORA ESTRICTA]
+    [MOVIMIENTO 33] P3 -> P2 | Bloque ID 11024 (X=9, Y=9, Z=11) | $61368503.94 -> $61439062.81 | Delta: +$70558.87 [MEJORA ESTRICTA]
+    [MOVIMIENTO 34] P4 -> P3 | Bloque ID  9818 (X=18, Y=4, Z=10) | $61439062.81 -> $61553075.30 | Delta: +$114012.49 [MEJORA ESTRICTA]
+    [MOVIMIENTO 35] P5 -> P4 | Bloque ID 10292 (X=6, Y=22, Z=10) | $61553075.30 -> $62536365.29 | Delta: +$983289.99 [MEJORA ESTRICTA]
+    [MOVIMIENTO 36] P1 -> P0 | Bloque ID 10870 (X=17, Y=3, Z=11) | $62536365.29 -> $62961981.37 | Delta: +$425616.09 [MEJORA ESTRICTA]
+    [MOVIMIENTO 37] P2 -> P1 | Bloque ID  9892 (X=11, Y=7, Z=10) | $62961981.37 -> $63048082.87 | Delta: +$86101.50 [MEJORA ESTRICTA]
+    [MOVIMIENTO 38] P3 -> P2 | Bloque ID  9818 (X=18, Y=4, Z=10) | $63048082.87 -> $63223640.64 | Delta: +$175557.77 [MEJORA ESTRICTA]
+    [MOVIMIENTO 39] P4 -> P3 | Bloque ID 12310 (X=26, Y=16, Z=12) | $63223640.64 -> $63757623.72 | Delta: +$533983.08 [MEJORA ESTRICTA]
+    [MOVIMIENTO 40] P5 -> P4 | Bloque ID 11623 (X=14, Y=31, Z=11) | $63757623.72 -> $64279085.83 | Delta: +$521462.10 [MEJORA ESTRICTA]
+    [MOVIMIENTO 41] P1 -> P0 | Bloque ID 10871 (X=18, Y=3, Z=11) | $64279085.83 -> $64392762.05 | Delta: +$113676.23 [MEJORA ESTRICTA]
+    [MOVIMIENTO 42] P2 -> P1 | Bloque ID  9818 (X=18, Y=4, Z=10) | $64392762.05 -> $64542042.83 | Delta: +$149280.77 [MEJORA ESTRICTA]
+    [MOVIMIENTO 43] P3 -> P2 | Bloque ID 12310 (X=26, Y=16, Z=12) | $64542042.83 -> $64747798.23 | Delta: +$205755.41 [MEJORA ESTRICTA]
+    [MOVIMIENTO 44] P4 -> P3 | Bloque ID 11345 (X=6, Y=21, Z=11) | $64747798.23 -> $65194961.16 | Delta: +$447162.92 [MEJORA ESTRICTA]
+    [MOVIMIENTO 45] P5 -> P4 | Bloque ID 12668 (X=6, Y=30, Z=12) | $65194961.16 -> $65836879.24 | Delta: +$641918.08 [MEJORA ESTRICTA]
+    [MOVIMIENTO 46] P1 -> P0 | Bloque ID 12999 (X=13, Y=2, Z=13) | $65836879.24 -> $65911508.95 | Delta: +$74629.71 [MEJORA ESTRICTA]
+    [MOVIMIENTO 47] P2 -> P1 | Bloque ID 12310 (X=26, Y=16, Z=12) | $65911508.95 -> $66067837.52 | Delta: +$156328.57 [MEJORA ESTRICTA]
+    [MOVIMIENTO 48] P3 -> P2 | Bloque ID 11345 (X=6, Y=21, Z=11) | $66067837.52 -> $66237235.68 | Delta: +$169398.16 [MEJORA ESTRICTA]
+    [MOVIMIENTO 49] P4 -> P3 | Bloque ID  9943 (X=8, Y=9, Z=10) | $66237235.68 -> $66262053.72 | Delta: +$24818.04 [MEJORA ESTRICTA]
+    [MOVIMIENTO 50] P5 -> P4 | Bloque ID 12337 (X=26, Y=17, Z=12) | $66262053.72 -> $66633474.35 | Delta: +$371420.63 [MEJORA ESTRICTA]
+    [MOVIMIENTO 51] P1 -> P0 | Bloque ID 11926 (X=20, Y=2, Z=12) | $66633474.35 -> $66703359.76 | Delta: +$69885.41 [MEJORA ESTRICTA]
+    [MOVIMIENTO 52] P2 -> P1 | Bloque ID 13449 (X=4, Y=19, Z=13) | $66703359.76 -> $66894364.07 | Delta: +$191004.30 [MEJORA ESTRICTA]
+    [MOVIMIENTO 53] P3 -> P2 | Bloque ID 12675 (X=13, Y=30, Z=12) | $66894364.07 -> $66959533.76 | Delta: +$65169.69 [MEJORA ESTRICTA]
+    [MOVIMIENTO 54] P4 -> P3 | Bloque ID 12701 (X=12, Y=31, Z=12) | $66959533.76 -> $66988195.51 | Delta: +$28661.75 [MEJORA ESTRICTA]
+    [MOVIMIENTO 55] P5 -> P4 | Bloque ID  8811 (X=10, Y=7, Z=9) | $66988195.51 -> $67393089.38 | Delta: +$404893.87 [MEJORA ESTRICTA]
+    [MOVIMIENTO 56] P2 -> P1 | Bloque ID 11024 (X=9, Y=9, Z=11) | $67393089.38 -> $67496272.99 | Delta: +$103183.61 [MEJORA ESTRICTA]
+    [MOVIMIENTO 57] P3 -> P2 | Bloque ID 11051 (X=9, Y=10, Z=11) | $67496272.99 -> $67542753.25 | Delta: +$46480.26 [MEJORA ESTRICTA]
+    [MOVIMIENTO 58] P4 -> P3 | Bloque ID  9997 (X=8, Y=11, Z=10) | $67542753.25 -> $67718500.75 | Delta: +$175747.50 [MEJORA ESTRICTA]
+    [MOVIMIENTO 59] P5 -> P4 | Bloque ID 10265 (X=6, Y=21, Z=10) | $67718500.75 -> $68160953.24 | Delta: +$442452.49 [MEJORA ESTRICTA]
+    [MOVIMIENTO 60] P3 -> P2 | Bloque ID 12701 (X=12, Y=31, Z=12) | $68160953.24 -> $68201190.98 | Delta: +$40237.74 [MEJORA ESTRICTA]
+    [MOVIMIENTO 61] P4 -> P3 | Bloque ID 11318 (X=6, Y=20, Z=11) | $68201190.98 -> $68250700.05 | Delta: +$49509.07 [MEJORA ESTRICTA]
+    [MOVIMIENTO 62] P5 -> P4 | Bloque ID 12065 (X=24, Y=7, Z=12) | $68250700.05 -> $68534747.75 | Delta: +$284047.70 [MEJORA ESTRICTA]
+    [MOVIMIENTO 63] P3 -> P2 | Bloque ID 13260 (X=4, Y=12, Z=13) | $68534747.75 -> $68655529.16 | Delta: +$120781.41 [MEJORA ESTRICTA]
+    [MOVIMIENTO 64] P4 -> P3 | Bloque ID 12677 (X=15, Y=30, Z=12) | $68655529.16 -> $68692532.10 | Delta: +$37002.94 [MEJORA ESTRICTA]
+    [MOVIMIENTO 65] P5 -> P4 | Bloque ID  8838 (X=10, Y=8, Z=9) | $68692532.10 -> $69075652.02 | Delta: +$383119.92 [MEJORA ESTRICTA]
+    [MOVIMIENTO 66] P3 -> P2 | Bloque ID 11916 (X=10, Y=2, Z=12) | $69075652.02 -> $69149597.29 | Delta: +$73945.27 [MEJORA ESTRICTA]
+    [MOVIMIENTO 67] P4 -> P3 | Bloque ID 12676 (X=14, Y=30, Z=12) | $69149597.29 -> $69163564.01 | Delta: +$13966.72 [MEJORA ESTRICTA]
+    [MOVIMIENTO 68] P5 -> P4 | Bloque ID 11624 (X=15, Y=31, Z=11) | $69163564.01 -> $69390755.77 | Delta: +$227191.76 [MEJORA ESTRICTA]
+    [MOVIMIENTO 69] P3 -> P2 | Bloque ID 13757 (X=15, Y=30, Z=13) | $69390755.77 -> $69414108.92 | Delta: +$23353.15 [MEJORA ESTRICTA]
+    [MOVIMIENTO 70] P4 -> P3 | Bloque ID 12702 (X=13, Y=31, Z=12) | $69414108.92 -> $69483060.22 | Delta: +$68951.29 [MEJORA ESTRICTA]
+    [MOVIMIENTO 71] P5 -> P4 | Bloque ID  8762 (X=15, Y=5, Z=9) | $69483060.22 -> $69666510.45 | Delta: +$183450.23 [MEJORA ESTRICTA]
+    [MOVIMIENTO 72] P4 -> P3 | Bloque ID 11372 (X=6, Y=22, Z=11) | $69666510.45 -> $69671626.34 | Delta: +$5115.89 [MEJORA ESTRICTA]
+    [MOVIMIENTO 73] P5 -> P4 | Bloque ID 10319 (X=6, Y=23, Z=10) | $69671626.34 -> $69798838.91 | Delta: +$127212.57 [MEJORA ESTRICTA]
+    [MOVIMIENTO 74] P5 -> P4 | Bloque ID 13831 (X=8, Y=33, Z=13) | $69798838.91 -> $69907842.78 | Delta: +$109003.87 [MEJORA ESTRICTA]
+    [MOVIMIENTO 75] P4 -> P3 | Bloque ID  8762 (X=15, Y=5, Z=9) | $69907842.78 -> $69912375.70 | Delta: +$4532.91 [MEJORA ESTRICTA]
+    [MOVIMIENTO 76] P5 -> P4 | Bloque ID  8764 (X=17, Y=5, Z=9) | $69912375.70 -> $70002168.91 | Delta: +$89793.21 [MEJORA ESTRICTA]
+    [MOVIMIENTO 77] P3 -> P2 | Bloque ID 11372 (X=6, Y=22, Z=11) | $70002168.91 -> $70004827.51 | Delta: +$2658.61 [MEJORA ESTRICTA]
+    [MOVIMIENTO 78] P4 -> P3 | Bloque ID 13831 (X=8, Y=33, Z=13) | $70004827.51 -> $70006130.66 | Delta: +$1303.14 [MEJORA ESTRICTA]
+    [MOVIMIENTO 79] P5 -> P4 | Bloque ID 13326 (X=16, Y=14, Z=13) | $70006130.66 -> $70055167.61 | Delta: +$49036.95 [MEJORA ESTRICTA]
+    [MOVIMIENTO 80] P5 -> P4 | Bloque ID  8761 (X=14, Y=5, Z=9) | $70055167.61 -> $70099191.13 | Delta: +$44023.52 [MEJORA ESTRICTA]
+    [MOVIMIENTO 81] P5 -> P4 | Bloque ID 13516 (X=17, Y=21, Z=13) | $70099191.13 -> $70121823.96 | Delta: +$22632.83 [MEJORA ESTRICTA]
+    [MOVIMIENTO 82] P4 -> P3 | Bloque ID 12703 (X=14, Y=31, Z=12) | $70121823.96 -> $70123555.27 | Delta: +$1731.31 [MEJORA ESTRICTA]
+    [MOVIMIENTO 83] P5 -> P4 | Bloque ID 13489 (X=17, Y=20, Z=13) | $70123555.27 -> $70142221.21 | Delta: +$18665.94 [MEJORA ESTRICTA]
+    [MOVIMIENTO 84] P3 -> P2 | Bloque ID 13127 (X=6, Y=7, Z=13) | $70142221.21 -> $70149802.49 | Delta: +$7581.28 [MEJORA ESTRICTA]
+    [MOVIMIENTO 85] P5 -> P4 | Bloque ID 13398 (X=7, Y=17, Z=13) | $70149802.49 -> $70165197.97 | Delta: +$15395.48 [MEJORA ESTRICTA]
+    [MOVIMIENTO 86] P3 -> P2 | Bloque ID 13208 (X=6, Y=10, Z=13) | $70165197.97 -> $70167268.14 | Delta: +$2070.16 [MEJORA ESTRICTA]
+    [MOVIMIENTO 87] P4 -> P3 | Bloque ID 13454 (X=9, Y=19, Z=13) | $70167268.14 -> $70169657.30 | Delta: +$2389.16 [MEJORA ESTRICTA]
+    [MOVIMIENTO 88] P5 -> P4 | Bloque ID 13432 (X=14, Y=18, Z=13) | $70169657.30 -> $70175816.89 | Delta: +$6159.59 [MEJORA ESTRICTA]
+    [MOVIMIENTO 89] P3 -> P2 | Bloque ID 13425 (X=7, Y=18, Z=13) | $70175816.89 -> $70175836.55 | Delta: +$19.66 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 90] P5 -> P4 | Bloque ID 13017 (X=4, Y=3, Z=13) | $70175816.89 -> $70179865.44 | Delta: +$4048.55 [MEJORA ESTRICTA]
+    [MOVIMIENTO 91] P4 -> P3 | Bloque ID 13748 (X=6, Y=30, Z=13) | $70179865.44 -> $70181695.09 | Delta: +$1829.66 [MEJORA ESTRICTA]
+    [MOVIMIENTO 92] P5 -> P4 | Bloque ID 12064 (X=23, Y=7, Z=12) | $70181695.09 -> $70183844.66 | Delta: +$2149.56 [MEJORA ESTRICTA]
+    [MOVIMIENTO 93] P4 -> P3 | Bloque ID 13812 (X=16, Y=32, Z=13) | $70183844.66 -> $70184205.92 | Delta: +$361.27 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-Before:
+     Movimientos ejecutados: 93
+     Delta neto de vecindad: +$70184205.92
+     NPV resultante:         $70184205.92
+     Tiempo:                 0.14 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=6/6, Shift-Before=1/6]
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P4 -> P5 | Bloque ID 13197 (X=22, Y=9, Z=13) | $70184205.92 -> $70301979.74 | Delta: +$117773.82 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] P3 -> P4 | Bloque ID 10994 (X=6, Y=8, Z=11) | $70301979.74 -> $70357445.89 | Delta: +$55466.15 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] P2 -> P3 | Bloque ID 12157 (X=8, Y=11, Z=12) | $70357445.89 -> $70382299.56 | Delta: +$24853.67 [MEJORA ESTRICTA]
+    [MOVIMIENTO 4] P4 -> P5 | Bloque ID 10994 (X=6, Y=8, Z=11) | $70382299.56 -> $70476565.09 | Delta: +$94265.53 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] P3 -> P4 | Bloque ID 12100 (X=5, Y=9, Z=12) | $70476565.09 -> $70580540.77 | Delta: +$103975.69 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] P2 -> P3 | Bloque ID 13264 (X=8, Y=12, Z=13) | $70580540.77 -> $70590481.14 | Delta: +$9940.37 [MEJORA ESTRICTA]
+    [MOVIMIENTO 7] P4 -> P5 | Bloque ID 11021 (X=6, Y=9, Z=11) | $70590481.14 -> $70654772.43 | Delta: +$64291.29 [MEJORA ESTRICTA]
+    [MOVIMIENTO 8] P3 -> P4 | Bloque ID  9810 (X=10, Y=4, Z=10) | $70654772.43 -> $70744550.57 | Delta: +$89778.13 [MEJORA ESTRICTA]
+    [MOVIMIENTO 9] P4 -> P5 | Bloque ID 13196 (X=21, Y=9, Z=13) | $70744550.57 -> $70814750.97 | Delta: +$70200.40 [MEJORA ESTRICTA]
+    [MOVIMIENTO 10] P3 -> P4 | Bloque ID 12966 (X=7, Y=1, Z=13) | $70814750.97 -> $70890865.35 | Delta: +$76114.39 [MEJORA ESTRICTA]
+    [MOVIMIENTO 11] P2 -> P3 | Bloque ID 12159 (X=10, Y=11, Z=12) | $70890865.35 -> $70895265.00 | Delta: +$4399.64 [MEJORA ESTRICTA]
+    [MOVIMIENTO 12] P4 -> P5 | Bloque ID 12966 (X=7, Y=1, Z=13) | $70895265.00 -> $70971276.93 | Delta: +$76011.94 [MEJORA ESTRICTA]
+    [MOVIMIENTO 13] P3 -> P4 | Bloque ID 13246 (X=17, Y=11, Z=13) | $70971276.93 -> $71004449.33 | Delta: +$33172.40 [MEJORA ESTRICTA]
+    [MOVIMIENTO 14] P2 -> P3 | Bloque ID 12993 (X=7, Y=2, Z=13) | $71004449.33 -> $71041873.98 | Delta: +$37424.65 [MEJORA ESTRICTA]
+    [MOVIMIENTO 15] P1 -> P2 | Bloque ID 13195 (X=20, Y=9, Z=13) | $71041873.98 -> $71090721.40 | Delta: +$48847.42 [MEJORA ESTRICTA]
+    [MOVIMIENTO 16] P0 -> P1 | Bloque ID 13053 (X=13, Y=4, Z=13) | $71090721.40 -> $71112496.76 | Delta: +$21775.36 [MEJORA ESTRICTA]
+    [MOVIMIENTO 17] P4 -> P5 | Bloque ID 11927 (X=21, Y=2, Z=12) | $71112496.76 -> $71124617.80 | Delta: +$12121.05 [MEJORA ESTRICTA]
+    [MOVIMIENTO 18] P3 -> P4 | Bloque ID 13245 (X=16, Y=11, Z=13) | $71124617.80 -> $71144481.38 | Delta: +$19863.58 [MEJORA ESTRICTA]
+    [MOVIMIENTO 19] P2 -> P3 | Bloque ID 13217 (X=15, Y=10, Z=13) | $71144481.38 -> $71171148.14 | Delta: +$26666.76 [MEJORA ESTRICTA]
+    [MOVIMIENTO 20] P1 -> P2 | Bloque ID 13168 (X=20, Y=8, Z=13) | $71171148.14 -> $71209273.35 | Delta: +$38125.21 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-After:
+     Movimientos ejecutados: 20
+     Delta neto de vecindad: +$1025067.43
+     NPV resultante:         $71209273.35
+     Tiempo:                 0.01 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=1/6, Shift-Before=6/6]
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] Intercambio P0<->P1 | B1=12972 y B2=13584 | $71209273.35 -> $71245958.56 | Delta: +$36685.21 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] Intercambio P1<->P2 | B1=9870 y B2=13502 | $71245958.56 -> $71276134.84 | Delta: +$30176.28 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] Intercambio P2<->P3 | B1=13208 y B2=13098 | $71276134.84 -> $71390713.18 | Delta: +$114578.34 [MEJORA ESTRICTA]
+    [MOVIMIENTO 4] Intercambio P3<->P4 | B1=13812 y B2=13475 | $71390713.18 -> $71424632.72 | Delta: +$33919.54 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] Intercambio P4<->P5 | B1=8813 y B2=13694 | $71424632.72 -> $71457723.61 | Delta: +$33090.89 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] Intercambio P0<->P1 | B1=12452 y B2=13666 | $71457723.61 -> $71482579.38 | Delta: +$24855.77 [MEJORA ESTRICTA]
+    [MOVIMIENTO 7] Intercambio P1<->P2 | B1=9869 y B2=13098 | $71482579.38 -> $71501241.52 | Delta: +$18662.14 [MEJORA ESTRICTA]
+    [MOVIMIENTO 8] Intercambio P2<->P3 | B1=13263 y B2=13125 | $71501241.52 -> $71619163.13 | Delta: +$117921.61 [MEJORA ESTRICTA]
+    [MOVIMIENTO 9] Intercambio P3<->P4 | B1=9997 y B2=8761 | $71619163.13 -> $71627701.33 | Delta: +$8538.21 [MEJORA ESTRICTA]
+    [MOVIMIENTO 10] Intercambio P4<->P5 | B1=9997 y B2=13762 | $71627701.33 -> $71659894.21 | Delta: +$32192.88 [MEJORA ESTRICTA]
+    [MOVIMIENTO 11] Intercambio P0<->P1 | B1=13559 y B2=13586 | $71659894.21 -> $71682543.96 | Delta: +$22649.74 [MEJORA ESTRICTA]
+    [MOVIMIENTO 12] Intercambio P1<->P2 | B1=10977 y B2=13781 | $71682543.96 -> $71697894.53 | Delta: +$15350.58 [MEJORA ESTRICTA]
+    [MOVIMIENTO 13] Intercambio P2<->P3 | B1=11916 y B2=13152 | $71697894.53 -> $71710586.52 | Delta: +$12691.99 [MEJORA ESTRICTA]
+    [MOVIMIENTO 14] Intercambio P3<->P4 | B1=11076 y B2=13812 | $71710586.52 -> $71722247.86 | Delta: +$11661.34 [MEJORA ESTRICTA]
+    [MOVIMIENTO 15] Intercambio P4<->P5 | B1=12981 y B2=12063 | $71722247.86 -> $71727439.93 | Delta: +$5192.07 [MEJORA ESTRICTA]
+    [MOVIMIENTO 16] Intercambio P0<->P1 | B1=13533 y B2=13781 | $71727439.93 -> $71742437.13 | Delta: +$14997.20 [MEJORA ESTRICTA]
+    [MOVIMIENTO 17] Intercambio P1<->P2 | B1=12452 y B2=13757 | $71742437.13 -> $71750704.04 | Delta: +$8266.91 [MEJORA ESTRICTA]
+    [MOVIMIENTO 18] Intercambio P2<->P3 | B1=9866 y B2=13785 | $71750704.04 -> $71765692.28 | Delta: +$14988.24 [MEJORA ESTRICTA]
+    [MOVIMIENTO 19] Intercambio P3<->P4 | B1=11077 y B2=13326 | $71765692.28 -> $71769207.54 | Delta: +$3515.26 [MEJORA ESTRICTA]
+    [MOVIMIENTO 20] Intercambio P0<->P1 | B1=13532 y B2=13390 | $71769207.54 -> $71782154.31 | Delta: +$12946.77 [MEJORA ESTRICTA]
+    [MOVIMIENTO 21] Intercambio P1<->P2 | B1=13532 y B2=13783 | $71782154.31 -> $71795459.99 | Delta: +$13305.67 [MEJORA ESTRICTA]
+    [MOVIMIENTO 22] Intercambio P2<->P3 | B1=13267 y B2=13748 | $71795459.99 -> $71808241.48 | Delta: +$12781.50 [MEJORA ESTRICTA]
+    [MOVIMIENTO 23] Intercambio P3<->P4 | B1=12154 y B2=13117 | $71808241.48 -> $71811009.93 | Delta: +$2768.45 [MEJORA ESTRICTA]
+    [MOVIMIENTO 24] Intercambio P0<->P1 | B1=13505 y B2=13757 | $71811009.93 -> $71820836.41 | Delta: +$9826.48 [MEJORA ESTRICTA]
+    [MOVIMIENTO 25] Intercambio P1<->P2 | B1=13505 y B2=10974 | $71820836.41 -> $71825884.11 | Delta: +$5047.70 [MEJORA ESTRICTA]
+    [MOVIMIENTO 26] Intercambio P2<->P3 | B1=12701 y B2=13831 | $71825884.11 -> $71828849.53 | Delta: +$2965.41 [MEJORA ESTRICTA]
+    [MOVIMIENTO 27] Intercambio P3<->P4 | B1=11104 y B2=13775 | $71828849.53 -> $71832218.42 | Delta: +$3368.89 [MEJORA ESTRICTA]
+    [MOVIMIENTO 28] Intercambio P0<->P1 | B1=10871 y B2=13783 | $71832218.42 -> $71841160.28 | Delta: +$8941.86 [MEJORA ESTRICTA]
+    [MOVIMIENTO 29] Intercambio P1<->P2 | B1=12532 y B2=13127 | $71841160.28 -> $71842810.66 | Delta: +$1650.38 [MEJORA ESTRICTA]
+    [MOVIMIENTO 30] Intercambio P2<->P3 | B1=13753 y B2=13812 | $71842810.66 -> $71855913.19 | Delta: +$13102.53 [MEJORA ESTRICTA]
+    [MOVIMIENTO 31] Intercambio P3<->P4 | B1=12127 y B2=13089 | $71855913.19 -> $71857419.08 | Delta: +$1505.89 [MEJORA ESTRICTA]
+    [MOVIMIENTO 32] Intercambio P0<->P1 | B1=13506 y B2=13389 | $71857419.08 -> $71865678.39 | Delta: +$8259.31 [MEJORA ESTRICTA]
+    [MOVIMIENTO 33] Intercambio P1<->P2 | B1=13640 y B2=13831 | $71865678.39 -> $71876682.50 | Delta: +$11004.11 [MEJORA ESTRICTA]
+    [MOVIMIENTO 34] Intercambio P2<->P3 | B1=13809 y B2=13454 | $71876682.50 -> $71877957.92 | Delta: +$1275.41 [MEJORA ESTRICTA]
+    [MOVIMIENTO 35] Intercambio P3<->P4 | B1=12046 y B2=13118 | $71877957.92 -> $71878670.80 | Delta: +$712.89 [MEJORA ESTRICTA]
+    [MOVIMIENTO 36] Intercambio P0<->P1 | B1=11921 y B2=13417 | $71878670.80 -> $71879321.32 | Delta: +$650.52 [MEJORA ESTRICTA]
+    [MOVIMIENTO 37] Intercambio P1<->P2 | B1=13506 y B2=13024 | $71879321.32 -> $71884860.76 | Delta: +$5539.44 [MEJORA ESTRICTA]
+    [MOVIMIENTO 38] Intercambio P2<->P3 | B1=13234 y B2=13207 | $71884860.76 -> $71885942.76 | Delta: +$1082.00 [MEJORA ESTRICTA]
+    [MOVIMIENTO 39] Intercambio P3<->P4 | B1=13118 y B2=13173 | $71885942.76 -> $71885942.76 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 40] Intercambio P0<->P1 | B1=12973 y B2=13613 | $71885942.76 -> $71895484.80 | Delta: +$9542.04 [MEJORA ESTRICTA]
+    [MOVIMIENTO 41] Intercambio P1<->P2 | B1=13533 y B2=13785 | $71895484.80 -> $71897465.75 | Delta: +$1980.95 [MEJORA ESTRICTA]
+    [MOVIMIENTO 42] Intercambio P2<->P3 | B1=9865 y B2=13263 | $71897465.75 -> $71898263.24 | Delta: +$797.49 [MEJORA ESTRICTA]
+    [MOVIMIENTO 43] Intercambio P3<->P4 | B1=13173 y B2=13118 | $71898263.24 -> $71898263.24 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 44] Intercambio P0<->P1 | B1=13000 y B2=13236 | $71898263.24 -> $71901629.73 | Delta: +$3366.49 [MEJORA ESTRICTA]
+    [MOVIMIENTO 45] Intercambio P1<->P2 | B1=9818 y B2=13748 | $71901629.73 -> $71902992.63 | Delta: +$1362.91 [MEJORA ESTRICTA]
+    [MOVIMIENTO 46] Intercambio P2<->P3 | B1=12968 y B2=13811 | $71902992.63 -> $71905023.75 | Delta: +$2031.12 [MEJORA ESTRICTA]
+    [MOVIMIENTO 47] Intercambio P0<->P1 | B1=13027 y B2=13162 | $71905023.75 -> $71906310.05 | Delta: +$1286.30 [MEJORA ESTRICTA]
+    [MOVIMIENTO 48] Intercambio P1<->P2 | B1=10978 y B2=13023 | $71906310.05 -> $71907478.61 | Delta: +$1168.56 [MEJORA ESTRICTA]
+    [MOVIMIENTO 49] Intercambio P2<->P3 | B1=13265 y B2=13326 | $71907478.61 -> $71914819.82 | Delta: +$7341.21 [MEJORA ESTRICTA]
+    [MOVIMIENTO 50] Intercambio P3<->P4 | B1=13775 y B2=13173 | $71914819.82 -> $71921339.58 | Delta: +$6519.75 [MEJORA ESTRICTA]
+    [MOVIMIENTO 51] Intercambio P1<->P2 | B1=12086 y B2=10947 | $71921339.58 -> $71923354.99 | Delta: +$2015.41 [MEJORA ESTRICTA]
+    [MOVIMIENTO 52] Intercambio P2<->P3 | B1=13260 y B2=13206 | $71923354.99 -> $71923354.99 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 53] Intercambio P3<->P4 | B1=11103 y B2=13116 | $71923354.99 -> $71926855.10 | Delta: +$3500.11 [MEJORA ESTRICTA]
+    [MOVIMIENTO 54] Intercambio P1<->P2 | B1=13194 y B2=13478 | $71926855.10 -> $71952518.66 | Delta: +$25663.56 [MEJORA ESTRICTA]
+    [MOVIMIENTO 55] Intercambio P3<->P4 | B1=12183 y B2=13836 | $71952518.66 -> $71956158.94 | Delta: +$3640.28 [MEJORA ESTRICTA]
+    [MOVIMIENTO 56] Intercambio P0<->P1 | B1=13666 y B2=13391 | $71956158.94 -> $71956158.94 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 57] Intercambio P1<->P2 | B1=12970 y B2=13557 | $71956158.94 -> $71956783.06 | Delta: +$624.11 [MEJORA ESTRICTA]
+    [MOVIMIENTO 58] Intercambio P2<->P3 | B1=13207 y B2=13315 | $71956783.06 -> $71958785.30 | Delta: +$2002.25 [MEJORA ESTRICTA]
+    [MOVIMIENTO 59] Intercambio P3<->P4 | B1=12210 y B2=12704 | $71958785.30 -> $71960919.69 | Delta: +$2134.39 [MEJORA ESTRICTA]
+    [MOVIMIENTO 60] Intercambio P0<->P1 | B1=13391 y B2=13557 | $71960919.69 -> $71961314.57 | Delta: +$394.88 [MEJORA ESTRICTA]
+    [MOVIMIENTO 61] Intercambio P1<->P2 | B1=12085 y B2=12505 | $71961314.57 -> $71973678.87 | Delta: +$12364.29 [MEJORA ESTRICTA]
+    [MOVIMIENTO 62] Intercambio P2<->P3 | B1=13206 y B2=13260 | $71973678.87 -> $71973678.87 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 63] Intercambio P0<->P1 | B1=13558 y B2=12972 | $71973678.87 -> $71977336.10 | Delta: +$3657.23 [MEJORA ESTRICTA]
+    [MOVIMIENTO 64] Intercambio P1<->P2 | B1=13193 y B2=13020 | $71977336.10 -> $72012782.53 | Delta: +$35446.44 [MEJORA ESTRICTA]
+    [MOVIMIENTO 65] Intercambio P2<->P3 | B1=13425 y B2=13099 | $72012782.53 -> $72016280.69 | Delta: +$3498.16 [MEJORA ESTRICTA]
+    [MOVIMIENTO 66] Intercambio P0<->P1 | B1=13162 y B2=13115 | $72016280.69 -> $72022662.56 | Delta: +$6381.87 [MEJORA ESTRICTA]
+    [MOVIMIENTO 67] Intercambio P1<->P2 | B1=13023 y B2=13561 | $72022662.56 -> $72026554.79 | Delta: +$3892.22 [MEJORA ESTRICTA]
+    [MOVIMIENTO 68] Intercambio P2<->P3 | B1=13260 y B2=13206 | $72026554.79 -> $72026554.79 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 69] Intercambio P0<->P1 | B1=13531 y B2=13666 | $72026554.79 -> $72036612.39 | Delta: +$10057.61 [MEJORA ESTRICTA]
+    [MOVIMIENTO 70] Intercambio P1<->P2 | B1=13561 y B2=9818 | $72036612.39 -> $72040858.58 | Delta: +$4246.19 [MEJORA ESTRICTA]
+    [MOVIMIENTO 71] Intercambio P2<->P3 | B1=13206 y B2=13260 | $72040858.58 -> $72040858.58 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 72] Intercambio P0<->P1 | B1=13236 y B2=13061 | $72040858.58 -> $72048368.55 | Delta: +$7509.97 [MEJORA ESTRICTA]
+    [MOVIMIENTO 73] Intercambio P1<->P2 | B1=10947 y B2=13533 | $72048368.55 -> $72052465.94 | Delta: +$4097.39 [MEJORA ESTRICTA]
+    [MOVIMIENTO 74] Intercambio P2<->P3 | B1=13260 y B2=13206 | $72052465.94 -> $72052465.94 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 75] Intercambio P0<->P1 | B1=13061 y B2=13531 | $72052465.94 -> $72059314.49 | Delta: +$6848.54 [MEJORA ESTRICTA]
+    [MOVIMIENTO 76] Intercambio P1<->P2 | B1=9818 y B2=13808 | $72059314.49 -> $72059700.17 | Delta: +$385.68 [MEJORA ESTRICTA]
+    [MOVIMIENTO 77] Intercambio P2<->P3 | B1=13206 y B2=13260 | $72059700.17 -> $72059700.17 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 78] Intercambio P0<->P1 | B1=13666 y B2=13391 | $72059700.17 -> $72059700.17 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 79] Intercambio P1<->P2 | B1=13748 y B2=13812 | $72059700.17 -> $72060353.06 | Delta: +$652.90 [MEJORA ESTRICTA]
+    [MOVIMIENTO 80] Intercambio P2<->P3 | B1=13260 y B2=13206 | $72060353.06 -> $72060353.06 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 81] Intercambio P0<->P1 | B1=13391 y B2=13666 | $72060353.06 -> $72060353.06 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 82] Intercambio P1<->P2 | B1=13449 y B2=13152 | $72060353.06 -> $72060498.23 | Delta: +$145.16 [MEJORA ESTRICTA]
+
+  >> RESULTADO Exchange:
+     Movimientos ejecutados: 82
+     Delta neto de vecindad: +$851224.87
+     NPV resultante:         $72060498.23
+     Tiempo:                 0.38 s
+     Periodos activos rest.: [Exchange=1/6, Shift-After=6/6, Shift-Before=6/6]
+
+===========================================================================
+>>> RESUMEN CICLO 1:
+    NPV al cerrar ciclo:    $72060498.23
+    Hubo mejora en ciclo?:  SI
+    K_ciclo acumulado:      3
+    Pasadas sin mejora:     0 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 2 | NPV al iniciar ciclo: $72060498.23
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P1 -> P0 | Bloque ID 13236 (X=7, Y=11, Z=13) | $72060498.23 -> $72068422.32 | Delta: +$7924.10 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] P2 -> P1 | Bloque ID 13748 (X=6, Y=30, Z=13) | $72068422.32 -> $72078649.21 | Delta: +$10226.89 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] P5 -> P4 | Bloque ID 12981 (X=22, Y=1, Z=13) | $72078649.21 -> $72111012.44 | Delta: +$32363.23 [MEJORA ESTRICTA]
+    [MOVIMIENTO 4] P1 -> P0 | Bloque ID 13239 (X=10, Y=11, Z=13) | $72111012.44 -> $72126960.16 | Delta: +$15947.72 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] P2 -> P1 | Bloque ID  9818 (X=18, Y=4, Z=10) | $72126960.16 -> $72136924.23 | Delta: +$9964.07 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] P5 -> P4 | Bloque ID 13428 (X=10, Y=18, Z=13) | $72136924.23 -> $72138143.38 | Delta: +$1219.15 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-Before:
+     Movimientos ejecutados: 6
+     Delta neto de vecindad: +$77645.15
+     NPV resultante:         $72138143.38
+     Tiempo:                 0.01 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=6/6, Shift-Before=1/6]
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P4 -> P5 | Bloque ID 13246 (X=17, Y=11, Z=13) | $72138143.38 -> $72186365.13 | Delta: +$48221.75 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] P3 -> P4 | Bloque ID 12704 (X=15, Y=31, Z=12) | $72186365.13 -> $72187264.51 | Delta: +$899.38 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] P2 -> P3 | Bloque ID 13454 (X=9, Y=19, Z=13) | $72187264.51 -> $72187895.59 | Delta: +$631.08 [MEJORA ESTRICTA]
+    [MOVIMIENTO 4] P1 -> P2 | Bloque ID 13020 (X=7, Y=3, Z=13) | $72187895.59 -> $72198698.06 | Delta: +$10802.47 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] P3 -> P4 | Bloque ID 13836 (X=13, Y=33, Z=13) | $72198698.06 -> $72199724.55 | Delta: +$1026.48 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] P2 -> P3 | Bloque ID  9838 (X=11, Y=5, Z=10) | $72199724.55 -> $72200070.37 | Delta: +$345.82 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-After:
+     Movimientos ejecutados: 6
+     Delta neto de vecindad: +$61926.99
+     NPV resultante:         $72200070.37
+     Tiempo:                 0.00 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=1/6, Shift-Before=6/6]
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] Intercambio P0<->P1 | B1=13239 y B2=13808 | $72200070.37 -> $72200103.79 | Delta: +$33.42 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 2] Intercambio P1<->P2 | B1=13502 y B2=13476 | $72200070.37 -> $72200103.79 | Delta: +$33.42 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 3] Intercambio P2<->P3 | B1=10890 y B2=13233 | $72200070.37 -> $72208389.29 | Delta: +$8318.92 [MEJORA ESTRICTA]
+    [MOVIMIENTO 4] Intercambio P3<->P4 | B1=8762 y B2=13287 | $72208389.29 -> $72225430.25 | Delta: +$17040.95 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] Intercambio P4<->P5 | B1=13428 y B2=13814 | $72225430.25 -> $72249741.73 | Delta: +$24311.49 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] Intercambio P0<->P1 | B1=13666 y B2=13391 | $72249741.73 -> $72249741.73 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 7] Intercambio P2<->P3 | B1=11942 y B2=13454 | $72249741.73 -> $72251376.00 | Delta: +$1634.27 [MEJORA ESTRICTA]
+    [MOVIMIENTO 8] Intercambio P3<->P4 | B1=13089 y B2=13146 | $72251376.00 -> $72255129.01 | Delta: +$3753.01 [MEJORA ESTRICTA]
+    [MOVIMIENTO 9] Intercambio P0<->P1 | B1=13391 y B2=13666 | $72255129.01 -> $72255129.01 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 10] Intercambio P1<->P2 | B1=13098 y B2=13125 | $72255129.01 -> $72255129.01 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 11] Intercambio P2<->P3 | B1=12994 y B2=13294 | $72255129.01 -> $72260851.85 | Delta: +$5722.84 [MEJORA ESTRICTA]
+    [MOVIMIENTO 12] Intercambio P0<->P1 | B1=13666 y B2=13391 | $72260851.85 -> $72260851.85 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 13] Intercambio P1<->P2 | B1=13125 y B2=13098 | $72260851.85 -> $72260851.85 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 14] Intercambio P2<->P3 | B1=13206 y B2=13260 | $72260851.85 -> $72260851.85 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+
+  >> RESULTADO Exchange:
+     Movimientos ejecutados: 14
+     Delta neto de vecindad: +$60781.48
+     NPV resultante:         $72260851.85
+     Tiempo:                 0.07 s
+     Periodos activos rest.: [Exchange=4/6, Shift-After=6/6, Shift-Before=6/6]
+
+===========================================================================
+>>> RESUMEN CICLO 2:
+    NPV al cerrar ciclo:    $72260851.85
+    Hubo mejora en ciclo?:  SI
+    K_ciclo acumulado:      6
+    Pasadas sin mejora:     0 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 3 | NPV al iniciar ciclo: $72260851.85
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P5 -> P4 | Bloque ID 12374 (X=9, Y=19, Z=12) | $72260851.85 -> $72328651.91 | Delta: +$67800.06 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] P4 -> P3 | Bloque ID 13834 (X=11, Y=33, Z=13) | $72328651.91 -> $72339375.50 | Delta: +$10723.59 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] P3 -> P2 | Bloque ID  9840 (X=13, Y=5, Z=10) | $72339375.50 -> $72375938.40 | Delta: +$36562.90 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-Before:
+     Movimientos ejecutados: 3
+     Delta neto de vecindad: +$115086.55
+     NPV resultante:         $72375938.40
+     Tiempo:                 0.00 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=6/6, Shift-Before=1/6]
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P4 -> P5 | Bloque ID 13245 (X=16, Y=11, Z=13) | $72375938.40 -> $72411773.38 | Delta: +$35834.98 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-After:
+     Movimientos ejecutados: 1
+     Delta neto de vecindad: +$35834.98
+     NPV resultante:         $72411773.38
+     Tiempo:                 0.00 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=1/6, Shift-Before=4/6]
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] Intercambio P0<->P1 | B1=13391 y B2=13666 | $72411773.38 -> $72411773.38 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 2] Intercambio P2<->P3 | B1=13260 y B2=13206 | $72411773.38 -> $72411773.38 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+
+  >> RESULTADO Exchange:
+     Movimientos ejecutados: 2
+     Delta neto de vecindad: +$0.00
+     NPV resultante:         $72411773.38
+     Tiempo:                 0.02 s
+     Periodos activos rest.: [Exchange=4/6, Shift-After=5/6, Shift-Before=6/6]
+
+===========================================================================
+>>> RESUMEN CICLO 3:
+    NPV al cerrar ciclo:    $72411773.38
+    Hubo mejora en ciclo?:  SI
+    K_ciclo acumulado:      9
+    Pasadas sin mejora:     0 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 4 | NPV al iniciar ciclo: $72411773.38
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P5 -> P4 | Bloque ID 12364 (X=26, Y=18, Z=12) | $72411773.38 -> $72466087.18 | Delta: +$54313.81 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] P4 -> P3 | Bloque ID 12674 (X=12, Y=30, Z=12) | $72466087.18 -> $72485274.03 | Delta: +$19186.85 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] P3 -> P2 | Bloque ID 13834 (X=11, Y=33, Z=13) | $72485274.03 -> $72514482.56 | Delta: +$29208.53 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-Before:
+     Movimientos ejecutados: 3
+     Delta neto de vecindad: +$102709.18
+     NPV resultante:         $72514482.56
+     Tiempo:                 0.01 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=6/6, Shift-Before=1/6]
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+
+  >> RESULTADO Shift-After:
+     Movimientos ejecutados: 0
+     Delta neto de vecindad: +$0.00
+     NPV resultante:         $72514482.56
+     Tiempo:                 0.00 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=1/6, Shift-Before=1/6]
+     >>> [PASS-THROUGH / SIN MEJORA]: Ningun bloque pudo mejorar.
+         El plan quedo quieto y el algoritmo continuo al siguiente operador.
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] Intercambio P0<->P1 | B1=13666 y B2=13391 | $72514482.56 -> $72514482.56 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 2] Intercambio P2<->P3 | B1=13315 y B2=13207 | $72514482.56 -> $72515804.88 | Delta: +$1322.32 [MEJORA ESTRICTA]
+    [MOVIMIENTO 3] Intercambio P3<->P4 | B1=13146 y B2=13089 | $72515804.88 -> $72524612.63 | Delta: +$8807.75 [MEJORA ESTRICTA]
+    [MOVIMIENTO 4] Intercambio P3<->P4 | B1=13475 y B2=13314 | $72524612.63 -> $72525595.94 | Delta: +$983.32 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] Intercambio P2<->P3 | B1=13206 y B2=13314 | $72525595.94 -> $72525916.75 | Delta: +$320.81 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] Intercambio P1<->P2 | B1=13098 y B2=13125 | $72525916.75 -> $72525916.75 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+
+  >> RESULTADO Exchange:
+     Movimientos ejecutados: 6
+     Delta neto de vecindad: +$11434.19
+     NPV resultante:         $72525916.75
+     Tiempo:                 0.06 s
+     Periodos activos rest.: [Exchange=3/6, Shift-After=6/6, Shift-Before=5/6]
+
+===========================================================================
+>>> RESUMEN CICLO 4:
+    NPV al cerrar ciclo:    $72525916.75
+    Hubo mejora en ciclo?:  SI
+    K_ciclo acumulado:      11
+    Pasadas sin mejora:     0 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 5 | NPV al iniciar ciclo: $72525916.75
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+
+  >> RESULTADO Shift-Before:
+     Movimientos ejecutados: 0
+     Delta neto de vecindad: +$0.00
+     NPV resultante:         $72525916.75
+     Tiempo:                 0.00 s
+     Periodos activos rest.: [Exchange=3/6, Shift-After=6/6, Shift-Before=1/6]
+     >>> [PASS-THROUGH / SIN MEJORA]: Ningun bloque pudo mejorar.
+         El plan quedo quieto y el algoritmo continuo al siguiente operador.
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P4 -> P5 | Bloque ID 12100 (X=5, Y=9, Z=12) | $72525916.75 -> $72526070.93 | Delta: +$154.18 [MEJORA ESTRICTA]
+    [MOVIMIENTO 2] P3 -> P4 | Bloque ID 12674 (X=12, Y=30, Z=12) | $72526070.93 -> $72546926.17 | Delta: +$20855.25 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-After:
+     Movimientos ejecutados: 2
+     Delta neto de vecindad: +$21009.42
+     NPV resultante:         $72546926.17
+     Tiempo:                 0.00 s
+     Periodos activos rest.: [Exchange=6/6, Shift-After=1/6, Shift-Before=5/6]
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] Intercambio P0<->P1 | B1=13391 y B2=13666 | $72546926.17 -> $72546926.17 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 2] Intercambio P1<->P2 | B1=13125 y B2=13098 | $72546926.17 -> $72546926.17 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 3] Intercambio P2<->P3 | B1=13099 y B2=13116 | $72546926.17 -> $72546926.17 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 4] Intercambio P3<->P4 | B1=13089 y B2=13146 | $72546926.17 -> $72555345.36 | Delta: +$8419.18 [MEJORA ESTRICTA]
+    [MOVIMIENTO 5] Intercambio P4<->P5 | B1=11102 y B2=13498 | $72555345.36 -> $72560537.43 | Delta: +$5192.07 [MEJORA ESTRICTA]
+    [MOVIMIENTO 6] Intercambio P0<->P1 | B1=13666 y B2=13391 | $72560537.43 -> $72560537.43 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 7] Intercambio P1<->P2 | B1=13098 y B2=13125 | $72560537.43 -> $72560537.43 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 8] Intercambio P2<->P3 | B1=13116 y B2=13099 | $72560537.43 -> $72560537.43 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 9] Intercambio P3<->P4 | B1=11078 y B2=12674 | $72560537.43 -> $72567232.11 | Delta: +$6694.68 [MEJORA ESTRICTA]
+    [MOVIMIENTO 10] Intercambio P4<->P5 | B1=12208 y B2=13719 | $72567232.11 -> $72614036.53 | Delta: +$46804.42 [MEJORA ESTRICTA]
+    [MOVIMIENTO 11] Intercambio P0<->P1 | B1=13391 y B2=13666 | $72614036.53 -> $72614036.53 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 12] Intercambio P1<->P2 | B1=13125 y B2=13098 | $72614036.53 -> $72614036.53 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 13] Intercambio P2<->P3 | B1=13099 y B2=13116 | $72614036.53 -> $72614036.53 | Delta: +$0.00 [EMPATE (Delta=$0.00)]
+    [MOVIMIENTO 14] Intercambio P3<->P4 | B1=12182 y B2=13719 | $72614036.53 -> $72616475.48 | Delta: +$2438.95 [MEJORA ESTRICTA]
+    [MOVIMIENTO 15] Intercambio P0<->P1 | B1=13666 y B2=13391 | $72616475.48 -> $72616475.48 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 16] Intercambio P1<->P2 | B1=13098 y B2=13125 | $72616475.48 -> $72616475.48 | Delta: +$0.00 [MICRO-GANANCIA (Delta < Umbral $70)]
+    [MOVIMIENTO 17] Intercambio P3<->P4 | B1=13206 y B2=13475 | $72616475.48 -> $72618392.15 | Delta: +$1916.67 [MEJORA ESTRICTA]
+
+  >> RESULTADO Exchange:
+     Movimientos ejecutados: 17
+     Delta neto de vecindad: +$71465.98
+     NPV resultante:         $72618392.15
+     Tiempo:                 0.10 s
+     Periodos activos rest.: [Exchange=1/6, Shift-After=6/6, Shift-Before=6/6]
+
+===========================================================================
+>>> RESUMEN CICLO 5:
+    NPV al cerrar ciclo:    $72618392.15
+    Hubo mejora en ciclo?:  SI
+    K_ciclo acumulado:      13
+    Pasadas sin mejora:     0 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 6 | NPV al iniciar ciclo: $72618392.15
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+    [MOVIMIENTO 1] P5 -> P4 | Bloque ID 13832 (X=9, Y=33, Z=13) | $72618392.15 -> $72631454.14 | Delta: +$13061.99 [MEJORA ESTRICTA]
+
+  >> RESULTADO Shift-Before:
+     Movimientos ejecutados: 1
+     Delta neto de vecindad: +$13061.99
+     NPV resultante:         $72631454.14
+     Tiempo:                 0.01 s
+     Periodos activos rest.: [Exchange=2/6, Shift-After=6/6, Shift-Before=1/6]
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+
+  >> RESULTADO Shift-After:
+     Movimientos ejecutados: 0
+     Delta neto de vecindad: +$0.00
+     NPV resultante:         $72631454.14
+     Tiempo:                 0.00 s
+     Periodos activos rest.: [Exchange=2/6, Shift-After=1/6, Shift-Before=1/6]
+     >>> [PASS-THROUGH / SIN MEJORA]: Ningun bloque pudo mejorar.
+         El plan quedo quieto y el algoritmo continuo al siguiente operador.
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+
+  >> RESULTADO Exchange:
+     Movimientos ejecutados: 0
+     Delta neto de vecindad: +$0.00
+     NPV resultante:         $72631454.14
+     Tiempo:                 0.01 s
+     Periodos activos rest.: [Exchange=1/6, Shift-After=1/6, Shift-Before=1/6]
+     >>> [PASS-THROUGH / SIN MEJORA]: Ningun bloque pudo mejorar.
+         El plan quedo quieto y el algoritmo continuo al siguiente operador.
+
+===========================================================================
+>>> RESUMEN CICLO 6:
+    NPV al cerrar ciclo:    $72631454.14
+    Hubo mejora en ciclo?:  SI
+    K_ciclo acumulado:      14
+    Pasadas sin mejora:     0 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 7 | NPV al iniciar ciclo: $72631454.14
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+===========================================================================
+>>> RESUMEN CICLO 7:
+    NPV al cerrar ciclo:    $72631454.14
+    Hubo mejora en ciclo?:  NO
+    K_ciclo acumulado:      14
+    Pasadas sin mejora:     1 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 8 | NPV al iniciar ciclo: $72631454.14
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+===========================================================================
+>>> RESUMEN CICLO 8:
+    NPV al cerrar ciclo:    $72631454.14
+    Hubo mejora en ciclo?:  NO
+    K_ciclo acumulado:      14
+    Pasadas sin mejora:     2 / 3
+===========================================================================
+
+================================================================================
+>>> INICIO DEL CICLO 9 | NPV al iniciar ciclo: $72631454.14
+================================================================================
+
+---------------------------------------------------------------------------
+  Operador: [Shift-Before] (Codigo 3)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+---------------------------------------------------------------------------
+  Operador: [Shift-After] (Codigo 2)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+---------------------------------------------------------------------------
+  Operador: [Exchange] (Codigo 1)
+---------------------------------------------------------------------------
+  >> OMITIDO EN ESTE CICLO: La bandera VisitNeighbourhood es FALSE.
+     (Ningun operador anterior reactivo esta vecindad con mejoras).
+
+===========================================================================
+>>> RESUMEN CICLO 9:
+    NPV al cerrar ciclo:    $72631454.14
+    Hubo mejora en ciclo?:  NO
+    K_ciclo acumulado:      14
+    Pasadas sin mejora:     3 / 3
+===========================================================================
+
+
+################################################################################
+##                   REPORTE FINAL DE AUDITORIA                          ##
+################################################################################
+NPV Inicial:             $0.00
+NPV Final Alcanzado:     $72631454.14
+Ganancia Neta Total:     +$72631454.14
+Total Ciclos Evaluados:  9
+K_ciclo Productivos:     14
+Tiempo de Computo Total: 0.87 s
+
+--- DESGLOSE DE MOVIMIENTOS ---
+Total Movimientos Ejecutados:       256
+  - Movimientos con Mejora Estricta: 220
+  - Movimientos con Empate (Delta=0):21
+Total Vecindades en Pass-Through:   4 (no hicieron nada pero el ciclo continuo)
+################################################################################
