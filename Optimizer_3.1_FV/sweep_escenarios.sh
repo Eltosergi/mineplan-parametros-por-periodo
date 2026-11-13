@@ -2,10 +2,15 @@
 # Barrido de cantidad de escenarios: corre el optimizador con N = DESDE..HASTA
 # escenarios, guarda el VPN de cada corrida en un CSV y el result.txt de cada una.
 #
-# Uso:   ./sweep_escenarios.sh [DESDE] [HASTA] [HILOS] [ETIQUETA]
+# Uso:   ./sweep_escenarios.sh [DESDE] [HASTA] [HILOS] [ETIQUETA] [CONFIG]
 # Ej:    ./sweep_escenarios.sh                  # 1..50, 12 hilos, carpeta nueva
 #        ./sweep_escenarios.sh 1 50 40
 #        ./sweep_escenarios.sh 1 50 40 base40   # carpeta run_base40
+#        ./sweep_escenarios.sh 1 50 40 smac configuration/config_smac.txt
+#
+# CONFIG es la configuracion base del barrido (por defecto la del proyecto). Lo
+# unico que el barrido le cambia es NumberOfScenarios; todo lo demas, incluidos
+# los parametros por periodo, se respeta tal cual.
 #        nohup ./sweep_escenarios.sh 1 50 40 > sweep.out 2>&1 &
 #
 # Cada ejecucion escribe en SU PROPIA carpeta resultados_sweep/run_<ETIQUETA>/,
@@ -20,11 +25,12 @@ DESDE="${1:-1}"
 HASTA="${2:-50}"
 HILOS="${3:-12}"
 ETIQUETA="${4:-$(date +%Y%m%d_%H%M%S)}"
+CFG_ENTRADA="${5:-configuration/configuration.txt}"
 
 BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$BASE"                      # obligatorio: el binario usa rutas relativas
 
-CFG_BASE="configuration/configuration.txt"
+CFG_BASE="$CFG_ENTRADA"
 SALIDA="resultados_sweep/run_${ETIQUETA}"
 CSV="$SALIDA/sweep_vpn.csv"
 LOGS="$SALIDA/logs"
@@ -33,7 +39,8 @@ FALLOS="$SALIDA/FALLOS.txt"
 # ------------------------------------------------------------ comprobaciones
 [ -x ./mineplan ]          || { echo "ERROR: falta ./mineplan. Corre primero ../build_linux.sh"; exit 1; }
 [ -x ../MineFlow/mineflow ]|| { echo "ERROR: falta ../MineFlow/mineflow. Corre primero ../build_linux.sh"; exit 1; }
-[ -f "$CFG_BASE" ]         || { echo "ERROR: falta $CFG_BASE"; exit 1; }
+[ -f "$CFG_BASE" ]         || { echo "ERROR: no existe la configuracion '$CFG_BASE'"; exit 1; }
+grep -q '^NumberOfScenarios=' "$CFG_BASE" || { echo "ERROR: '$CFG_BASE' no tiene NumberOfScenarios"; exit 1; }
 mkdir -p "$SALIDA" "$LOGS" sensor dataForUPL
 
 # Verifica que existan suficientes archivos de escenario para el maximo pedido
@@ -47,8 +54,13 @@ done
 # CSV con cabecera solo la primera vez
 [ -f "$CSV" ] || echo "cantescenarios,VPN" > "$CSV"
 
+# Guarda la configuracion base usada, para que la carpeta sea autoexplicativa
+cp "$CFG_BASE" "$SALIDA/_configuracion_base.txt"
+
 export OMP_NUM_THREADS="$HILOS"
 echo "### Barrido N=$DESDE..$HASTA con OMP_NUM_THREADS=$HILOS"
+echo "### Configuracion base: $CFG_BASE"
+echo "### Periodos: $(grep -m1 '^NumberOfPeriods=' "$CFG_BASE" | cut -d= -f2)   MiningCapacity: $(grep -m1 '^MiningCapacity=' "$CFG_BASE" | cut -d= -f2)"
 echo "### Carpeta de esta ejecucion: $SALIDA"
 echo "### CSV: $CSV"
 if [ -s "$CSV" ] && [ "$(tail -n +2 "$CSV" | wc -l)" -gt 0 ]; then
@@ -113,6 +125,6 @@ echo "### Terminado: $OK correctas, $ERR con fallo."
 echo "### Carpeta  : $SALIDA"
 echo "### CSV      : $CSV"
 echo "### result.txt de cada corrida: $SALIDA/result_N<N>.txt"
-echo "### Para reanudar esta misma corrida: ./sweep_escenarios.sh $DESDE $HASTA $HILOS $ETIQUETA"
+echo "### Para reanudar esta misma corrida: ./sweep_escenarios.sh $DESDE $HASTA $HILOS $ETIQUETA $CFG_BASE"
 [ "$ERR" -gt 0 ] && echo "### Detalle de fallos: $FALLOS"
 exit 0
