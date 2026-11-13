@@ -91,12 +91,18 @@ este flujo.
 
 ## Estado de verificación
 
-Verificado: compila sin advertencias; la validación de entradas rechaza listas
-incompletas, valores vacíos, negativos, no numéricos y tasas nulas;
-`period_results.csv` se genera y su VAN acumulado final coincide con el VAN total
-reportado; capacidades de mina y planta respetadas en todos los períodos.
+Verificado en Linux (g++ 13.3.0, OpenMP, 40 núcleos):
 
-No verificado: la determinancia del binario paralelo del port (el patrón de
-reducción no cambió, pero no se midió); la ruta de destinos no adyacentes, que
-requiere una configuración con parámetros realmente variables; el barrido
-completo con el binario real.
+- Compila sin advertencias; `libgomp` enlazado.
+- La validación de entradas rechaza listas incompletas, valores vacíos,
+  negativos, no numéricos y tasas de procesamiento nulas.
+- Corrida completa de punta a punta. `period_results.csv` cuadra en todas sus
+  identidades: costo minero = tonelaje × costo unitario; horas = mineral / tasa;
+  suma del mineral por modo = total procesado; `PeriodTotal =
+  DiscountedValueNoMiningCost − DiscountedMiningCost − DiscountedInvestment`;
+  `CumulativeNPV` final = VAN reportado. Capacidades de mina y planta respetadas.
+- **Determinancia paralela**: md5 idéntico de `sensor/result.txt` con 1, 2 y 40
+  hilos (`a38565597b437d6a1211371a1192b6c3`, 2 escenarios).
+
+Pendiente de verificar: la ruta de destinos anteriores no adyacentes, que queda
+inerte mientras la configuración tenga parámetros constantes en el horizonte.
