@@ -1,0 +1,47 @@
+# Performance
+NumberOfThreads=12
+WarmStart=false
+ControlUPL=5
+
+#ANC (Variables exclusivas para tu version actualizada)
+ANC_alpha0=1.0
+ANC_epsilon=0.0
+MaxShiftBeforeComparisons=5000000
+
+# File parameters (Ajustado a tus archivos .txt)
+FileNameBase=mineblocks/realizacion
+FileNameExtension=.txt
+
+# Orebody parameters (Dimensiones originales)
+MinX=1
+MaxX=27
+MinY=1
+MaxY=40
+MinZ=1
+MaxZ=13
+DefaultRockTonnage=6300
+DefaultMetalTonnage=0
+DefaultRockType=2
+NumberOfScenarios=14
+
+# Long-term parameters
+NumberOfPeriods=5
+AnnualDiscountRate=0.08
+# Valores explicitos para los periodos 0,1,2,3,4, en ese orden.
+Investment=22.8,0,0,0,0
+MiningCapacity=1400000,1400000,1400000,1400000,1400000
+MiningCost=23.78,23.78,23.78,23.78,23.78
+
+# Global Economic parameters
+NumberOfMetals=2
+EffectiveMetalPrices=13228,0
+
+# Short-term parameters (processing plant)
+ProcessingCapacity=4100,4100,4100,4100,4100
+NumberOfRockTypes=2
+RockTypes=1,2
+NumberOfOperationalModes=2
+
+# Modos operacionales originales
+OperationalMode=Name=1;ProcessingRate=315,315,315,315,315;ProcessingCost=14.08,14.08,14.08,14.08,14.08;Recoveries=0.89,0.89;w=0.70,0.30
+OperationalMode=Name=2;ProcessingRate=315,315,315,315,315;ProcessingCost=20.04,20.04,20.04,20.04,20.04;Recoveries=0.80,0.80;w=0.30,0.70

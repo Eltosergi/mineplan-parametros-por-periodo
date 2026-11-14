@@ -1,0 +1,2084 @@
+#################################################
+##                                             ##
+##           MINE PLANNING SIMULATOR           ##
+##           Author: Aldo Quelopana            ##
+##         Email: aldo.quelopana@ucn.cl        ##
+##  Matheuristic version: N rocks / M modes /  ##
+##               K metals (2026)               ##
+##                                             ##
+#################################################
+------------------------------------------------------------
+->Loading configuration file.....
+  OK
+
+------------------------------------------------------------
+->Creating the structure of the orebody and establishing connections of precedence between mineblocks.....
+  OK
+->Loading data from files.....
+  mineblocks/realizacion00.txt
+  mineblocks/realizacion01.txt
+  mineblocks/realizacion02.txt
+  mineblocks/realizacion03.txt
+  mineblocks/realizacion04.txt
+  mineblocks/realizacion05.txt
+  mineblocks/realizacion06.txt
+  mineblocks/realizacion07.txt
+  mineblocks/realizacion08.txt
+  mineblocks/realizacion09.txt
+  mineblocks/realizacion10.txt
+  mineblocks/realizacion11.txt
+  mineblocks/realizacion12.txt
+  mineblocks/realizacion13.txt
+  mineblocks/realizacion14.txt
+  mineblocks/realizacion15.txt
+  mineblocks/realizacion16.txt
+  mineblocks/realizacion17.txt
+  mineblocks/realizacion18.txt
+  mineblocks/realizacion19.txt
+  mineblocks/realizacion20.txt
+  mineblocks/realizacion21.txt
+  mineblocks/realizacion22.txt
+  mineblocks/realizacion23.txt
+  mineblocks/realizacion24.txt
+  mineblocks/realizacion25.txt
+  mineblocks/realizacion26.txt
+  mineblocks/realizacion27.txt
+  mineblocks/realizacion28.txt
+  mineblocks/realizacion29.txt
+  mineblocks/realizacion30.txt
+  mineblocks/realizacion31.txt
+  mineblocks/realizacion32.txt
+  mineblocks/realizacion33.txt
+  mineblocks/realizacion34.txt
+  mineblocks/realizacion35.txt
+  mineblocks/realizacion36.txt
+  mineblocks/realizacion37.txt
+  mineblocks/realizacion38.txt
+  mineblocks/realizacion39.txt
+  OK
+->Calculating the UPL.....
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario0.dat dataForUPL/UPLscenario0.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4977
+Value       : 386810388
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.002
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.003
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario1.dat dataForUPL/UPLscenario1.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4884
+Value       : 347826841
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario2.dat dataForUPL/UPLscenario2.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4847
+Value       : 385777349
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario3.dat dataForUPL/UPLscenario3.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4963
+Value       : 380707352
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario4.dat dataForUPL/UPLscenario4.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4627
+Value       : 352048876
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario5.dat dataForUPL/UPLscenario5.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4749
+Value       : 376201987
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario6.dat dataForUPL/UPLscenario6.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4944
+Value       : 358594564
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario7.dat dataForUPL/UPLscenario7.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5067
+Value       : 409123485
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario8.dat dataForUPL/UPLscenario8.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5025
+Value       : 406438164
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario9.dat dataForUPL/UPLscenario9.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4944
+Value       : 377844137
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario10.dat dataForUPL/UPLscenario10.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4940
+Value       : 390301614
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario11.dat dataForUPL/UPLscenario11.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5285
+Value       : 383837777
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.003
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario12.dat dataForUPL/UPLscenario12.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4795
+Value       : 359900932
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario13.dat dataForUPL/UPLscenario13.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5023
+Value       : 373678103
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario14.dat dataForUPL/UPLscenario14.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5122
+Value       : 424462803
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario15.dat dataForUPL/UPLscenario15.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4951
+Value       : 365648122
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario16.dat dataForUPL/UPLscenario16.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4807
+Value       : 341307792
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario17.dat dataForUPL/UPLscenario17.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4799
+Value       : 402982198
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario18.dat dataForUPL/UPLscenario18.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4659
+Value       : 364878803
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario19.dat dataForUPL/UPLscenario19.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4992
+Value       : 381675650
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario20.dat dataForUPL/UPLscenario20.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5210
+Value       : 407460732
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario21.dat dataForUPL/UPLscenario21.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4846
+Value       : 389039394
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario22.dat dataForUPL/UPLscenario22.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5039
+Value       : 384647443
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario23.dat dataForUPL/UPLscenario23.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4873
+Value       : 372173811
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario24.dat dataForUPL/UPLscenario24.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4676
+Value       : 355464711
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario25.dat dataForUPL/UPLscenario25.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4738
+Value       : 364901947
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario26.dat dataForUPL/UPLscenario26.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5097
+Value       : 364765098
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario27.dat dataForUPL/UPLscenario27.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4800
+Value       : 357938160
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario28.dat dataForUPL/UPLscenario28.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4678
+Value       : 337087782
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario29.dat dataForUPL/UPLscenario29.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4873
+Value       : 368304114
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario30.dat dataForUPL/UPLscenario30.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4811
+Value       : 350431953
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario31.dat dataForUPL/UPLscenario31.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5002
+Value       : 390850721
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario32.dat dataForUPL/UPLscenario32.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5381
+Value       : 404283685
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario33.dat dataForUPL/UPLscenario33.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4734
+Value       : 373976321
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario34.dat dataForUPL/UPLscenario34.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4887
+Value       : 370385579
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario35.dat dataForUPL/UPLscenario35.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4999
+Value       : 375518592
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario36.dat dataForUPL/UPLscenario36.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4908
+Value       : 398756190
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario37.dat dataForUPL/UPLscenario37.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4817
+Value       : 378651180
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario38.dat dataForUPL/UPLscenario38.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 4881
+Value       : 373524558
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+../MineFlow/mineflow --regular 27 40 13 45 dataForUPL/scenario39.dat dataForUPL/UPLscenario39.txt
+  MineFlow - Version 1.0
+--------------------------
+Num blocks  : 14040
+Num mined   : 5045
+Value       : 371107793
+--------------------------
+Read data   : 00:00:00.000
+Init solver : 00:00:00.000
+Solved      : 00:00:00.001
+Saved       : 00:00:00.000
+--------------------------
+Total       : 00:00:00.002
+  The number of blocks considered for the optimizacion is: 5659
+  OK
+
+------------------------------------------------------------
+->WarmStart disabled. Starting from empty initial solution...
+->Calculating MiningCapacity Constraint
+  Period: 0 -> Total Mining Capacity: 1200000.000000 - Period Mining Capacity: 0.000000
+  Period: 1 -> Total Mining Capacity: 1250000.000000 - Period Mining Capacity: 0.000000
+  Period: 2 -> Total Mining Capacity: 1350000.000000 - Period Mining Capacity: 0.000000
+  Period: 3 -> Total Mining Capacity: 1400000.000000 - Period Mining Capacity: 0.000000
+  Period: 4 -> Total Mining Capacity: 1400000.000000 - Period Mining Capacity: 0.000000
+  OK
+
+------------------------------------------------------------
+->Initializing processing optimization state (matheuristic).....
+  Period: 0 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 1 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 2 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 3 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Period: 4 -> Blocks: 0 - Discounted processing value (without mining costs): 0.000000
+  Initial solution -> Expected mining cost: 0.000000 - Processing value: 0.000000 - NPV: -21.251197
+  OK
+
+->Optimizing the solution.....
+  ->Entering Exchange Neighbourhood.....
+Exchange -> Period: 0
+Exchange -> Period: 1
+Exchange -> Period: 2
+Exchange -> Period: 3
+Exchange -> Period: 4
+                                                                   OK - Time: 0.000982366 s.
+  ->Entering Shift-After Neighbourhood.....
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Shift-After -> Period: 2
+Shift-After -> Period: 1
+Shift-After -> Period: 0
+                                                                   OK - Time: 0.00261319 s.
+  ->Entering Shift-Before Neighbourhood.....
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: -21.251197
+Valor Despues: 18287677.800027
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 18287677.800027
+Valor Despues: 25806742.681631
+Shift-Before -> Period: 1
+Valor Antes: 25806742.681631
+Valor Despues: 26317209.042802
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 26317209.042802
+Valor Despues: 32573561.937594
+Shift-Before -> Period: 1
+Valor Antes: 32573561.937594
+Valor Despues: 32746833.248121
+Shift-Before -> Period: 2
+Valor Antes: 32746833.248121
+Valor Despues: 33353185.293047
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 33353185.293047
+Valor Despues: 37183011.195938
+Shift-Before -> Period: 1
+Valor Antes: 37183011.195938
+Valor Despues: 37280242.275677
+Shift-Before -> Period: 2
+Valor Antes: 37280242.275677
+Valor Despues: 37584517.761257
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 37584517.761257
+Valor Despues: 40747784.966783
+Shift-Before -> Period: 1
+Valor Antes: 40747784.966783
+Valor Despues: 40767366.442808
+Shift-Before -> Period: 2
+Valor Antes: 40767366.442808
+Valor Despues: 40970193.298305
+Shift-Before -> Period: 3
+Valor Antes: 40970193.298305
+Valor Despues: 41154863.599975
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 41154863.599975
+Valor Despues: 43099967.709241
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Valor Antes: 43099967.709241
+Valor Despues: 43150515.043647
+Shift-Before -> Period: 3
+Valor Antes: 43150515.043647
+Valor Despues: 43391669.005163
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 43391669.005163
+Valor Despues: 45155737.872805
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Valor Antes: 45155737.872805
+Valor Despues: 45184816.391965
+Shift-Before -> Period: 3
+Valor Antes: 45184816.391965
+Valor Despues: 45245301.839624
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 45245301.839624
+Valor Despues: 46344840.210276
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Valor Antes: 46344840.210276
+Valor Despues: 46349587.395725
+Shift-Before -> Period: 3
+Valor Antes: 46349587.395725
+Valor Despues: 46471964.960890
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 46471964.960890
+Valor Despues: 47458870.085512
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Valor Antes: 47458870.085512
+Valor Despues: 47463709.049968
+Shift-Before -> Period: 3
+Valor Antes: 47463709.049968
+Valor Despues: 47488666.406134
+Shift-Before -> Period: 4
+Valor Antes: 47488666.406134
+Valor Despues: 47578298.708115
+Shift-Before -> Period: 5
+Valor Antes: 47578298.708115
+Valor Despues: 48281797.886540
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 48281797.886540
+Valor Despues: 48298161.799843
+Shift-Before -> Period: 4
+Valor Antes: 48298161.799843
+Valor Despues: 48376564.713590
+Shift-Before -> Period: 5
+Valor Antes: 48376564.713590
+Valor Despues: 48947392.855350
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 48947392.855350
+Valor Despues: 48966015.670403
+Shift-Before -> Period: 4
+Valor Antes: 48966015.670403
+Valor Despues: 48978431.238734
+Shift-Before -> Period: 5
+Valor Antes: 48978431.238734
+Valor Despues: 49399499.821226
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 49399499.821226
+Valor Despues: 49404444.733672
+Shift-Before -> Period: 4
+Valor Antes: 49404444.733672
+Valor Despues: 49407615.725420
+Shift-Before -> Period: 5
+Valor Antes: 49407615.725420
+Valor Despues: 49792655.175883
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 49792655.175883
+Valor Despues: 50168402.821684
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 50168402.821684
+Valor Despues: 50507972.354184
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 50507972.354184
+Valor Despues: 50817104.590640
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 50817104.590640
+Valor Despues: 51128819.830806
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 51128819.830806
+Valor Despues: 51433288.367446
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 51433288.367446
+Valor Despues: 51684546.740224
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 51684546.740224
+Valor Despues: 51873030.862720
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 51873030.862720
+Valor Despues: 52041189.036931
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52041189.036931
+Valor Despues: 52185612.709113
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52185612.709113
+Valor Despues: 52329592.833602
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 52329592.833602
+Valor Despues: 52331907.662720
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52331907.662720
+Valor Despues: 52465110.574187
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Valor Antes: 52465110.574187
+Valor Despues: 52470152.148681
+Shift-Before -> Period: 3
+Valor Antes: 52470152.148681
+Valor Despues: 52471178.752185
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52471178.752185
+Valor Despues: 52598534.982427
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52598534.982427
+Valor Despues: 52722625.064994
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52722625.064994
+Valor Despues: 52826519.665697
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Valor Antes: 52826519.665697
+Valor Despues: 52830842.701571
+Shift-Before -> Period: 5
+Valor Antes: 52830842.701571
+Valor Despues: 52914133.940498
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52914133.940498
+Valor Despues: 52989352.754531
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 52989352.754531
+Valor Despues: 52990731.461251
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 52990731.461251
+Valor Despues: 53055025.210034
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Valor Antes: 53055025.210034
+Valor Despues: 53057675.820249
+Shift-Before -> Period: 5
+Valor Antes: 53057675.820249
+Valor Despues: 53111488.786366
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 53111488.786366
+Valor Despues: 53112556.190693
+Shift-Before -> Period: 4
+Valor Antes: 53112556.190693
+Valor Despues: 53113227.808145
+Shift-Before -> Period: 5
+Valor Antes: 53113227.808145
+Valor Despues: 53165600.170886
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 53165600.170886
+Valor Despues: 53206209.037632
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Valor Antes: 53206209.037632
+Valor Despues: 53207648.817932
+Shift-Before -> Period: 5
+Valor Antes: 53207648.817932
+Valor Despues: 53242287.032241
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 53242287.032241
+Valor Despues: 53242935.922321
+Shift-Before -> Period: 4
+Valor Antes: 53242935.922321
+Valor Despues: 53243813.285206
+Shift-Before -> Period: 5
+Valor Antes: 53243813.285206
+Valor Despues: 53278091.612578
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 53278091.612578
+Valor Despues: 53309179.014948
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 53309179.014948
+Valor Despues: 53326491.839349
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Valor Antes: 53326491.839349
+Valor Despues: 53327748.841263
+Shift-Before -> Period: 5
+Valor Antes: 53327748.841263
+Valor Despues: 53344163.292044
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 53344163.292044
+Valor Despues: 53345746.039111
+Shift-Before -> Period: 4
+Valor Antes: 53345746.039111
+Valor Despues: 53346096.553297
+Shift-Before -> Period: 5
+Valor Antes: 53346096.553297
+Valor Despues: 53358769.043002
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 53358769.043002
+Valor Despues: 53364058.297972
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Valor Antes: 53364058.297972
+Valor Despues: 53366437.547491
+Shift-Before -> Period: 5
+Valor Antes: 53366437.547491
+Valor Despues: 53371523.121046
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Valor Antes: 53371523.121046
+Valor Despues: 53371828.234008
+Shift-Before -> Period: 5
+Valor Antes: 53371828.234008
+Valor Despues: 53376351.299507
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+                                                                   OK - Time: 9.52211 s.
+  ->Entering Exchange Neighbourhood.....
+Exchange -> Period: 0
+Valor Antes: 53376351.299507
+Valor Despues: 53440039.442140
+Exchange -> Period: 1
+Valor Antes: 53440039.442140
+Valor Despues: 53467005.950762
+Exchange -> Period: 2
+Valor Antes: 53467005.950762
+Valor Despues: 53486147.934069
+Exchange -> Period: 3
+Valor Antes: 53486147.934069
+Valor Despues: 53495165.383953
+Exchange -> Period: 4
+Valor Antes: 53495165.383953
+Valor Despues: 53565538.187371
+Exchange -> Period: 0
+Valor Antes: 53565538.187371
+Valor Despues: 53616764.964120
+Exchange -> Period: 1
+Valor Antes: 53616764.964120
+Valor Despues: 53637604.765541
+Exchange -> Period: 2
+Valor Antes: 53637604.765541
+Valor Despues: 53652587.008139
+Exchange -> Period: 3
+Valor Antes: 53652587.008139
+Valor Despues: 53662937.363700
+Exchange -> Period: 4
+Valor Antes: 53662937.363700
+Valor Despues: 53728748.159598
+Exchange -> Period: 0
+Valor Antes: 53728748.159598
+Valor Despues: 53759102.819422
+Exchange -> Period: 1
+Valor Antes: 53759102.819422
+Valor Despues: 53785717.570547
+Exchange -> Period: 2
+Valor Antes: 53785717.570547
+Valor Despues: 53798278.250009
+Exchange -> Period: 3
+Valor Antes: 53798278.250009
+Valor Despues: 53807367.737977
+Exchange -> Period: 4
+Valor Antes: 53807367.737977
+Valor Despues: 53851636.286874
+Exchange -> Period: 0
+Valor Antes: 53851636.286874
+Valor Despues: 53870240.660491
+Exchange -> Period: 1
+Valor Antes: 53870240.660491
+Valor Despues: 53888330.610193
+Exchange -> Period: 2
+Valor Antes: 53888330.610193
+Valor Despues: 53901493.023190
+Exchange -> Period: 3
+Valor Antes: 53901493.023190
+Valor Despues: 53909178.512987
+Exchange -> Period: 4
+Valor Antes: 53909178.512987
+Valor Despues: 53942971.663072
+Exchange -> Period: 0
+Valor Antes: 53942971.663072
+Valor Despues: 53954944.393991
+Exchange -> Period: 1
+Valor Antes: 53954944.393991
+Valor Despues: 53966535.053563
+Exchange -> Period: 2
+Valor Antes: 53966535.053563
+Valor Despues: 53979548.071231
+Exchange -> Period: 3
+Valor Antes: 53979548.071231
+Valor Despues: 53988803.285539
+Exchange -> Period: 4
+Valor Antes: 53988803.285539
+Valor Despues: 54012130.141007
+Exchange -> Period: 0
+Valor Antes: 54012130.141007
+Valor Despues: 54022073.306543
+Exchange -> Period: 1
+Valor Antes: 54022073.306543
+Valor Despues: 54039215.840314
+Exchange -> Period: 2
+Valor Antes: 54039215.840314
+Valor Despues: 54049472.357862
+Exchange -> Period: 3
+Valor Antes: 54049472.357862
+Valor Despues: 54058286.694126
+Exchange -> Period: 4
+Valor Antes: 54058286.694126
+Valor Despues: 54128264.151519
+Exchange -> Period: 0
+Valor Antes: 54128264.151519
+Valor Despues: 54143692.545975
+Exchange -> Period: 1
+Valor Antes: 54143692.545975
+Valor Despues: 54156335.952848
+Exchange -> Period: 2
+Valor Antes: 54156335.952848
+Valor Despues: 54165488.215118
+Exchange -> Period: 3
+Valor Antes: 54165488.215118
+Valor Despues: 54171795.704272
+Exchange -> Period: 4
+Valor Antes: 54171795.704272
+Valor Despues: 54231074.269936
+Exchange -> Period: 0
+Valor Antes: 54231074.269936
+Valor Despues: 54245702.799625
+Exchange -> Period: 1
+Valor Antes: 54245702.799625
+Valor Despues: 54255131.036456
+Exchange -> Period: 2
+Valor Antes: 54255131.036456
+Valor Despues: 54267288.543677
+Exchange -> Period: 3
+Valor Antes: 54267288.543677
+Valor Despues: 54274884.054066
+Exchange -> Period: 4
+Valor Antes: 54274884.054066
+Valor Despues: 54285730.233815
+Exchange -> Period: 0
+Valor Antes: 54285730.233815
+Valor Despues: 54293331.030951
+Exchange -> Period: 1
+Valor Antes: 54293331.030951
+Valor Despues: 54315605.718413
+Exchange -> Period: 2
+Valor Antes: 54315605.718413
+Valor Despues: 54323451.860311
+Exchange -> Period: 3
+Valor Antes: 54323451.860311
+Valor Despues: 54328549.330437
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54328549.330437
+Valor Despues: 54334709.117399
+Exchange -> Period: 1
+Valor Antes: 54334709.117399
+Valor Despues: 54351722.832137
+Exchange -> Period: 2
+Valor Antes: 54351722.832137
+Valor Despues: 54365668.165866
+Exchange -> Period: 3
+Valor Antes: 54365668.165866
+Valor Despues: 54370101.591567
+Exchange -> Period: 4
+Valor Antes: 54370101.591567
+Valor Despues: 54373435.419991
+Exchange -> Period: 0
+Valor Antes: 54373435.419991
+Valor Despues: 54379200.539621
+Exchange -> Period: 1
+Valor Antes: 54379200.539621
+Valor Despues: 54383751.253781
+Exchange -> Period: 2
+Valor Antes: 54383751.253781
+Valor Despues: 54390080.225698
+Exchange -> Period: 3
+Valor Antes: 54390080.225698
+Valor Despues: 54394324.261889
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54394324.261889
+Valor Despues: 54398197.056466
+Exchange -> Period: 1
+Valor Antes: 54398197.056466
+Valor Despues: 54413109.126003
+Exchange -> Period: 2
+Valor Antes: 54413109.126003
+Valor Despues: 54420050.667721
+Exchange -> Period: 3
+Valor Antes: 54420050.667721
+Valor Despues: 54424228.416913
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54424228.416913
+Valor Despues: 54454549.011589
+Exchange -> Period: 1
+Valor Antes: 54454549.011589
+Valor Despues: 54465858.620112
+Exchange -> Period: 2
+Valor Antes: 54465858.620112
+Valor Despues: 54475662.783998
+Exchange -> Period: 3
+Valor Antes: 54475662.783998
+Valor Despues: 54478291.661593
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54478291.661593
+Valor Despues: 54493075.665044
+Exchange -> Period: 1
+Valor Antes: 54493075.665044
+Valor Despues: 54503880.607909
+Exchange -> Period: 2
+Valor Antes: 54503880.607909
+Valor Despues: 54514915.582997
+Exchange -> Period: 3
+Valor Antes: 54514915.582997
+Valor Despues: 54518026.157069
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54518026.157069
+Valor Despues: 54530311.024252
+Exchange -> Period: 1
+Valor Antes: 54530311.024252
+Valor Despues: 54540231.773315
+Exchange -> Period: 2
+Valor Antes: 54540231.773315
+Valor Despues: 54545921.091059
+Exchange -> Period: 3
+Valor Antes: 54545921.091059
+Valor Despues: 54547705.433910
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54547705.433910
+Valor Despues: 54557824.402298
+Exchange -> Period: 1
+Valor Antes: 54557824.402298
+Valor Despues: 54566566.848101
+Exchange -> Period: 2
+Valor Antes: 54566566.848101
+Valor Despues: 54569490.987664
+Exchange -> Period: 3
+Valor Antes: 54569490.987664
+Valor Despues: 54570096.831693
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54570096.831693
+Valor Despues: 54604533.038811
+Exchange -> Period: 1
+Valor Antes: 54604533.038811
+Valor Despues: 54620831.742324
+Exchange -> Period: 2
+Valor Antes: 54620831.742324
+Valor Despues: 54623929.103591
+Exchange -> Period: 3
+Valor Antes: 54623929.103591
+Valor Despues: 54629407.076257
+Exchange -> Period: 4
+Valor Antes: 54629407.076257
+Valor Despues: 54629956.265710
+Exchange -> Period: 0
+Valor Antes: 54629956.265710
+Valor Despues: 54678029.740865
+Exchange -> Period: 1
+Valor Antes: 54678029.740865
+Valor Despues: 54687548.161799
+Exchange -> Period: 2
+Valor Antes: 54687548.161799
+Valor Despues: 54689342.696964
+Exchange -> Period: 3
+Valor Antes: 54689342.696964
+Valor Despues: 54694468.997266
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54694468.997266
+Valor Despues: 54708150.095196
+Exchange -> Period: 1
+Valor Antes: 54708150.095196
+Valor Despues: 54713894.169513
+Exchange -> Period: 2
+Valor Antes: 54713894.169513
+Valor Despues: 54716126.404221
+Exchange -> Period: 3
+Valor Antes: 54716126.404221
+Valor Despues: 54719771.203274
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54719771.203274
+Valor Despues: 54725734.575915
+Exchange -> Period: 1
+Valor Antes: 54725734.575915
+Valor Despues: 54737406.047413
+Exchange -> Period: 2
+Valor Antes: 54737406.047413
+Valor Despues: 54744652.206609
+Exchange -> Period: 3
+Valor Antes: 54744652.206609
+Valor Despues: 54745464.721948
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54745464.721948
+Valor Despues: 54751502.360784
+Exchange -> Period: 1
+Valor Antes: 54751502.360784
+Valor Despues: 54759202.888393
+Exchange -> Period: 2
+Valor Antes: 54759202.888393
+Valor Despues: 54769815.185728
+Exchange -> Period: 3
+Valor Antes: 54769815.185728
+Valor Despues: 54770073.210356
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54770073.210356
+Valor Despues: 54811248.844477
+Exchange -> Period: 1
+Valor Antes: 54811248.844477
+Valor Despues: 54816876.031118
+Exchange -> Period: 2
+Valor Antes: 54816876.031118
+Valor Despues: 54824235.567781
+Exchange -> Period: 3
+Valor Antes: 54824235.567781
+Valor Despues: 54829714.977285
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54829714.977285
+Valor Despues: 54835454.517691
+Exchange -> Period: 1
+Valor Antes: 54835454.517691
+Valor Despues: 54842036.010654
+Exchange -> Period: 2
+Valor Antes: 54842036.010654
+Valor Despues: 54847883.171182
+Exchange -> Period: 3
+Valor Antes: 54847883.171182
+Valor Despues: 54851317.427399
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54851317.427399
+Valor Despues: 54854975.121864
+Exchange -> Period: 1
+Valor Antes: 54854975.121864
+Valor Despues: 54866049.397242
+Exchange -> Period: 2
+Valor Antes: 54866049.397242
+Valor Despues: 54869332.885558
+Exchange -> Period: 3
+Valor Antes: 54869332.885558
+Valor Despues: 54870705.209924
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54870705.209924
+Valor Despues: 54876634.890086
+Exchange -> Period: 1
+Valor Antes: 54876634.890086
+Valor Despues: 54880145.093718
+Exchange -> Period: 2
+Valor Antes: 54880145.093718
+Valor Despues: 54883558.744451
+Exchange -> Period: 3
+Valor Antes: 54883558.744451
+Valor Despues: 54884917.611965
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54884917.611965
+Valor Despues: 54902725.381283
+Exchange -> Period: 1
+Valor Antes: 54902725.381283
+Valor Despues: 54910464.768949
+Exchange -> Period: 2
+Valor Antes: 54910464.768949
+Valor Despues: 54911433.345926
+Exchange -> Period: 3
+Valor Antes: 54911433.345926
+Valor Despues: 54911550.161650
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54911550.161650
+Valor Despues: 54912062.403406
+Exchange -> Period: 1
+Valor Antes: 54912062.403406
+Valor Despues: 54916608.557639
+Exchange -> Period: 2
+Valor Antes: 54916608.557639
+Valor Despues: 54926490.225657
+Exchange -> Period: 3
+Valor Antes: 54926490.225657
+Valor Despues: 54928040.081811
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 54928040.081811
+Valor Despues: 54928290.908074
+Exchange -> Period: 1
+Valor Antes: 54928290.908074
+Valor Despues: 54932280.759753
+Exchange -> Period: 2
+Valor Antes: 54932280.759753
+Valor Despues: 54941734.223901
+Exchange -> Period: 3
+Valor Antes: 54941734.223901
+Valor Despues: 54944017.626918
+Exchange -> Period: 4
+Exchange -> Period: 0
+Exchange -> Period: 1
+Valor Antes: 54944017.626918
+Valor Despues: 54949027.131974
+Exchange -> Period: 2
+Valor Antes: 54949027.131974
+Valor Despues: 54956645.124191
+Exchange -> Period: 3
+Valor Antes: 54956645.124191
+Valor Despues: 54959073.963463
+Exchange -> Period: 4
+Exchange -> Period: 0
+Exchange -> Period: 1
+Valor Antes: 54959073.963463
+Valor Despues: 54963469.890278
+Exchange -> Period: 2
+Valor Antes: 54963469.890278
+Valor Despues: 54964655.001790
+Exchange -> Period: 3
+Valor Antes: 54964655.001790
+Valor Despues: 54965572.485774
+Exchange -> Period: 4
+Valor Antes: 54965572.485774
+Valor Despues: 54979206.237307
+Exchange -> Period: 0
+Exchange -> Period: 1
+Valor Antes: 54979206.237307
+Valor Despues: 54979413.931782
+Exchange -> Period: 2
+Valor Antes: 54979413.931782
+Valor Despues: 54986980.915106
+Exchange -> Period: 3
+Valor Antes: 54986980.915106
+Valor Despues: 54998527.874031
+Exchange -> Period: 4
+Valor Antes: 54998527.874031
+Valor Despues: 54998678.700900
+Exchange -> Period: 0
+Exchange -> Period: 1
+Valor Antes: 54998678.700900
+Valor Despues: 55000223.370480
+Exchange -> Period: 2
+Valor Antes: 55000223.370480
+Valor Despues: 55004780.616491
+Exchange -> Period: 3
+Valor Antes: 55004780.616491
+Valor Despues: 55009723.802193
+Exchange -> Period: 4
+Valor Antes: 55009723.802193
+Valor Despues: 55042518.766501
+Exchange -> Period: 0
+Valor Antes: 55042518.766501
+Valor Despues: 55044084.678704
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55044084.678704
+Valor Despues: 55051416.183841
+Exchange -> Period: 3
+Valor Antes: 55051416.183841
+Valor Despues: 55054000.494889
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 55054000.494889
+Valor Despues: 55054303.242269
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55054303.242269
+Valor Despues: 55055278.510431
+Exchange -> Period: 3
+Valor Antes: 55055278.510431
+Valor Despues: 55056436.410889
+Exchange -> Period: 4
+Exchange -> Period: 0
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55056436.410889
+Valor Despues: 55058521.068364
+Exchange -> Period: 3
+Valor Antes: 55058521.068364
+Valor Despues: 55059209.646173
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 55059209.646173
+Valor Despues: 55059830.630210
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55059830.630210
+Valor Despues: 55061875.498879
+Exchange -> Period: 3
+Valor Antes: 55061875.498879
+Valor Despues: 55062916.775295
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 55062916.775295
+Valor Despues: 55064286.952582
+Exchange -> Period: 1
+Valor Antes: 55064286.952582
+Valor Despues: 55064426.627296
+Exchange -> Period: 2
+Valor Antes: 55064426.627296
+Valor Despues: 55067148.005057
+Exchange -> Period: 3
+Valor Antes: 55067148.005057
+Valor Despues: 55067584.022555
+Exchange -> Period: 4
+Exchange -> Period: 0
+Exchange -> Period: 1
+Valor Antes: 55067584.022555
+Valor Despues: 55068638.606949
+Exchange -> Period: 2
+Valor Antes: 55068638.606949
+Valor Despues: 55074543.534451
+Exchange -> Period: 3
+Valor Antes: 55074543.534451
+Valor Despues: 55074633.180312
+Exchange -> Period: 4
+Exchange -> Period: 0
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55074633.180312
+Valor Despues: 55079116.921915
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55079116.921915
+Valor Despues: 55080381.303547
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55080381.303547
+Valor Despues: 55084233.005127
+Exchange -> Period: 3
+Valor Antes: 55084233.005127
+Valor Despues: 55084290.224911
+Exchange -> Period: 4
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55084290.224911
+Valor Despues: 55087571.751394
+Exchange -> Period: 3
+Valor Antes: 55087571.751394
+Valor Despues: 55087829.096959
+Exchange -> Period: 4
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55087829.096959
+Valor Despues: 55090698.872474
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55090698.872474
+Valor Despues: 55094649.632799
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55094649.632799
+Valor Despues: 55095985.604555
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55095985.604555
+Valor Despues: 55101341.601941
+Exchange -> Period: 3
+Valor Antes: 55101341.601941
+Valor Despues: 55101450.218721
+Exchange -> Period: 4
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55101450.218721
+Valor Despues: 55105462.626278
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55105462.626278
+Valor Despues: 55107222.746911
+Exchange -> Period: 3
+Valor Antes: 55107222.746911
+Valor Despues: 55107746.422637
+Exchange -> Period: 4
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55107746.422637
+Valor Despues: 55108959.936996
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55108959.936996
+Valor Despues: 55110500.547291
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55110500.547291
+Valor Despues: 55111177.127991
+Exchange -> Period: 3
+Valor Antes: 55111177.127991
+Valor Despues: 55111871.660424
+Exchange -> Period: 4
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55111871.660424
+Valor Despues: 55113102.817302
+Exchange -> Period: 3
+Valor Antes: 55113102.817302
+Valor Despues: 55114261.104073
+Exchange -> Period: 4
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55114261.104073
+Valor Despues: 55118519.864630
+Exchange -> Period: 3
+Valor Antes: 55118519.864630
+Valor Despues: 55119043.107475
+Exchange -> Period: 4
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 55119043.107475
+Valor Despues: 55123290.592998
+Exchange -> Period: 3
+Exchange -> Period: 1
+Valor Antes: 55123290.592998
+Valor Despues: 55123372.650332
+Exchange -> Period: 2
+Valor Antes: 55123372.650332
+Valor Despues: 55125112.525789
+Exchange -> Period: 3
+Valor Antes: 55125112.525789
+Valor Despues: 55125240.151153
+Exchange -> Period: 4
+Exchange -> Period: 0
+Exchange -> Period: 1
+Exchange -> Period: 2
+Exchange -> Period: 3
+                                                                   OK - Time: 84.4339 s.
+  ->Entering Shift-After Neighbourhood.....
+Shift-After -> Period: 4
+Valor Antes: 55125240.151153
+Valor Despues: 55228258.941545
+Shift-After -> Period: 3
+Valor Antes: 55228258.941545
+Valor Despues: 55264388.224212
+Shift-After -> Period: 2
+Valor Antes: 55264388.224212
+Valor Despues: 55305673.900197
+Shift-After -> Period: 1
+Valor Antes: 55305673.900197
+Valor Despues: 55346321.208896
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Valor Antes: 55346321.208896
+Valor Despues: 55513895.560384
+Shift-After -> Period: 3
+Valor Antes: 55513895.560384
+Valor Despues: 55567252.993284
+Shift-After -> Period: 2
+Valor Antes: 55567252.993284
+Valor Despues: 55598047.713141
+Shift-After -> Period: 1
+Valor Antes: 55598047.713141
+Valor Despues: 55614186.677558
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Valor Antes: 55614186.677558
+Valor Despues: 55679683.349733
+Shift-After -> Period: 3
+Valor Antes: 55679683.349733
+Valor Despues: 55758810.162668
+Shift-After -> Period: 2
+Valor Antes: 55758810.162668
+Valor Despues: 55796760.838163
+Shift-After -> Period: 1
+Valor Antes: 55796760.838163
+Valor Despues: 55811677.142119
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Valor Antes: 55811677.142119
+Valor Despues: 55862335.982787
+Shift-After -> Period: 3
+Valor Antes: 55862335.982787
+Valor Despues: 55898385.658433
+Shift-After -> Period: 2
+Valor Antes: 55898385.658433
+Valor Despues: 55927938.412712
+Shift-After -> Period: 1
+Valor Antes: 55927938.412712
+Valor Despues: 55944247.281894
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Valor Antes: 55944247.281894
+Valor Despues: 55967816.165697
+Shift-After -> Period: 3
+Valor Antes: 55967816.165697
+Valor Despues: 55987937.990863
+Shift-After -> Period: 2
+Valor Antes: 55987937.990863
+Valor Despues: 55998636.339983
+Shift-After -> Period: 1
+Shift-After -> Period: 4
+Valor Antes: 55998636.339983
+Valor Despues: 56007158.283858
+Shift-After -> Period: 3
+Valor Antes: 56007158.283858
+Valor Despues: 56034320.793738
+Shift-After -> Period: 2
+Valor Antes: 56034320.793738
+Valor Despues: 56044922.982488
+Shift-After -> Period: 1
+Valor Antes: 56044922.982488
+Valor Despues: 56046704.404125
+Shift-After -> Period: 0
+Valor Antes: 56046704.404125
+Valor Despues: 56064602.198550
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Valor Antes: 56064602.198550
+Valor Despues: 56068957.171880
+Shift-After -> Period: 2
+Valor Antes: 56068957.171880
+Valor Despues: 56084613.060867
+Shift-After -> Period: 1
+Valor Antes: 56084613.060867
+Valor Despues: 56085666.904749
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Valor Antes: 56085666.904749
+Valor Despues: 56088541.670449
+Shift-After -> Period: 2
+Valor Antes: 56088541.670449
+Valor Despues: 56110202.132984
+Shift-After -> Period: 1
+Shift-After -> Period: 4
+Valor Antes: 56110202.132984
+Valor Despues: 56154427.341380
+Shift-After -> Period: 3
+Valor Antes: 56154427.341380
+Valor Despues: 56160974.823144
+Shift-After -> Period: 2
+Valor Antes: 56160974.823144
+Valor Despues: 56169158.926831
+Shift-After -> Period: 1
+Shift-After -> Period: 4
+Valor Antes: 56169158.926831
+Valor Despues: 56259136.834042
+Shift-After -> Period: 3
+Valor Antes: 56259136.834042
+Valor Despues: 56262804.339006
+Shift-After -> Period: 2
+Valor Antes: 56262804.339006
+Valor Despues: 56263926.820835
+Shift-After -> Period: 1
+Valor Antes: 56263926.820835
+Valor Despues: 56267318.113513
+Shift-After -> Period: 0
+Valor Antes: 56267318.113513
+Valor Despues: 56277910.263281
+Shift-After -> Period: 4
+Valor Antes: 56277910.263281
+Valor Despues: 56279790.421522
+Shift-After -> Period: 3
+Valor Antes: 56279790.421522
+Valor Despues: 56289301.168918
+Shift-After -> Period: 2
+Valor Antes: 56289301.168918
+Valor Despues: 56296171.711385
+Shift-After -> Period: 1
+Valor Antes: 56296171.711385
+Valor Despues: 56304384.907448
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Valor Antes: 56304384.907448
+Valor Despues: 56327383.414927
+Shift-After -> Period: 3
+Valor Antes: 56327383.414927
+Valor Despues: 56333305.052465
+Shift-After -> Period: 2
+Valor Antes: 56333305.052465
+Valor Despues: 56344714.182821
+Shift-After -> Period: 1
+Shift-After -> Period: 4
+Valor Antes: 56344714.182821
+Valor Despues: 56358852.502810
+Shift-After -> Period: 3
+Valor Antes: 56358852.502810
+Valor Despues: 56372838.288244
+Shift-After -> Period: 2
+Valor Antes: 56372838.288244
+Valor Despues: 56384993.010496
+Shift-After -> Period: 1
+Valor Antes: 56384993.010496
+Valor Despues: 56391997.893113
+Shift-After -> Period: 0
+Valor Antes: 56391997.893113
+Valor Despues: 56392128.811388
+Shift-After -> Period: 4
+Valor Antes: 56392128.811388
+Valor Despues: 56446846.888262
+Shift-After -> Period: 3
+Valor Antes: 56446846.888262
+Valor Despues: 56451713.297427
+Shift-After -> Period: 2
+Valor Antes: 56451713.297427
+Valor Despues: 56462510.610251
+Shift-After -> Period: 1
+Valor Antes: 56462510.610251
+Valor Despues: 56467378.052829
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Valor Antes: 56467378.052829
+Valor Despues: 56468400.793788
+Shift-After -> Period: 2
+Valor Antes: 56468400.793788
+Valor Despues: 56480422.063558
+Shift-After -> Period: 1
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Valor Antes: 56480422.063558
+Valor Despues: 56480624.693404
+Shift-After -> Period: 2
+Valor Antes: 56480624.693404
+Valor Despues: 56484807.237708
+Shift-After -> Period: 1
+Valor Antes: 56484807.237708
+Valor Despues: 56485421.912362
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Shift-After -> Period: 2
+Valor Antes: 56485421.912362
+Valor Despues: 56486911.360499
+Shift-After -> Period: 1
+Shift-After -> Period: 3
+Shift-After -> Period: 2
+                                                                   OK - Time: 0.999381 s.
+  ->Entering Shift-Before Neighbourhood.....
+Shift-Before -> Period: 1
+Valor Antes: 56486911.360499
+Valor Despues: 56510758.498616
+Shift-Before -> Period: 2
+Valor Antes: 56510758.498616
+Valor Despues: 56517225.429111
+Shift-Before -> Period: 3
+Valor Antes: 56517225.429111
+Valor Despues: 56527794.217990
+Shift-Before -> Period: 4
+Valor Antes: 56527794.217990
+Valor Despues: 56540925.079656
+Shift-Before -> Period: 5
+Valor Antes: 56540925.079656
+Valor Despues: 56614808.102948
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Valor Antes: 56614808.102948
+Valor Despues: 56614940.372200
+Shift-Before -> Period: 3
+Valor Antes: 56614940.372200
+Valor Despues: 56634946.335500
+Shift-Before -> Period: 4
+Valor Antes: 56634946.335500
+Valor Despues: 56659097.281553
+Shift-Before -> Period: 5
+Valor Antes: 56659097.281553
+Valor Despues: 56678652.971373
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 56678652.971373
+Valor Despues: 56686353.950207
+Shift-Before -> Period: 4
+Valor Antes: 56686353.950207
+Valor Despues: 56697935.732101
+Shift-Before -> Period: 5
+Valor Antes: 56697935.732101
+Valor Despues: 56712606.798576
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 56712606.798576
+Valor Despues: 56718983.232417
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+Valor Antes: 56718983.232417
+Valor Despues: 56724806.979890
+Shift-Before -> Period: 1
+Valor Antes: 56724806.979890
+Valor Despues: 56725354.385860
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 56725354.385860
+Valor Despues: 56726789.258633
+Shift-Before -> Period: 4
+Valor Antes: 56726789.258633
+Valor Despues: 56739414.892715
+Shift-Before -> Period: 5
+Valor Antes: 56739414.892715
+Valor Despues: 56742301.592384
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Valor Antes: 56742301.592384
+Valor Despues: 56743713.097144
+Shift-Before -> Period: 4
+Valor Antes: 56743713.097144
+Valor Despues: 56745913.766719
+Shift-Before -> Period: 5
+Valor Antes: 56745913.766719
+Valor Despues: 56747329.033778
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+                                                                   OK - Time: 2.09932 s.
+  ->Entering Exchange Neighbourhood.....
+Exchange -> Period: 0
+Valor Antes: 56747329.033778
+Valor Despues: 56755699.641187
+Exchange -> Period: 1
+Valor Antes: 56755699.641187
+Valor Despues: 56757151.913544
+Exchange -> Period: 2
+Valor Antes: 56757151.913544
+Valor Despues: 56758127.152608
+Exchange -> Period: 3
+Valor Antes: 56758127.152608
+Valor Despues: 56763010.191522
+Exchange -> Period: 4
+Valor Antes: 56763010.191522
+Valor Despues: 56833863.448178
+Exchange -> Period: 0
+Valor Antes: 56833863.448178
+Valor Despues: 56845710.025715
+Exchange -> Period: 1
+Valor Antes: 56845710.025715
+Valor Despues: 56846519.006455
+Exchange -> Period: 2
+Valor Antes: 56846519.006455
+Valor Despues: 56846846.118109
+Exchange -> Period: 3
+Valor Antes: 56846846.118109
+Valor Despues: 56850624.809739
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 56850624.809739
+Valor Despues: 56861879.190623
+Exchange -> Period: 1
+Valor Antes: 56861879.190623
+Valor Despues: 56862230.211912
+Exchange -> Period: 2
+Valor Antes: 56862230.211912
+Valor Despues: 56863465.389038
+Exchange -> Period: 3
+Valor Antes: 56863465.389038
+Valor Despues: 56864641.400362
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 56864641.400362
+Valor Despues: 56872395.058283
+Exchange -> Period: 1
+Exchange -> Period: 2
+Exchange -> Period: 3
+Valor Antes: 56872395.058283
+Valor Despues: 56873171.228232
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 56873171.228232
+Valor Despues: 56877620.831025
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 56877620.831025
+Valor Despues: 56878235.306086
+Exchange -> Period: 3
+Exchange -> Period: 0
+Valor Antes: 56878235.306086
+Valor Despues: 56885443.453436
+Exchange -> Period: 1
+Valor Antes: 56885443.453436
+Valor Despues: 56886790.424451
+Exchange -> Period: 2
+Exchange -> Period: 0
+Valor Antes: 56886790.424451
+Valor Despues: 56895784.196509
+Exchange -> Period: 1
+Valor Antes: 56895784.196509
+Valor Despues: 56896976.145283
+Exchange -> Period: 2
+Exchange -> Period: 3
+Valor Antes: 56896976.145283
+Valor Despues: 56897069.973066
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 56897069.973066
+Valor Despues: 56899208.416089
+Exchange -> Period: 1
+Valor Antes: 56899208.416089
+Valor Despues: 56901329.695655
+Exchange -> Period: 2
+Valor Antes: 56901329.695655
+Valor Despues: 56903133.413917
+Exchange -> Period: 3
+Exchange -> Period: 0
+Valor Antes: 56903133.413917
+Valor Despues: 56905336.107044
+Exchange -> Period: 1
+Valor Antes: 56905336.107044
+Valor Despues: 56905879.879627
+Exchange -> Period: 2
+Valor Antes: 56905879.879627
+Valor Despues: 56906076.145995
+Exchange -> Period: 3
+Exchange -> Period: 0
+Exchange -> Period: 1
+Exchange -> Period: 2
+Valor Antes: 56906076.145995
+Valor Despues: 56906161.289980
+Exchange -> Period: 3
+Exchange -> Period: 1
+Exchange -> Period: 2
+                                                                   OK - Time: 15.6913 s.
+  ->Entering Shift-After Neighbourhood.....
+Shift-After -> Period: 4
+Valor Antes: 56906161.289980
+Valor Despues: 56906827.179593
+Shift-After -> Period: 3
+Valor Antes: 56906827.179593
+Valor Despues: 56907127.156611
+Shift-After -> Period: 2
+Shift-After -> Period: 1
+Shift-After -> Period: 0
+Valor Antes: 56907127.156611
+Valor Despues: 56912961.253226
+Shift-After -> Period: 4
+Valor Antes: 56912961.253226
+Valor Despues: 56914398.948462
+Shift-After -> Period: 3
+Valor Antes: 56914398.948462
+Valor Despues: 56918544.723419
+Shift-After -> Period: 2
+Valor Antes: 56918544.723419
+Valor Despues: 56921345.703714
+Shift-After -> Period: 1
+Valor Antes: 56921345.703714
+Valor Despues: 56923728.680702
+Shift-After -> Period: 0
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Shift-After -> Period: 2
+Valor Antes: 56923728.680702
+Valor Despues: 56923931.377696
+Shift-After -> Period: 1
+Shift-After -> Period: 3
+Shift-After -> Period: 2
+                                                                   OK - Time: 0.187064 s.
+  ->Entering Shift-Before Neighbourhood.....
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+Shift-Before -> Period: 5
+                                                                   OK - Time: 0.27055 s.
+  ->Entering Exchange Neighbourhood.....
+Exchange -> Period: 0
+Valor Antes: 56923931.377696
+Valor Despues: 56925452.559507
+Exchange -> Period: 1
+Valor Antes: 56925452.559507
+Valor Despues: 56926160.444797
+Exchange -> Period: 2
+Valor Antes: 56926160.444797
+Valor Despues: 56926271.903963
+Exchange -> Period: 3
+Exchange -> Period: 4
+Exchange -> Period: 0
+Valor Antes: 56926271.903963
+Valor Despues: 56927454.563644
+Exchange -> Period: 1
+Exchange -> Period: 2
+Exchange -> Period: 3
+Exchange -> Period: 0
+Valor Antes: 56927454.563644
+Valor Despues: 56927651.803075
+Exchange -> Period: 1
+Exchange -> Period: 0
+                                                                   OK - Time: 3.69961 s.
+  ->Entering Shift-After Neighbourhood.....
+Shift-After -> Period: 4
+Shift-After -> Period: 3
+Shift-After -> Period: 2
+Shift-After -> Period: 1
+Shift-After -> Period: 0
+                                                                   OK - Time: 0.0492163 s.
+  ->Entering Shift-Before Neighbourhood.....
+Shift-Before -> Period: 1
+Shift-Before -> Period: 2
+Shift-Before -> Period: 3
+Shift-Before -> Period: 4
+                                                                   OK - Time: 0.127338 s.
+------------------------------------------------------------
+->Saving results in file...
+  OK
+
+Optimized Solution NPV: 56927651.803075
+Computation Time: 118 s
