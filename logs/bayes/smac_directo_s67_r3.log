@@ -1,0 +1,39 @@
+Ejecucion: bayes_s67_r3
+IDs elegibles (sin capacidad previa, h='Capacidad Mina'): ['ID1', 'ID10', 'ID11', 'ID2', 'ID3', 'ID4', 'ID5', 'ID6', 'ID7', 'ID8', 'ID9']
+Periodos (NumberOfPeriods): 5
+[INFO][abstract_initial_design.py:91] Reducing the number of initial configurations from 50 to 5 (max_ratio == 0.25).
+[INFO][abstract_initial_design.py:143] Using 1 initial design configurations and 0 additional configurations.
+[INFO][abstract_intensifier.py:313] Using only one seed for deterministic scenario.
+[1/20] ID2;ID2;ID2;ID2;ID11  NPV=49.751.217,13  7 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:523] Added config 4da127 as new incumbent because there are no incumbents yet.
+[2/20] ID3;ID4;ID10;ID10;ID11  NPV=50.076.549,85  4 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config 2bc434 and rejected config 4da127 as incumbent because it is not better than the incumbents on 1 instances: 
+[3/20] ID1;ID2;ID5;ID6;ID8  NPV=49.726.454,99  5 s
+[4/20] ID3;ID6;ID8;ID8;ID11  NPV=50.713.844,70  6 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config f75a8f and rejected config 2bc434 as incumbent because it is not better than the incumbents on 1 instances: 
+[5/20] ID1;ID5;ID7;ID7;ID10  NPV=50.108.157,27  5 s
+[6/20] ID3;ID6;ID6;ID8;ID8  NPV=50.678.445,94  6 s
+[7/20] ID1;ID4;ID4;ID6;ID10  NPV=49.192.595,79  4 s
+[8/20] ID8;ID8;ID8;ID8;ID10  NPV=50.593.352,93  6 s
+[9/20] ID3;ID4;ID7;ID10;ID11  NPV=50.113.135,64  4 s
+[10/20] ID5;ID6;ID8;ID9;ID11  NPV=50.432.915,16  6 s
+[11/20] ID1;ID3;ID7;ID9;ID9  NPV=51.541.890,77  7 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config 7c6fa3 and rejected config f75a8f as incumbent because it is not better than the incumbents on 1 instances: 
+[12/20] ID3;ID6;ID9;ID9;ID11  NPV=51.246.535,60  10 s
+[13/20] ID3;ID6;ID8;ID9;ID11  NPV=51.425.221,66  7 s
+[14/20] ID1;ID7;ID8;ID8;ID11  NPV=50.011.931,01  6 s
+[15/20] ID2;ID4;ID7;ID7;ID11  NPV=49.909.260,91  5 s
+[16/20] ID1;ID7;ID9;ID9;ID11  NPV=51.128.662,03  7 s
+[17/20] ID2;ID7;ID8;ID8;ID11  NPV=50.190.679,18  4 s
+[18/20] ID1;ID1;ID5;ID8;ID9  NPV=50.580.308,07  5 s
+[19/20] ID1;ID1;ID5;ID9;ID9  NPV=50.063.478,62  5 s
+[20/20] ID1;ID3;ID5;ID9;ID9  NPV=50.237.164,00  6 s
+
+=== Mejor resultado (SMAC) ===
+Secuencia: ID1;ID3;ID7;ID9;ID9
+NPV: 51541890.771462
+Corridas reales: 20
+Secuencias distintas: 20
+Resultados: /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/runs/bayes_s67_r3/resultados_smac.csv
+Metadatos:  /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/runs/bayes_s67_r3/metadata_smac.json
+Copia de la ultima corrida: /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/resultados_smac.csv
