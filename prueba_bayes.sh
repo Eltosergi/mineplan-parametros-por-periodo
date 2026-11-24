@@ -6,6 +6,11 @@
 #   nohup ./prueba_bayes.sh > bayes.out 2>&1 &
 #   tail -f bayes.out
 #
+# En primer plano (./prueba_bayes.sh) se ve la vista animada de cada
+# optimizador, porque stderr sigue siendo el terminal. Con nohup no hay
+# terminal, la animacion se desactiva sola y el avance se sigue por las
+# lineas de esta tanda en bayes.out.
+#
 # Los cuatro metodos entran por su propio script, no por el driver unificado
 # de Optuna (optimizer_optuna.py):
 #
@@ -68,8 +73,15 @@ for SEED in $SEMILLAS; do
 
         LOG="$LOGS/${METODO}_s${SEED}.log"
         desde=$(date +%s)
+        # stdout al log y stderr HEREDADO, nunca "2>&1". console_ui.py usa los
+        # dos streams a proposito: la vista animada va a stderr (y solo si es
+        # un terminal), y una linea limpia sin codigos de color por corrida va
+        # a stdout. Fusionarlos deja el log lleno de ANSI y, peor, apaga la
+        # vista: al redirigir stderr a un archivo sys.stderr.isatty() da falso.
+        # Asi, en primer plano se ve la animacion; con nohup, stderr cae en
+        # bayes.out. Es el mismo criterio que usa run_test.sh run_all.
         if ./run_test.sh "$METODO" "${POS[@]}" \
-               --scenarios "$ESCENARIOS" --run-id "$RUN_ID" > "$LOG" 2>&1; then
+               --scenarios "$ESCENARIOS" --run-id "$RUN_ID" > "$LOG"; then
             VPN=$(grep -oE '^NPV: .*' "$LOG" | tail -1 | cut -d' ' -f2-)
             echo "    $METODO  OK  $(( $(date +%s) - desde ))s  NPV=${VPN:-?}"
             ok=$((ok + 1))
