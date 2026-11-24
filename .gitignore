@@ -28,5 +28,20 @@ Optimizer_3.1_FV/resultados_sweep/**/*.tmp
 # --- Datos de ejemplo del upstream de MineFlow (46 MB, no se usan aqui) --
 MineFlow/data/
 
+# --- Python (optimizadores) ----------------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Candado de corrida: existe solo mientras hay un optimizador vivo, para que
+# dos no se pisen configuration.txt.
+Optimizer_3.1_FV/configuration/configuration.txt.lock
+
+# Cache interno de SMAC3: se regenera en cada corrida (overwrite=True).
+smac3_output/
+
 # --- Basura del sistema --------------------------------------------------
 .DS_Store
+
+# --- Editor --------------------------------------------------------------
+.vscode/

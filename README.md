@@ -69,6 +69,111 @@ Salidas: `sensor/result.txt` (plan) y `sensor/period_results.csv` (20 columnas p
 período: inversión, capacidad y tonelaje de mina, horas disponibles y usadas,
 costos descontados, VAN por período y acumulado, tasa/costo/mineral por modo).
 
+## Optimizadores (capa Python)
+
+Sobre el binario hay una capa de Python que BUSCA la mejor secuencia de
+capacidades: elige un ID de `configuration/casos_capacidad.csv` para cada
+período, escribe `configuration.txt`, corre `mineplan` y se queda con el VAN.
+La restricción del problema es que la capacidad no puede bajar entre períodos,
+así que de las 11⁵ = 161051 combinaciones sólo **3003** son válidas.
+
+Por defecto **no hay capacidad previa**: antes del período 0 no hay nada
+construido, así que el período 0 elige libre entre los 11 IDs y paga la
+inversión **completa** del que elija. Con `--base-id ID3` se parte de una
+planta ya construida y pagada: acota `h(x[0]) >= h(ID3)` —`ID1` e `ID2` quedan
+fuera, 9 elegibles y 1287 secuencias— y el período 0 cobra sólo el incremento
+sobre lo ya desembolsado.
+
+```bash
+pip install -r requirements.txt
+./run_test.sh smac 20 0 --scenarios 50      # un método
+./run_test.sh run_all 50 0 5 --scenarios 50 # los siete en secuencia
+```
+
+`--trials` cuenta **secuencias distintas** (corridas reales de `mineplan`), no
+rondas del algoritmo: las repetidas las sirve una caché y no gastan
+presupuesto, para que todos los métodos se comparen con el mismo número de
+corridas. `--scenarios` es cuántas realizaciones geológicas promedia cada
+corrida; por defecto 1, hay que pedir 50 explícitamente.
+
+Resultados en `resultados/runs/<run_id>/` (un CSV y un JSON de metadatos por
+método) y logs en `logs/<run_id>/`, con el mismo `run_id` en ambos.
+
+### Métodos sobre Optuna
+
+`optimizers/optimizer_optuna.py` es un solo bucle ask/tell para todos; el
+método *es* el sampler:
+
+| `run_test.sh` | `--sampler` | Qué es |
+|---|---|---|
+| `random_search` | `random` | Muestreo uniforme del conjunto válido |
+| `tpe` | `tpe` | TPE, Bergstra et al. (2011) |
+| `smac` | `smac` | SMAC3, Hutter et al. (2011), vía OptunaHub |
+| `gp` | `gp` | BO con proceso gaussiano de Optuna (necesita PyTorch) |
+
+**SMAC3 no viene en `optuna` ni en `optuna-integration`**: el `SMACSampler`
+está en OptunaHub (paquete `samplers/smac_sampler`, de Difan Deng, MIT). La
+primera carga necesita red y queda en `~/.cache/optunahub`; de ahí en adelante
+corre sin red. El registro apunta a la rama `main`, que puede cambiar, así que
+`--optunahub-ref` permite fijar un commit y el sha256 del código que se usó de
+verdad queda en los metadatos de la corrida.
+
+### Las dos codificaciones del espacio
+
+Cómo se le presenta la secuencia al sampler depende de lo que el sampler
+acepte, y eso cambia las garantías:
+
+- **`index`** (`random`) — un solo categórico: el índice de la secuencia en el
+  conjunto válido enumerado. Exacta y **uniforme** sobre las 3003, que es lo
+  que *random search* significa en la literatura (Bergstra & Bengio, 2012).
+  Inútil para un sampler con modelo sustituto: miles de niveles sin relación entre
+  sí no ofrecen estructura que aprender.
+- **`conditional`** (`tpe`) — espacio *define-by-run*: el dominio de cada
+  período ya viene restringido por el ID del anterior, y el contexto va en el
+  nombre del parámetro (`period_2_after_ID7`). Exacta, pero **no uniforme**:
+  elegir en cada período entre los IDs que no bajan es un camino no
+  decreciente y los niveles altos lo absorben — medido con 200.000 sorteos,
+  `ID11;ID11;ID11;ID11;ID11` sale 11,02% y `ID3;ID3;ID4;ID5;ID6` 0,0005%, una
+  razón de 22.000x. Por eso `random` **no** la usa: el sesgo concentra el
+  presupuesto donde está el óptimo y la línea base ganaría por construcción.
+- **`flat`** (`smac`, `gp`) — espacio fijo `period_0..period_4`, cada uno sobre
+  todos los IDs elegibles. Hace falta porque `SMACSampler` y `GPSampler`
+  necesitan el espacio completo por adelantado, y el `ConfigurationSpace` que
+  SMAC construye no lleva *forbidden clauses*: el sampler no puede saber que
+  una combinación es inválida. La validez se consigue **reparando** la
+  propuesta, ordenándola por capacidad ascendente — proyección que siempre cae
+  dentro del conjunto válido, lo alcanza por completo y preserva el
+  multiconjunto de capacidades elegidas. El precio es que es muchos-a-uno.
+
+Por eso `smac` (Optuna, reparado) y `smac_directo` (SMAC3 directo con
+`ForbiddenAndConjunction`, exacto sobre el conjunto válido) **no son el mismo
+algoritmo**. `smac_directo`, `tpe_directo` y `random_directo` son las
+implementaciones de antes de unificar; siguen disponibles para comparar
+codificación contra codificación, y no entran en `run_all`.
+
+Al sampler se le informa el VAN dividido por `1e6`. No es cosmético: SMAC
+entrena su random forest sobre el costo log-escalado, y con VAN del orden de
+5.6e7 el desplazamiento interno de 1e-10 se pierde en float64, los costos
+empatados en el mínimo caen en `log(0) = -inf` y falla con *"Input y contains
+infinity"*. La reparación muchos-a-uno produce justo esos empates. Lo que se
+reporta y se guarda en el CSV es el VAN real.
+
+### Métodos propios, sin equivalente en Optuna
+
+`gridsearch`, `mcs` (Multilevel Coordinate Search), `bo_gp` (BO-GP sobre
+scikit-learn, sin PyTorch) y `combo` (kernel bayesiano sobre grafo).
+
+### Pruebas
+
+```bash
+python3 -m pytest tests -q
+```
+
+Corren contra objetivos sintéticos instantáneos: no compilan ni llaman a
+`mineplan`. Verifican que ningún método proponga una secuencia inválida, que
+el presupuesto se gaste en secuencias distintas, el determinismo por semilla,
+y las propiedades de la reparación del espacio plano.
+
 ## Barrido de cantidad de escenarios
 
 ```bash

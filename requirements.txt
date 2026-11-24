@@ -1,0 +1,25 @@
+# Dependencias de la capa de optimizadores (Python). El optimizador en si
+# (Optimizer_3.1_FV/mineplan) es C++ y se compila con ./build_linux.sh.
+#
+#   pip install -r requirements.txt
+
+# --- Nucleo: las necesitan todos los optimizadores -------------------------
+numpy
+scipy
+scikit-learn        # optimizer_bo_gp.py (proceso gaussiano) y el RF de SMAC
+optuna              # driver unificado optimizers/optimizer_optuna.py
+
+# --- SMAC ------------------------------------------------------------------
+# SMACSampler no viene en optuna ni en optuna-integration: se carga de
+# OptunaHub (paquete "samplers/smac_sampler"). La primera carga necesita red
+# y queda cacheada en ~/.cache/optunahub.
+optunahub
+smac>=2.4
+ConfigSpace         # tambien lo usa optimizer_smac.py (SMAC3 directo)
+
+# --- Pruebas ---------------------------------------------------------------
+pytest
+
+# --- Opcionales ------------------------------------------------------------
+# torch           # solo para --sampler gp (GPSampler de Optuna). Pesado;
+#                 # optimizer_bo_gp.py hace BO-GP sobre scikit-learn sin esto.
