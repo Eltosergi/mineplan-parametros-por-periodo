@@ -6,6 +6,7 @@
 #   ./prueba_bayes.sh --seed 42           la MISMA semilla en las 5 repeticiones
 #   ./prueba_bayes.sh --seed 1,2,3,4,5    una semilla por repeticion
 #   ./prueba_bayes.sh --seed 7,8,9 --repeticiones 3
+#   ./prueba_bayes.sh --seed 67 --prefijo s67b   repite una tanda sin pisarla
 #
 #   nohup ./prueba_bayes.sh --seed random > bayes.out 2>&1 &
 #   tail -f bayes.out
@@ -35,6 +36,10 @@ ESCENARIOS=1
 N0=5
 REPETICIONES=5
 SEED_ARG="random"
+#: Prefijo del run_id. Repetir una tanda con las MISMAS semillas reusaria los
+#: mismos run_id y, como los CSV se abren en modo "w", pisaria los resultados
+#: anteriores. Cambialo para conservar la tanda vieja como linea base.
+PREFIJO="bayes"
 
 uso() {
     sed -n '3,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
@@ -48,6 +53,8 @@ while [ $# -gt 0 ]; do
         --repeticiones)  REPETICIONES="${2:-}"; shift 2 || uso ;;
         --repeticiones=*) REPETICIONES="${1#*=}"; shift ;;
         --trials)        TRIALS="${2:-}"; shift 2 || uso ;;
+        --prefijo)       PREFIJO="${2:-}"; shift 2 || uso ;;
+        --prefijo=*)     PREFIJO="${1#*=}"; shift ;;
         -h|--help)       uso 0 ;;
         *) echo "ERROR: argumento desconocido '$1'" >&2; uso ;;
     esac
@@ -91,7 +98,7 @@ else
     SEMILLAS=$(for _ in $(seq "$REPETICIONES"); do printf '%s ' "$SEED_ARG"; done)
 fi
 
-TANDA="bayes_$(date +%Y%m%d_%H%M%S)"
+TANDA="${PREFIJO}_$(date +%Y%m%d_%H%M%S)"
 LOGS="logs/bayes"
 mkdir -p "$LOGS"
 printf '%s\n' $SEMILLAS > "$LOGS/${TANDA}_semillas.txt"
@@ -125,9 +132,9 @@ for SEED in $SEMILLAS; do
     # Los CSV se abren en modo "w": dos corridas con el mismo run-id se
     # pisarian. Con semillas repetidas se desempata con el numero de
     # repeticion.
-    RUN_ID="bayes_s$SEED"
+    RUN_ID="${PREFIJO}_s$SEED"
     if [ -n "${VISTAS[$SEED]:-}" ]; then
-        RUN_ID="bayes_s${SEED}_r${i}"
+        RUN_ID="${PREFIJO}_s${SEED}_r${i}"
     fi
     VISTAS[$SEED]=1
 
@@ -143,7 +150,10 @@ for SEED in $SEMILLAS; do
             *)     POS=("$TRIALS" "$SEED") ;;
         esac
 
-        LOG="$LOGS/${METODO}_${RUN_ID#bayes_}.log"
+        # El RUN_ID entero en el nombre, sin quitarle el prefijo: si se le
+        # quita, dos tandas con las mismas semillas y distinto prefijo se
+        # pisan el log aunque los resultados ya esten separados.
+        LOG="$LOGS/${RUN_ID}_${METODO}.log"
         desde=$(date +%s)
         # stdout al log y stderr HEREDADO, nunca "2>&1". console_ui.py usa los
         # dos streams a proposito: la vista animada va a stderr (y solo si es
@@ -164,6 +174,6 @@ done
 
 echo
 echo "### terminado: $ok correctas, $fallos con fallo"
-echo "### resultados: resultados/runs/bayes_s<semilla>/"
+echo "### resultados: resultados/runs/${PREFIJO}_s<semilla>/"
 echo "### logs      : $LOGS/"
 [ "$fallos" -eq 0 ] || exit 1
