@@ -69,6 +69,15 @@ def parse_args() -> argparse.Namespace:
         "--trials", type=int, default=20,
         help="Trials por corrida de optimizador (default: 20)",
     )
+    p.add_argument(
+        "--prefijo", default="esc",
+        help=(
+            "Prefijo del run_id y de los logs: <prefijo>_sc<escenario>_s<semilla>. "
+            "Cambialo para no pisar una tanda anterior, que es lo que pasaria al "
+            "repetir el experimento con los mismos escenarios y semillas "
+            "(default: %(default)s)."
+        ),
+    )
     return p.parse_args()
 
 
@@ -224,11 +233,11 @@ def main() -> None:
         print(f"######## escena {scene}  ({datetime.now().strftime('%Y-%m-%d %H:%M:%S')})")
 
         for seed in semillas:
-            run_id = f"esc_sc{scene}_s{seed}"
+            run_id = f"{args.prefijo}_sc{scene}_s{seed}"
             print(f"  ### semilla {seed}  run_id={run_id}")
 
             for metodo in METODOS:
-                log_path = LOGS_DIR / f"{metodo}_sc{scene}_s{seed}.log"
+                log_path = LOGS_DIR / f"{args.prefijo}_{metodo}_sc{scene}_s{seed}.log"
                 t0 = time.monotonic()
                 exito = run_metodo(metodo, args.trials, seed, scene, run_id, log_path)
                 elapsed = int(time.monotonic() - t0)
