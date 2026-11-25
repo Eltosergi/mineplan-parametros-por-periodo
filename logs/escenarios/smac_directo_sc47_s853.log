@@ -1,0 +1,41 @@
+Ejecucion: esc_sc47_s853
+IDs elegibles (sin capacidad previa, h='Capacidad Mina'): ['ID1', 'ID10', 'ID11', 'ID2', 'ID3', 'ID4', 'ID5', 'ID6', 'ID7', 'ID8', 'ID9']
+Periodos (NumberOfPeriods): 5
+[INFO][abstract_initial_design.py:91] Reducing the number of initial configurations from 50 to 5 (max_ratio == 0.25).
+[INFO][abstract_initial_design.py:143] Using 0 initial design configurations and 0 additional configurations.
+[WARNING][config_selector.py:108] No initial configurations were sampled.
+[INFO][abstract_intensifier.py:313] Using only one seed for deterministic scenario.
+[1/20] ID2;ID6;ID6;ID7;ID7  NPV=57.003.940,81  2 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:523] Added config 96df71 as new incumbent because there are no incumbents yet.
+[2/20] ID1;ID6;ID7;ID9;ID9  NPV=57.448.587,13  3 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config 106649 and rejected config 96df71 as incumbent because it is not better than the incumbents on 1 instances: 
+[3/20] ID2;ID7;ID8;ID10;ID10  NPV=58.559.303,04  3 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config f83943 and rejected config 106649 as incumbent because it is not better than the incumbents on 1 instances: 
+[4/20] ID4;ID6;ID7;ID8;ID9  NPV=56.785.189,94  3 s
+[5/20] ID5;ID9;ID9;ID9;ID9  NPV=58.051.669,61  3 s
+[6/20] ID3;ID5;ID5;ID5;ID6  NPV=56.859.643,55  2 s
+[7/20] ID2;ID6;ID8;ID9;ID11  NPV=57.738.588,00  3 s
+[8/20] ID2;ID4;ID6;ID7;ID7  NPV=57.539.743,40  3 s
+[9/20] ID6;ID8;ID8;ID11;ID11  NPV=58.446.294,91  3 s
+[10/20] ID6;ID6;ID8;ID10;ID10  NPV=57.850.839,97  3 s
+[11/20] ID6;ID7;ID9;ID10;ID10  NPV=58.984.488,94  4 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config a61c23 and rejected config f83943 as incumbent because it is not better than the incumbents on 1 instances: 
+[12/20] ID6;ID7;ID8;ID10;ID10  NPV=58.150.184,34  3 s
+[13/20] ID1;ID3;ID3;ID3;ID3  NPV=56.265.331,44  3 s
+[14/20] ID4;ID4;ID8;ID10;ID10  NPV=57.551.971,27  4 s
+[15/20] ID4;ID4;ID9;ID10;ID10  NPV=56.561.683,84  3 s
+[16/20] ID2;ID2;ID5;ID8;ID9  NPV=56.833.865,38  2 s
+[17/20] ID3;ID4;ID5;ID8;ID11  NPV=58.001.073,40  3 s
+[18/20] ID7;ID9;ID9;ID11;ID11  NPV=58.947.434,46  4 s
+[19/20] ID7;ID8;ID9;ID11;ID11  NPV=58.985.440,70  4 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config 1f0e1a and rejected config a61c23 as incumbent because it is not better than the incumbents on 1 instances: 
+[20/20] ID3;ID4;ID7;ID10;ID10  NPV=56.658.187,44  2 s
+
+=== Mejor resultado (SMAC) ===
+Secuencia: ID7;ID8;ID9;ID11;ID11
+NPV: 58985440.70132
+Corridas reales: 20
+Secuencias distintas: 20
+Resultados: /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/runs/esc_sc47_s853/resultados_smac.csv
+Metadatos:  /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/runs/esc_sc47_s853/metadata_smac.json
+Copia de la ultima corrida: /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/resultados_smac.csv
