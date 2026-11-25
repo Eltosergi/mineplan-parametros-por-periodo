@@ -22,10 +22,13 @@ evita el underflow de epsilon en float64; ver commit 3d66772).
 Uso:
     python3 optimizers/optimizer_smac.py --trials 20 --seed 0
 """
+import random
 import sys
+import tempfile
 from pathlib import Path
 from typing import Callable, Sequence
 
+import numpy as np
 from ConfigSpace import Categorical, ConfigurationSpace, ForbiddenAndConjunction, ForbiddenEqualsClause
 from smac import HyperparameterOptimizationFacade, Scenario
 from smac.runhistory.dataclasses import TrialValue
@@ -60,22 +63,32 @@ def run_smac(
     objective_fn: Callable[[Sequence[str]], float],
     trials: int,
     seed: int,
-    output_directory,
+    output_directory=None,
 ) -> "tuple[list[tuple[str, ...]], list[float], tuple[str, ...], float]":
     """Corre `trials` rondas ask/tell de SMAC sobre el configspace con
     forbidden clauses. Devuelve (secuencias_evaluadas_en_orden, valores,
-    best_sequence, best_value)."""
-    configspace = _build_configspace(eligible_ids, values, T, seed)
-    scenario = Scenario(configspace, output_directory=output_directory, deterministic=True, n_trials=trials, seed=seed)
-    smac = HyperparameterOptimizationFacade(scenario, target_function=None, overwrite=True)
+    best_sequence, best_value).
 
+    Se siembran numpy y random ademas del seed propio de SMAC para garantizar
+    reproducibilidad: algunas versiones de SMAC3 usan np.random internamente
+    sin respetar el seed del Scenario (bug conocido en la rama 2.x)."""
+    random.seed(seed)
+    np.random.seed(seed)
+
+    configspace = _build_configspace(eligible_ids, values, T, seed)
     evaluator = cp.CachedEvaluator(objective_fn)
 
-    for _ in range(trials):
-        info = smac.ask()
-        sequence = tuple(info.config[f"period_{t}"] for t in range(T))
-        value = float(evaluator.evaluate(sequence))
-        smac.tell(info, TrialValue(cost=-value / 1_000_000, time=0.0))
+    # Directorio temporal unico por corrida: evita que el estado en disco de
+    # una corrida anterior contamine la siguiente incluso con overwrite=True.
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        scenario = Scenario(configspace, output_directory=tmp_dir, deterministic=True, n_trials=trials, seed=seed)
+        smac = HyperparameterOptimizationFacade(scenario, target_function=None, overwrite=True)
+
+        for _ in range(trials):
+            info = smac.ask()
+            sequence = tuple(info.config[f"period_{t}"] for t in range(T))
+            value = float(evaluator.evaluate(sequence))
+            smac.tell(info, TrialValue(cost=-value / 1_000_000, time=0.0))
 
     evaluated = evaluator.evaluated()
     objective_values = [evaluator.cache[s] for s in evaluated]
@@ -94,7 +107,6 @@ def main() -> int:
             objective_fn=run.objective_fn,
             trials=args.trials,
             seed=args.seed,
-            output_directory=cp.PROJECT_DIR / "smac3_output",
         )
 
         run.report(best_sequence, best_npv, n_evaluated=len(evaluated))

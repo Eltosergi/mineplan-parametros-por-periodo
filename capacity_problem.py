@@ -296,6 +296,16 @@ def _replace_scalar_line(text: str, key: str, value: str) -> str:
     return new_text
 
 
+def _set_scalar_line(text: str, key: str, value: str) -> str:
+    """Como _replace_scalar_line pero INSERTA la linea al final si no existe.
+    Usar para claves opcionales que no estan en el template original."""
+    pattern = re.compile(rf"^{key}=.*$", re.MULTILINE)
+    new_text, n = pattern.subn(f"{key}={value}", text)
+    if n == 0:
+        new_text = text.rstrip("\n") + f"\n{key}={value}\n"
+    return new_text
+
+
 def _replace_operational_mode(text: str, mode_name: str, processing_rate_list: str, processing_cost_list: str) -> str:
     """Reemplaza ProcessingRate= y ProcessingCost= dentro de la linea
     OperationalMode=Name=<mode_name>;..., sin tocar Recoveries= ni w=."""
@@ -317,6 +327,7 @@ def _config_with_lists(
     options_per_period: "list[CapacityOption]",
     investments: "list[Decimal]",
     number_of_scenarios: "int | None",
+    first_scenario: int = 0,
 ) -> str:
     """Texto de configuration.txt con los valores por periodo reemplazados
     (MiningCapacity, MiningCost, ProcessingRate/Cost de ambos modos e
@@ -336,6 +347,8 @@ def _config_with_lists(
     text = _replace_operational_mode(text, "2", processing_rate, processing_cost_b)
     if number_of_scenarios is not None:
         text = _replace_scalar_line(text, "NumberOfScenarios", str(number_of_scenarios))
+    if first_scenario != 0:
+        text = _set_scalar_line(text, "FirstScenario", str(first_scenario))
     return text
 
 
@@ -345,11 +358,13 @@ def build_config_text(
     table: "dict[str, CapacityOption]",
     number_of_scenarios: "int | None" = None,
     h_base: "str | None" = BASELINE_ID,
+    first_scenario: int = 0,
 ) -> str:
     """configuration.txt con los valores del ID elegido en cada periodo."""
     options = [table[i] for i in id_sequence]
     return _config_with_lists(
-        original_text, options, investments_for(id_sequence, table, h_base), number_of_scenarios
+        original_text, options, investments_for(id_sequence, table, h_base),
+        number_of_scenarios, first_scenario,
     )
 
 
@@ -392,8 +407,10 @@ class CapacitySearchProblem:
         number_of_scenarios: int = 1,
         h_column: str = DEFAULT_H_COLUMN,
         h_base: "str | None" = BASELINE_ID,
+        first_scenario: int = 0,
     ):
         self.number_of_scenarios = number_of_scenarios
+        self.first_scenario = first_scenario
         self.h_column = h_column
         self.h_base = h_base
         self.table = load_capacity_table()
@@ -482,7 +499,10 @@ class CapacitySearchProblem:
             )
         scenarios = self.number_of_scenarios if number_of_scenarios is None else number_of_scenarios
         CONFIG_PATH.write_text(
-            build_config_text(self._original_text, id_sequence, self.table, scenarios, self.h_base)
+            build_config_text(
+                self._original_text, id_sequence, self.table,
+                scenarios, self.h_base, self.first_scenario,
+            )
         )
 
     def evaluate(self, id_sequence: Sequence[str]) -> "tuple[Decimal, Decimal]":
@@ -510,6 +530,7 @@ RESULTS_COLUMNS = [
     "computation_time",      # tiempo que reporta mineplan
     "wall_time_s",           # tiempo real de la evaluacion completa (incluye
                              # escribir configuration.txt y copiar sensor/)
+    "elapsed_s",             # tiempo transcurrido desde el inicio de la corrida
     "best_npv_so_far",       # maximo acumulado: la curva de convergencia
     "n_distinct_so_far",     # secuencias distintas evaluadas hasta aqui; si
                              # crece mas lento que `trial`, hay corridas
@@ -601,6 +622,9 @@ def cli_parser(description: str, trials_default: int = 20) -> argparse.ArgumentP
     parser.add_argument("--trials", type=int, default=trials_default, help="Numero de corridas reales de mineplan (default: %(default)s).")
     parser.add_argument("--seed", type=int, default=0, help="Semilla para reproducibilidad (default: 0).")
     parser.add_argument("--scenarios", type=int, default=1, help="NumberOfScenarios a usar durante la busqueda (default: 1).")
+    parser.add_argument("--scene-index", type=int, default=0, dest="scene_index",
+                        help="Indice de la primera realizacion geologica a usar (FirstScenario, default: 0). "
+                             "Con --scenarios 1 --scene-index K se evalua solo realizacionKK.txt.")
     parser.add_argument(
         "--h-column", type=str, default=DEFAULT_H_COLUMN,
         help=f"Columna de Ejemplo.csv usada como h para la restriccion de monotonia (default: {DEFAULT_H_COLUMN!r}).",
@@ -690,6 +714,7 @@ class RealRun:
         self._worst_npv: "Decimal | None" = None
         self._best_sequence: "tuple[str, ...] | None" = None
         self._started_at: "datetime | None" = None
+        self._start_monotonic: float = 0.0
         #: Campos libres que el optimizador quiera dejar en los metadatos
         #: (p.ej. que sampler y codificacion uso). Se escriben tal cual.
         self.extra: "dict[str, object]" = {}
@@ -715,9 +740,12 @@ class RealRun:
                 pass  # sin hilo principal o senal no soportada: se sigue igual
 
         self._started_at = datetime.now()
+        self._start_monotonic = time.monotonic()
+        scene_index = getattr(self.args, "scene_index", 0) or 0
+        short_id = self.run_id.split("/")[-1] if "/" in self.run_id else self.run_id
         self.ui = console_ui.ConsolaOptimizador(
             self.title, self.args.trials,
-            detalle=f"escenarios {self.args.scenarios} · semilla {getattr(self.args,'seed','-')} · {self.run_id}",
+            detalle=f"escenarios {self.args.scenarios} · escena {scene_index} · semilla {getattr(self.args,'seed','-')} · {short_id}",
         )
         self._csv_file, self._writer = open_results_csv(self.csv_path)
         try:
@@ -725,6 +753,7 @@ class RealRun:
                 number_of_scenarios=self.args.scenarios,
                 h_column=self.args.h_column,
                 h_base=self.args.base_id,
+                first_scenario=scene_index,
             )
             self.problem.__enter__()
         except BaseException:
@@ -841,6 +870,7 @@ class RealRun:
             return float(self._worst_npv) if self._worst_npv is not None else 0.0
         self._n_failed = 0
         wall_time = time.monotonic() - started
+        elapsed_s = time.monotonic() - self._start_monotonic
 
         self._seen.add(key)
         if self._worst_npv is None or npv < self._worst_npv:
@@ -864,6 +894,7 @@ class RealRun:
             npv,
             computation_time,
             f"{wall_time:.1f}",
+            f"{elapsed_s:.1f}",
             self._best_npv,
             len(self._seen),
         ])
@@ -909,6 +940,7 @@ class RealRun:
             # Plan de bloques del mejor, para ValidadorFramework2.py --plan
             "best_plan_file": f"plan_{self.name}.txt" if (self.run_dir / f"plan_{self.name}.txt").exists() else None,
             "number_of_scenarios": self.args.scenarios,
+            "scene_index": getattr(self.args, "scene_index", 0),
             "interrupted_by": None if exc_type is None else f"{exc_type.__name__}: {exc}",
             "git_commit": _git_commit(),
             "host": platform.node(),

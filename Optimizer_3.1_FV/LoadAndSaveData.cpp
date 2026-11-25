@@ -237,15 +237,23 @@ void LoadAndSaveData::LoadOreBody(){
 	// The scenario files use the convention Z=1 at the bottom and Z=MaxZ at the surface,
 	// matching the internal convention. Therefore the ZIndex column is read directly
 	// without any transformation.
+	//
+	// Optional FirstScenario= offset: loads realizacion[FirstScenario + Scenario].txt
+	// instead of realizacion[Scenario].txt. Default 0 (backwards compatible).
+	// Set NumberOfScenarios=1 and FirstScenario=K to evaluate a specific geological realization K.
+	int FirstScenario = (*(*this->Data).GetConfiguration()).count("FirstScenario") > 0
+		? stoi((*(*this->Data).GetConfiguration())["FirstScenario"])
+		: 0;
 	for (int Scenario = 0; Scenario < stoi((*(*this->Data).GetConfiguration())["NumberOfScenarios"]) ; Scenario++){
+		int FileIndex = FirstScenario + Scenario;
 		std::ifstream TheFile;
 		std::string Line;
-		if (Scenario < 10){
-			std::cout << "  " + (*(*this->Data).GetConfiguration())["FileNameBase"] + "0" + std::to_string(Scenario) + (*(*this->Data).GetConfiguration())["FileNameExtension"] << std::endl;
-			TheFile.open((*(*this->Data).GetConfiguration())["FileNameBase"] + "0" + std::to_string(Scenario) + (*(*this->Data).GetConfiguration())["FileNameExtension"]);
+		if (FileIndex < 10){
+			std::cout << "  " + (*(*this->Data).GetConfiguration())["FileNameBase"] + "0" + std::to_string(FileIndex) + (*(*this->Data).GetConfiguration())["FileNameExtension"] << std::endl;
+			TheFile.open((*(*this->Data).GetConfiguration())["FileNameBase"] + "0" + std::to_string(FileIndex) + (*(*this->Data).GetConfiguration())["FileNameExtension"]);
 		} else {
-			std::cout << "  " + (*(*this->Data).GetConfiguration())["FileNameBase"] + std::to_string(Scenario) + (*(*this->Data).GetConfiguration())["FileNameExtension"]<< std::endl;
-			TheFile.open((*(*this->Data).GetConfiguration())["FileNameBase"] + std::to_string(Scenario) + (*(*this->Data).GetConfiguration())["FileNameExtension"]);
+			std::cout << "  " + (*(*this->Data).GetConfiguration())["FileNameBase"] + std::to_string(FileIndex) + (*(*this->Data).GetConfiguration())["FileNameExtension"]<< std::endl;
+			TheFile.open((*(*this->Data).GetConfiguration())["FileNameBase"] + std::to_string(FileIndex) + (*(*this->Data).GetConfiguration())["FileNameExtension"]);
 		}
 		//In case that the file does not exist or the name is wrong, the execution of the
 		//program is interrupted
