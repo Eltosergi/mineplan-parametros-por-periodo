@@ -16,6 +16,23 @@ clave concreta las opciones nunca cambian, y el dominio ofrecido ya esta
 restringido a los IDs con h >= h del periodo anterior. Es el patron
 documentado por Optuna para espacios condicionales.
 
+DISENO INICIAL
+--------------
+Se le siembran las mismas secuencias que usan bo_gp, combo y smac
+(cp.initial_design), con study.enqueue_trial(), y n_startup_trials se baja a
+ese mismo n0.
+
+Sin esto la comparacion con los otros tres estaba sesgada a favor de TPE por
+dos motivos que se midieron sobre el experimento de 5 escenas x 10 semillas:
+
+  - TPE gastaba 10 de 20 trials en arranque aleatorio (el default de
+    TPESampler) contra 5 de los demas.
+  - Ese arranque sorteaba del espacio condicional, cuyo sesgo hacia capacidad
+    alta es de 22.000x, y los optimos de las cinco escenas estan justo en
+    capacidad alta (indice medio 9,4-10,8 de 11). En el trial 5, con TPE
+    todavia en puro azar, ya iba +272.582 sobre COMBO (p=0,0017): el 85% de
+    su ventaja final existia antes de que su modelo decidiera nada.
+
 run_tpe() es el algoritmo puro: solo ve objective_fn(sequence) -> float
 a MAXIMIZAR, y nunca evalua dos veces la misma secuencia (CachedEvaluator).
 
@@ -41,6 +58,16 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 ROUNDS_PER_TRIAL_CAP = 50
 
 
+def params_condicionales(sequence: Sequence[str]) -> "dict[str, str]":
+    """Los parametros de Optuna que corresponden a una secuencia, con los
+    nombres de la codificacion condicional. Sirve para sembrar el diseno
+    inicial con study.enqueue_trial()."""
+    params = {"period_0": sequence[0]}
+    for t in range(1, len(sequence)):
+        params[f"period_{t}_after_{sequence[t - 1]}"] = sequence[t]
+    return params
+
+
 def run_tpe(
     eligible_ids: Sequence[str],
     values: "dict[str, object]",
@@ -49,6 +76,8 @@ def run_tpe(
     objective_fn: Callable[[Sequence[str]], float],
     trials: int,
     seed: int,
+    n0: int = 5,
+    initial_sequences: "Sequence[Sequence[str]] | None" = None,
     max_rounds: "int | None" = None,
 ) -> "tuple[list[tuple[str, ...]], list[float], tuple[str, ...], float]":
     """Corre rondas ask/tell de Optuna/TPE con un espacio condicional (cada
@@ -66,7 +95,16 @@ def run_tpe(
 
     Devuelve (secuencias_evaluadas_en_orden, valores, best_sequence,
     best_value)."""
-    study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=seed))
+    # n_startup_trials = n0, no el default 10: con 20 trials, arrancar con 10
+    # al azar es gastar medio presupuesto, y el doble que los otros metodos.
+    study = optuna.create_study(
+        direction="maximize",
+        sampler=optuna.samplers.TPESampler(seed=seed, n_startup_trials=n0),
+    )
+    # El MISMO diseno inicial que bo_gp, combo y smac.
+    for s in (initial_sequences or []):
+        study.enqueue_trial(params_condicionales(s))
+
     evaluator = cp.CachedEvaluator(objective_fn)
     if max_rounds is None:
         max_rounds = trials * ROUNDS_PER_TRIAL_CAP
@@ -101,7 +139,16 @@ def run_tpe(
 
 
 def main() -> int:
-    args = cp.cli_parser("TPE/Optuna (solo secuencias validas) sobre la secuencia de capacidad.").parse_args()
+    parser = cp.cli_parser("TPE/Optuna (solo secuencias validas) sobre la secuencia de capacidad.")
+    parser.add_argument("--n0", type=int, default=5,
+                        help="Diseno inicial, el mismo que usan bo_gp, combo y smac "
+                             "(default: %(default)s).")
+    args = parser.parse_args()
+
+    if args.n0 > args.trials:
+        print(f"Error: --n0 ({args.n0}) no puede ser mayor que --trials ({args.trials})",
+              file=sys.stderr)
+        return 1
 
     with cp.RealRun("tpe", args, title="TPE") as run:
         evaluated, _objective_values, best_sequence, best_npv = run_tpe(
@@ -112,6 +159,8 @@ def main() -> int:
             objective_fn=run.objective_fn,
             trials=args.trials,
             seed=args.seed,
+            n0=args.n0,
+            initial_sequences=cp.initial_design(run.valid_sequences(), args.n0, args.seed),
         )
 
         if len(evaluated) < args.trials:
