@@ -23,7 +23,11 @@ from matplotlib.backends.backend_pdf import PdfPages
 
 RAIZ = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser()
+ap.add_argument("--runs", default="esc",
+                help="Prefijo de la tanda en resultados/runs/ (default: %(default)s). "
+                     "Las carpetas son <prefijo>_sc<escenario>_s<semilla>.")
 ap.add_argument("--salida", default=None)
+ap.add_argument("--titulo", default=None)
 ARGS = ap.parse_args()
 SALIDA = Path(ARGS.salida).expanduser() if ARGS.salida else Path.home() / "Desktop/informe_comparacion"
 
@@ -33,7 +37,7 @@ SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
 COLOR = {c: SERIES[i] for i, c in enumerate(CLAVES)}
 TINTA, TINTA_2, TINTA_3 = "#1a1a19", "#5c5c58", "#8a8a84"
 REJILLA, SUPERFICIE = "#e8e8e4", "#fcfcfb"
-TRIALS = 20
+TRIALS = 20   # se recalcula con los datos leidos
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9,
@@ -53,7 +57,7 @@ def mil(x, dec=0):
 
 # ------------------------------------------------------------------- datos
 NPV, WALL, ELAPSED, IDS = (collections.defaultdict(dict) for _ in range(4))
-for d in glob.glob(str(RAIZ / "resultados/runs/esc_sc*_s*")):
+for d in glob.glob(str(RAIZ / f"resultados/runs/{ARGS.runs}_sc*_s*")):
     m = re.search(r"_sc(\d+)_s(\d+)$", d)
     clave = (int(m.group(1)), int(m.group(2)))
     for k in METODOS:
@@ -62,6 +66,13 @@ for d in glob.glob(str(RAIZ / "resultados/runs/esc_sc*_s*")):
         IDS[k][clave] = [r["ids"] for r in filas]
         WALL[k][clave] = sum(float(r["wall_time_s"]) for r in filas)
         ELAPSED[k][clave] = float(filas[-1]["elapsed_s"])
+
+if not NPV["tpe"]:
+    raise SystemExit(f"No hay corridas en resultados/runs/{ARGS.runs}_sc*_s*")
+TRIALS = len(next(iter(NPV["tpe"].values())))
+#: Cortes de presupuesto para la convergencia. Con 20 trials son 5/10/20;
+#: con 60, 20/40/60.
+CORTES = (5, 10, 20) if TRIALS <= 20 else (20, TRIALS // 2, TRIALS)
 
 ESC = sorted({a for a, _ in NPV["tpe"]})
 SEM = sorted({b for _, b in NPV["tpe"]})
@@ -158,7 +169,7 @@ with PdfPages(pdf_path) as pdf:
 
     # ---------------------------------------------------- 1. resumen global
     fig = plt.figure(figsize=(11.69, 8.27))
-    fig.text(0.05, 0.955, "Comparación de optimizadores", fontsize=18,
+    fig.text(0.05, 0.955, ARGS.titulo or "Comparación de optimizadores", fontsize=18,
              fontweight="bold", color=TINTA)
     fig.text(0.05, 0.925,
              f"4 métodos · {len(ESC)} escenarios × {len(SEM)} semillas × {TRIALS} trials · "
@@ -172,8 +183,8 @@ with PdfPages(pdf_path) as pdf:
     ax = fig.add_axes([0.05, 0.50, 0.90, 0.34])
     filas = []
     for k in CLAVES:
-        t5 = st.mean([mejor(k, p, 5) for p in PARES])
-        t10 = st.mean([mejor(k, p, 10) for p in PARES])
+        t5 = st.mean([mejor(k, p, CORTES[0]) for p in PARES])
+        t10 = st.mean([mejor(k, p, CORTES[1]) for p in PARES])
         t20 = st.mean([mejor(k, p) for p in PARES])
         w = st.mean([WALL[k][p] for p in PARES])
         el = st.mean([ELAPSED[k][p] for p in PARES])
@@ -181,7 +192,7 @@ with PdfPages(pdf_path) as pdf:
                       mil(t20 - t5), f"{w:,.1f} s".replace(".", ","),
                       f"{el:,.1f} s".replace(".", ","),
                       f"{el - w:+,.1f} s".replace(".", ",")])
-    tabla(ax, ["Método", "Trial 5", "Trial 10", "Trial 20", "Δ 5→20",
+    tabla(ax, ["Método", f"Trial {CORTES[0]}", f"Trial {CORTES[1]}", f"Trial {CORTES[2]}", f"Δ {CORTES[0]}→{CORTES[2]}",
                "Sólo mineplan", "Total corrida", "Overhead"],
           filas, [0.13, 0.135, 0.135, 0.135, 0.12, 0.115, 0.115, 0.115],
           "1 · Resumen global (media de las 50 corridas)",
@@ -190,9 +201,9 @@ with PdfPages(pdf_path) as pdf:
                "en proponer. «Overhead»: la diferencia.")
 
     ax = fig.add_axes([0.095, 0.085, 0.375, 0.33])
-    barras(ax, ["Trial 5", "Trial 10", "Trial 20"],
+    barras(ax, [f"Trial {c}" for c in CORTES],
            [(METODOS[k], COLOR[k],
-             [st.mean([mejor(k, p, t) for p in PARES]) for t in (5, 10, 20)]) for k in CLAVES],
+             [st.mean([mejor(k, p, t) for p in PARES]) for t in CORTES]) for k in CLAVES],
            "VAN")
     panel(ax, "Mejor VAN acumulado", "eje recortado, no empieza en cero")
 
@@ -277,7 +288,7 @@ with PdfPages(pdf_path) as pdf:
 
     # ------------------------------------------- 3. convergencia por escenario
     fig = plt.figure(figsize=(8.27, 11.69))
-    fig.text(0.07, 0.967, "Mejor VAN acumulado tras 5, 10 y 20 evaluaciones",
+    fig.text(0.07, 0.967, f"Mejor VAN acumulado tras {CORTES[0]}, {CORTES[1]} y {CORTES[2]} evaluaciones",
              fontsize=15, fontweight="bold", color=TINTA)
     fig.text(0.07, 0.948,
              "Media de las 10 semillas de cada escenario. Un panel por escenario, "
@@ -290,9 +301,9 @@ with PdfPages(pdf_path) as pdf:
         ax = fig.add_axes([0.125, y, 0.835, 0.108])
         if primero is None:
             primero = ax
-        barras(ax, ["Trial 5", "Trial 10", "Trial 20"],
+        barras(ax, [f"Trial {c}" for c in CORTES],
                [(METODOS[k], COLOR[k],
-                 [st.mean([mejor(k, (e, s), t) for s in SEM]) for t in (5, 10, 20)])
+                 [st.mean([mejor(k, (e, s), t) for s in SEM]) for t in CORTES])
                 for k in CLAVES], "VAN")
         panel(ax, f"Escenario {e}", "")
     leyenda(fig, primero, 0.902)
@@ -307,11 +318,11 @@ with PdfPages(pdf_path) as pdf:
     filas = []
     for e in ESC:
         for k in CLAVES:
-            v = [st.mean([mejor(k, (e, s), t) for s in SEM]) for t in (5, 10, 20)]
+            v = [st.mean([mejor(k, (e, s), t) for s in SEM]) for t in CORTES]
             filas.append([f"escenario {e} · {METODOS[k]}"] + [mil(x) for x in v]
                          + [mil(v[2] - v[0])])
     ax = fig.add_axes([0.05, 0.05, 0.90, 0.85])
-    tabla(ax, ["Escenario · método", "Trial 5", "Trial 10", "Trial 20", "Δ 5→20"],
+    tabla(ax, ["Escenario · método", f"Trial {CORTES[0]}", f"Trial {CORTES[1]}", f"Trial {CORTES[2]}", f"Δ {CORTES[0]}→{CORTES[2]}"],
           filas, [0.28, 0.18, 0.18, 0.18, 0.18],
           nota="«Δ 5→20»: cuánto mejora el método entre el trial 5 y el 20.")
     pdf.savefig(fig); plt.close(fig)
@@ -375,15 +386,15 @@ with PdfPages(pdf_path) as pdf:
 # ------------------------------------------------------------------- CSV
 with (SALIDA / "corridas.csv").open("w", newline="") as fh:
     w = csv.writer(fh)
-    w.writerow(["escenario", "semilla", "metodo", "mejor_trial5", "mejor_trial10",
-                "mejor_trial20", "t_mineplan_s", "t_total_s", "overhead_s",
+    w.writerow(["escenario", "semilla", "metodo", f"mejor_trial{CORTES[0]}", f"mejor_trial{CORTES[1]}",
+                f"mejor_trial{CORTES[2]}", "t_mineplan_s", "t_total_s", "overhead_s",
                 "secuencia_del_mejor"])
     for e in ESC:
         for s in SEM:
             for k in CLAVES:
                 p = (e, s); v = NPV[k][p]
                 i = max(range(len(v)), key=v.__getitem__)
-                w.writerow([e, s, METODOS[k], f"{mejor(k,p,5):.6f}", f"{mejor(k,p,10):.6f}",
+                w.writerow([e, s, METODOS[k], f"{mejor(k,p,CORTES[0]):.6f}", f"{mejor(k,p,CORTES[1]):.6f}",
                             f"{mejor(k,p):.6f}", f"{WALL[k][p]:.3f}", f"{ELAPSED[k][p]:.3f}",
                             f"{ELAPSED[k][p]-WALL[k][p]:.3f}", IDS[k][p][i]])
 
