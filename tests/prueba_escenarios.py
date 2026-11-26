@@ -19,6 +19,7 @@ import argparse
 import csv
 import random
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -68,6 +69,14 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--trials", type=int, default=20,
         help="Trials por corrida de optimizador (default: 20)",
+    )
+    p.add_argument(
+        "--extra", default="",
+        help=(
+            "Flags que se pasan tal cual a cada optimizador, entre comillas. "
+            "P.ej. --extra '--base-id ID3' para correr con capacidad previa, o "
+            "--extra '--scenarios 5'. Se aplican a los cuatro metodos por igual."
+        ),
     )
     p.add_argument(
         "--prefijo", default="esc",
@@ -127,6 +136,7 @@ def run_metodo(
     scene_index: int,
     run_id: str,
     log_path: Path,
+    extra: "list[str]" = (),
 ) -> bool:
     """Llama a run_test.sh con --scenarios 1 --scene-index K."""
     if metodo == "combo":
@@ -144,6 +154,7 @@ def run_metodo(
             "--scene-index", str(scene_index),
             "--run-id", run_id,
         ]
+        + list(extra)
     )
     with log_path.open("w") as fh:
         result = subprocess.run(cmd, stdout=fh, cwd=PROJECT_DIR)
@@ -226,6 +237,10 @@ def main() -> None:
 
     # resultados[(scene, metodo, seed)] = (ok, mejor_npv, tiempo_s)
     resultados: "dict[tuple[int,str,int], tuple[bool, float | None, float | None]]" = {}
+    extra = shlex.split(args.extra) if args.extra else []
+    if extra:
+        print(f"### flags extra para los optimizadores: {' '.join(extra)}")
+
     ok_total = 0
     fallos_total = 0
 
@@ -239,7 +254,8 @@ def main() -> None:
             for metodo in METODOS:
                 log_path = LOGS_DIR / f"{args.prefijo}_{metodo}_sc{scene}_s{seed}.log"
                 t0 = time.monotonic()
-                exito = run_metodo(metodo, args.trials, seed, scene, run_id, log_path)
+                exito = run_metodo(metodo, args.trials, seed, scene, run_id,
+                                   log_path, extra)
                 elapsed = int(time.monotonic() - t0)
 
                 if exito:
