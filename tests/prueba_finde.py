@@ -55,6 +55,7 @@ determinismo, no estabilidad.
 
 Uso:
     ./tests/prueba_finde.sh --dry-run          (los comandos, sin evaluar)
+    ./tests/prueba_finde.sh --smoke            (~12 evaluaciones reales, ~1 min)
     ./tests/prueba_finde.sh
     ./tests/prueba_finde.sh --solo enum        (o: corridas)
 
@@ -62,6 +63,7 @@ Reanudable: salta lo que ya tenga su CSV completo.
 """
 import argparse
 import csv
+import os
 import random
 import shlex
 import subprocess
@@ -107,9 +109,17 @@ def cli():
                    help=f"Coma-separados. Default: los 5 de siempre + {N_EXTRA} al azar.")
     p.add_argument("--semillas", type=int, default=N_SEMILLAS)
     p.add_argument("--extra", default="")
-    p.add_argument("--dry-run", action="store_true",
-                   help="Imprime los comandos que se correrian y termina. No "
-                        "evalua nada ni exige los binarios compilados.")
+    # Excluyentes: --smoke corre mineplan de verdad y --dry-run justamente
+    # no, asi que pedir los dos no significa nada.
+    modo = p.add_mutually_exclusive_group()
+    modo.add_argument("--smoke", action="store_true",
+                   help="Corre mineplan DE VERDAD con presupuestos minimos (1 "
+                        "escenario, 1 semilla, rejilla k=2, 3 trials) y revisa "
+                        "los CSV que quedaron. ~12 evaluaciones, ~1 min. Usa "
+                        "run_id con prefijo smoke_, asi que no toca la tanda.")
+    modo.add_argument("--dry-run", action="store_true",
+                      help="Imprime los comandos que se correrian y termina. No "
+                           "evalua nada ni exige los binarios compilados.")
     return p.parse_args()
 
 
@@ -149,6 +159,79 @@ def corre(metodo, pos, escenario, run_id, extra, espera, seco=False):
     return rc == 0, int(time.monotonic() - t0)
 
 
+def rel(p):
+    """Ruta relativa al repo para mostrar. os.path.relpath y no
+    Path.relative_to(): esta ultima levanta ValueError si la ruta no cuelga
+    de PROJECT_DIR, y reventar justo en la linea que REPORTA un error es la
+    peor forma de enterarse."""
+    return os.path.relpath(p, PROJECT_DIR)
+
+
+def smoke(escenario, semilla, extra):
+    """Corrida de humo: mineplan de verdad, presupuestos minimos.
+
+    Existe porque de los tres metodos de la tanda, solo TPE tenia corridas
+    reales guardadas en este repo: gridsearch y random_search estaban
+    probados contra funciones sinteticas en los tests unitarios, pero nunca
+    contra el binario. Un --dry-run deja ver que el comando esta bien armado
+    y no dice nada de si el metodo corre.
+
+    Presupuestos chicos y prefijo smoke_ en el run_id para no pisar la tanda.
+    Revisa que cada CSV exista y traiga las filas que corresponden: de ese
+    conteo depende la reanudacion."""
+    casos = [
+        # (metodo, posicionales, csv, filas esperadas)
+        ("gridsearch",     [6, 2],  "gridsearch",    6),
+        ("tpe_directo",    [3, semilla], "tpe",            3),
+        ("random_directo", [3, semilla], "random_search",  3),
+    ]
+    print(f"################ CORRIDA DE HUMO · escenario {escenario}, "
+          f"semilla {semilla}")
+    print(f"### {sum(c[3] for c in casos)} evaluaciones reales de mineplan\n")
+
+    fallos = 0
+    for metodo, pos, csv_name, filas in casos:
+        run_id = f"smoke_sc{escenario}" + ("" if metodo == "gridsearch" else f"_s{semilla}")
+        destino = RUNS_DIR / run_id / f"resultados_{csv_name}.csv"
+        destino.unlink(missing_ok=True)   # que el conteo sea de ESTA corrida
+
+        t0 = time.monotonic()
+        cmd = [str(x) for x in
+               ["bash", RUN_TEST, metodo, *pos,
+                "--scenarios", "1", "--scene-index", escenario,
+                "--run-id", run_id, *extra]]
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        log = LOGS_DIR / f"{run_id}_{metodo}.log"
+        with log.open("w") as fh:
+            print("#", " ".join(shlex.quote(c) for c in cmd), flush=True, file=fh)
+            rc = subprocess.run(cmd, stdout=fh, cwd=PROJECT_DIR).returncode
+        d = int(time.monotonic() - t0)
+
+        if rc != 0:
+            print(f"  {metodo:<15} FALLO (codigo {rc})   ver {rel(log)}")
+            fallos += 1
+            continue
+        if not destino.exists():
+            print(f"  {metodo:<15} corrio pero NO escribio "
+                  f"{rel(destino)}")
+            fallos += 1
+            continue
+        with destino.open() as fh:
+            n = sum(1 for _ in csv.DictReader(fh))
+        marca = "OK" if n == filas else f"OJO: {n} filas, se esperaban {filas}"
+        print(f"  {metodo:<15} {marca:<34} {d:>3}s   {rel(destino)}")
+        fallos += n != filas
+
+    print()
+    if fallos:
+        print(f"### {fallos} de {len(casos)} con problemas. NO lances la tanda.")
+    else:
+        print("### los tres metodos corren y escriben su CSV. "
+              "Lanza con: ./tests/prueba_finde.sh")
+        print("### (los run_id smoke_* se pueden borrar: no son parte de la tanda)")
+    sys.exit(1 if fallos else 0)
+
+
 def main():
     a = cli()
     extra = shlex.split(a.extra) if a.extra else []
@@ -169,7 +252,7 @@ def main():
         for b in (PROJECT_DIR / "Optimizer_3.1_FV" / "mineplan",
                   PROJECT_DIR / "MineFlow" / "mineflow"):
             if not b.exists():
-                sys.exit(f"ERROR: falta {b.relative_to(PROJECT_DIR)}. Corre ./build_linux.sh")
+                sys.exit(f"ERROR: falta {rel(b)}. Corre ./build_linux.sh")
 
     t_ini = time.monotonic()
     reloj = lambda: f"{int(time.monotonic()-t_ini)//3600}h {(int(time.monotonic()-t_ini)%3600)//60:02d}m"
@@ -182,6 +265,10 @@ def main():
     ev_busq = len(escenarios) * 2 * len(semillas) * TRIALS
     evals = ev_enum + ev_busq
     horas = (ev_enum * S_ENUM + ev_busq * S_BUSQ) / 3600
+
+    if a.smoke:
+        return smoke(escenarios[0], semillas[0], extra)
+
     print(f"### inicio {datetime.now():%F %T} · estimado ~{horas:.0f} h "
           f"(fin ~{datetime.now()+timedelta(hours=horas):%F %T})")
     sorteados = [e for e in escenarios if e not in ESCENARIOS_BASE]
