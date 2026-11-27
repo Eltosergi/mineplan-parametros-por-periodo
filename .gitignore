@@ -40,6 +40,12 @@ Optimizer_3.1_FV/configuration/configuration.txt.lock
 # Cache interno de SMAC3: se regenera en cada corrida (overwrite=True).
 smac3_output/
 
+# Base SQLite: es un ARTEFACTO que se reconstruye de los CSV de
+# resultados/runs/ con `python3 datos.py`. Los CSV son la fuente de verdad y
+# esos si se versionan; versionar tambien la base meteria un binario que
+# cambia entero en cada corrida.
+resultados/corridas.db
+
 # --- Basura del sistema --------------------------------------------------
 .DS_Store
 
