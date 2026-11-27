@@ -16,8 +16,9 @@ separar TPE de Random (el analisis de potencia pide N=4; el efecto es
 ~650.644 contra una sd de ~327.440), asi que ceder 10 de las 60 semillas
 compra un escenario entero de generalidad sin costo estadistico.
 
-El limite por defecto es 59 h y no 57 porque la tanda proyecta 57,0 h
-clavadas: con el limite en 57 el ultimo bloque se cortaria por reloj.
+Las ~57 h son una ESTIMACION, no un tope: la tanda corre hasta terminar.
+Si hay que cortarla, Ctrl-C y relanzar, que salta lo que ya tenga su CSV
+completo.
 
 POR QUE LA ENUMERACION VA PRIMERO
 ---------------------------------
@@ -54,7 +55,6 @@ determinismo, no estabilidad.
 
 Uso:
     ./tests/prueba_finde.sh
-    ./tests/prueba_finde.sh --horas-max 50
     ./tests/prueba_finde.sh --solo enum        (o: corridas)
 
 Reanudable: salta lo que ya tenga su CSV completo.
@@ -101,7 +101,6 @@ def cli():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                 formatter_class=argparse.RawDescriptionHelpFormatter,
                                 epilog=__doc__)
-    p.add_argument("--horas-max", type=float, default=59.0)
     p.add_argument("--solo", default="enum,corridas")
     p.add_argument("--escenarios", default=None,
                    help=f"Coma-separados. Default: los 5 de siempre + {N_EXTRA} al azar.")
@@ -154,8 +153,6 @@ def main():
             sys.exit(f"ERROR: falta {b.relative_to(PROJECT_DIR)}. Corre ./build_linux.sh")
 
     t_ini = time.monotonic()
-    limite = a.horas_max * 3600
-    queda = lambda: limite - (time.monotonic() - t_ini)
     reloj = lambda: f"{int(time.monotonic()-t_ini)//3600}h {(int(time.monotonic()-t_ini)%3600)//60:02d}m"
 
     # Dos ritmos y no uno: el tiempo de evaluacion crece con la capacidad, y
@@ -166,8 +163,8 @@ def main():
     ev_busq = len(escenarios) * 2 * len(semillas) * TRIALS
     evals = ev_enum + ev_busq
     horas = (ev_enum * S_ENUM + ev_busq * S_BUSQ) / 3600
-    print(f"### inicio {datetime.now():%F %T} · limite {a.horas_max} h "
-          f"(hasta {datetime.now()+timedelta(hours=a.horas_max):%F %T})")
+    print(f"### inicio {datetime.now():%F %T} · estimado ~{horas:.0f} h "
+          f"(fin ~{datetime.now()+timedelta(hours=horas):%F %T})")
     sorteados = [e for e in escenarios if e not in ESCENARIOS_BASE]
     print(f"### escenarios: {escenarios}   (los 5 de siempre + {sorteados} sorteados)")
     print(f"### semillas  : {len(semillas)}   trials: {TRIALS}")
@@ -182,8 +179,6 @@ def main():
     if "enum" in bloques:
         print("################ FASE 1 · enumeracion k=11 (el optimo exacto)")
         for e in escenarios:
-            if queda() <= 0:
-                print("### limite de tiempo"); break
             run_id = f"enum_sc{e}"
             r = corre("gridsearch", [VALIDAS, NIVELES], e, run_id, extra, VALIDAS)
             if r is None:
@@ -194,13 +189,11 @@ def main():
                       f"   [{reloj()}]")
                 ok += bien; fallos += not bien
 
-    if "corridas" in bloques and queda() > 0:
+    if "corridas" in bloques:
         print(f"\n################ FASE 2 · TPE y Random, {TRIALS} trials")
         for e in escenarios:
             print(f"  --- escenario {e}")
             for i, s in enumerate(semillas, 1):
-                if queda() <= 0:
-                    print("### limite de tiempo"); break
                 run_id = f"fds_sc{e}_s{s}"
                 linea = []
                 for m in METODOS:
@@ -213,13 +206,10 @@ def main():
                         ok += bien; fallos += not bien
                 if i % 10 == 0 or i == len(semillas):
                     print(f"    semilla {i:>2}/{len(semillas)}  {' '.join(linea)}  [{reloj()}]")
-            if queda() <= 0: break
 
     print(f"\n################ fin {datetime.now():%F %T} · {reloj()}")
     print(f"### {ok} nuevas, {saltadas} saltadas, {fallos} con fallo")
     print("### resultados: resultados/runs/{enum_sc*, fds_sc*_s*}")
-    if queda() <= 0:
-        print("### SE CORTO POR TIEMPO. Relanzalo: salta lo hecho y sigue.")
     sys.exit(1 if fallos else 0)
 
 
