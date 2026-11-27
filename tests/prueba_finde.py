@@ -54,6 +54,7 @@ Ojo al interpretarlo: su desviacion entre semillas sera 0 y eso es
 determinismo, no estabilidad.
 
 Uso:
+    ./tests/prueba_finde.sh --dry-run          (los comandos, sin evaluar)
     ./tests/prueba_finde.sh
     ./tests/prueba_finde.sh --solo enum        (o: corridas)
 
@@ -106,6 +107,9 @@ def cli():
                    help=f"Coma-separados. Default: los 5 de siempre + {N_EXTRA} al azar.")
     p.add_argument("--semillas", type=int, default=N_SEMILLAS)
     p.add_argument("--extra", default="")
+    p.add_argument("--dry-run", action="store_true",
+                   help="Imprime los comandos que se correrian y termina. No "
+                        "evalua nada ni exige los binarios compilados.")
     return p.parse_args()
 
 
@@ -120,7 +124,7 @@ def hecho(run_id, csv_name, n):
         return False
 
 
-def corre(metodo, pos, escenario, run_id, extra, espera):
+def corre(metodo, pos, escenario, run_id, extra, espera, seco=False):
     csv_name = METODOS.get(metodo, "gridsearch")
     if hecho(run_id, csv_name, espera):
         return None
@@ -132,6 +136,9 @@ def corre(metodo, pos, escenario, run_id, extra, espera):
            ["bash", RUN_TEST, metodo, *pos,
             "--scenarios", "1", "--scene-index", escenario, "--run-id", run_id,
             *extra]]
+    if seco:
+        print("  " + " ".join(shlex.quote(c) for c in cmd))
+        return True, 0
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     with (LOGS_DIR / f"{run_id}_{metodo}.log").open("w") as fh:
@@ -152,13 +159,17 @@ def main():
         escenarios = [int(x) for x in a.escenarios.split(",")]
     else:
         libres = [i for i in range(1, MAX_ESCENARIO + 1) if i not in ESCENARIOS_BASE]
-        extra = random.Random(SEMILLA_ESCENARIOS).sample(libres, N_EXTRA)
-        escenarios = ESCENARIOS_BASE + sorted(extra)
+        # OJO con el nombre: `extra` son los flags que se reenvian a los
+        # optimizadores. Llamar `extra` a estos escenarios los mandaba como
+        # argumentos al comando ("unrecognized arguments: 11 70").
+        sorteados = random.Random(SEMILLA_ESCENARIOS).sample(libres, N_EXTRA)
+        escenarios = ESCENARIOS_BASE + sorted(sorteados)
 
-    for b in (PROJECT_DIR / "Optimizer_3.1_FV" / "mineplan",
-              PROJECT_DIR / "MineFlow" / "mineflow"):
-        if not b.exists():
-            sys.exit(f"ERROR: falta {b.relative_to(PROJECT_DIR)}. Corre ./build_linux.sh")
+    if not a.dry_run:
+        for b in (PROJECT_DIR / "Optimizer_3.1_FV" / "mineplan",
+                  PROJECT_DIR / "MineFlow" / "mineflow"):
+            if not b.exists():
+                sys.exit(f"ERROR: falta {b.relative_to(PROJECT_DIR)}. Corre ./build_linux.sh")
 
     t_ini = time.monotonic()
     reloj = lambda: f"{int(time.monotonic()-t_ini)//3600}h {(int(time.monotonic()-t_ini)%3600)//60:02d}m"
@@ -188,7 +199,8 @@ def main():
         print("################ FASE 1 · enumeracion k=11 (el optimo exacto)")
         for e in escenarios:
             run_id = f"enum_sc{e}"
-            r = corre("gridsearch", [VALIDAS, NIVELES], e, run_id, extra, VALIDAS)
+            r = corre("gridsearch", [VALIDAS, NIVELES], e, run_id, extra,
+                      VALIDAS, a.dry_run)
             if r is None:
                 print(f"  esc {e:>3}  ya estaba"); saltadas += 1
             else:
@@ -202,10 +214,14 @@ def main():
         for e in escenarios:
             print(f"  --- escenario {e}")
             for i, s in enumerate(semillas, 1):
+                if a.dry_run and i > 1:
+                    print(f"  ... y {len(semillas) - 1} semillas mas, igual pero "
+                          f"con otro --seed y otro --run-id")
+                    break
                 run_id = f"fds_sc{e}_s{s}"
                 linea = []
                 for m in METODOS:
-                    r = corre(m, [TRIALS, s], e, run_id, extra, TRIALS)
+                    r = corre(m, [TRIALS, s], e, run_id, extra, TRIALS, a.dry_run)
                     if r is None:
                         linea.append(f"{m.split('_')[0]}=ya"); saltadas += 1
                     else:
