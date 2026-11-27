@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""TPE vs Random Search vs GridSearch · 7 escenarios x 45 semillas.
+"""TPE vs Random Search vs GridSearch · 7 escenarios x 50 semillas.
 
     Fase 1  enumeracion     GridSearch k=11, 3003 puntos, 1 vez por escenario
-    Fase 2  comparacion     TPE y Random, 60 trials, 45 semillas por escenario
+    Fase 2  comparacion     TPE y Random, 60 trials, 50 semillas por escenario
 
-~53 h estimadas: 74.529 evaluaciones reales de mineplan. El ritmo no es uno
+~57 h estimadas: 63.021 evaluaciones reales de mineplan. El ritmo no es uno
 solo, porque el tiempo de evaluacion crece con la capacidad (1,61 s en el
 nivel 1, 3,47 s en el nivel 10): la enumeracion recorre el espacio entero y
 promedia 3,05 s, mientras TPE y Random se concentran en capacidad alta
 (nivel medio 8,8-9,0) y promedian 3,36 s. Medido sobre 25.200 evaluaciones
 reales ya guardadas en resultados/corridas.db.
 
-Siete escenarios y no seis: 45 semillas siguen sobrando de lejos para
+Siete escenarios y no seis: 50 semillas siguen sobrando de lejos para
 separar TPE de Random (el analisis de potencia pide N=4; el efecto es
-~650.644 contra una sd de ~327.440), asi que cambiar 15 semillas por un
-escenario entero compra generalidad sin costo estadistico.
+~650.644 contra una sd de ~327.440), asi que ceder 10 de las 60 semillas
+compra un escenario entero de generalidad sin costo estadistico.
+
+El limite por defecto es 59 h y no 57 porque la tanda proyecta 57,0 h
+clavadas: con el limite en 57 el ultimo bloque se cortaria por reloj.
 
 POR QUE LA ENUMERACION VA PRIMERO
 ---------------------------------
@@ -40,7 +43,7 @@ exactamente los mismos numeros.
 POR QUE GRIDSEARCH VA UNA SOLA VEZ POR ESCENARIO
 ------------------------------------------------
 No usa semilla: su rejilla se arma solo con la tabla de capacidades, sin
-mirar el objetivo. Correrlo con 45 semillas daria 45 copias identicas.
+mirar el objetivo. Correrlo con 50 semillas daria 50 copias identicas.
 
 Y los once niveles de rejilla salen GRATIS de la fase 1: toda rejilla de k
 niveles es un subconjunto del espacio (verificado para k=1..11), asi que
@@ -51,7 +54,7 @@ determinismo, no estabilidad.
 
 Uso:
     ./tests/prueba_finde.sh
-    ./tests/prueba_finde.sh --horas-max 55
+    ./tests/prueba_finde.sh --horas-max 50
     ./tests/prueba_finde.sh --solo enum        (o: corridas)
 
 Reanudable: salta lo que ya tenga su CSV completo.
@@ -83,7 +86,7 @@ SEMILLA_ESCENARIOS = 20261127
 VALIDAS = 3003          # secuencias no decrecientes de 5 periodos sobre 11 IDs
 NIVELES = 11            # k=11 -> el espacio entero
 TRIALS = 60
-N_SEMILLAS = 45
+N_SEMILLAS = 50
 
 #: Lista fija y no aleatoria: la tanda tiene que ser reproducible. Las 20
 #: primeras son las de las tandas anteriores, para poder cruzarlas.
@@ -98,7 +101,7 @@ def cli():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                 formatter_class=argparse.RawDescriptionHelpFormatter,
                                 epilog=__doc__)
-    p.add_argument("--horas-max", type=float, default=57.0)
+    p.add_argument("--horas-max", type=float, default=59.0)
     p.add_argument("--solo", default="enum,corridas")
     p.add_argument("--escenarios", default=None,
                    help=f"Coma-separados. Default: los 5 de siempre + {N_EXTRA} al azar.")
