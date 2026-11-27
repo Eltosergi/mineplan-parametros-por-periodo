@@ -56,11 +56,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import capacity_problem as cp
 
 
+def pool_by_h(pool: Sequence[str], values: "dict[str, object]") -> "list[str]":
+    """El pool reordenado de menor a mayor h, que es el orden que
+    grid_levels() necesita. cp.eligible_pool() devuelve orden canonico (por
+    nombre del ID como texto), y ahi "ID10" e "ID11" caen entre "ID1" e
+    "ID2": tomar posiciones equiespaciadas sobre ese orden daria niveles que
+    no estan repartidos en capacidad y que dejan fuera los h mas altos
+    (k=4 daba ID1,ID2,ID6,ID9 en vez de ID1,ID4,ID8,ID11). El desempate por
+    nombre mantiene el resultado estable con h empatados.
+    """
+    return sorted(pool, key=lambda id_: (values[id_], id_))
+
+
 def grid_levels(pool: Sequence[str], k: int) -> "list[str]":
-    """Los `k` niveles de la rejilla: IDs equiespaciados de `pool` (que
-    viene ordenado de menor a mayor h), con los dos extremos siempre
-    dentro. k=1 devuelve solo el extremo inferior, que es el analogo de
-    una rejilla de un punto."""
+    """Los `k` niveles de la rejilla: IDs equiespaciados de `pool`, con los
+    dos extremos siempre dentro. k=1 devuelve solo el extremo inferior, que
+    es el analogo de una rejilla de un punto.
+
+    `pool` TIENE que venir ordenado de menor a mayor h: pasalo por
+    pool_by_h(). El orden que devuelve cp.eligible_pool() no sirve."""
     m = len(pool)
     if not 1 <= k <= m:
         raise ValueError(f"k debe estar entre 1 y {m} (pool de {m} IDs), no {k}")
@@ -94,7 +108,7 @@ def grid_size(pool: Sequence[str], values: "dict[str, object]", h_base_value, T:
     (entre dos IDs de igual h se puede ir y volver sin romper la
     monotonia). Usar la formula ahi haria elegir un k que no entra en el
     presupuesto."""
-    return len(grid_points(grid_levels(pool, k), values, h_base_value, T))
+    return len(grid_points(grid_levels(pool_by_h(pool, values), k), values, h_base_value, T))
 
 
 def finest_k_within_budget(
@@ -173,7 +187,7 @@ def main() -> int:
         else:
             k = finest_k_within_budget(run.pool, run.values, run.h_base_value, run.T, args.trials)
 
-        levels = grid_levels(run.pool, k)
+        levels = grid_levels(pool_by_h(run.pool, run.values), k)
         total = grid_size(run.pool, run.values, run.h_base_value, run.T, k)
         print(f"Rejilla: {k} niveles por periodo {levels} -> {k}^{run.T} = {k ** run.T} "
               f"puntos, {total} validos")

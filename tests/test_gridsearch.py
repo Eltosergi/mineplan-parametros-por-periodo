@@ -19,6 +19,7 @@ from optimizer_gridsearch import (
     grid_levels,
     grid_points,
     grid_size,
+    pool_by_h,
     run_gridsearch,
 )
 
@@ -204,3 +205,39 @@ def test_deterministic_and_invariant_to_row_permutation():
     assert a[0] == c[0]   # mismas secuencias, mismo orden
     assert a[2] == c[2]   # misma mejor secuencia
     assert a[3] == c[3]   # mismo mejor valor
+
+
+def test_levels_are_spaced_in_h_not_in_the_canonical_order():
+    """Regresion: grid_levels() necesita el pool ordenado por h, y el orden
+    que entrega cp.eligible_pool() es por NOMBRE del ID como texto. En el
+    caso real eso mete "ID10" e "ID11" entre "ID1" e "ID2", y las posiciones
+    equiespaciadas sobre ese orden dan niveles apelotonados abajo que dejan
+    fuera las capacidades mas altas: k=4 daba ID1,ID2,ID6,ID9 en vez de
+    ID1,ID4,ID8,ID11, o sea una rejilla sin el extremo superior justo donde
+    esta el optimo.
+
+    Las otras pruebas no lo pescaban porque _setup() ordena por h antes de
+    llamar, que es lo que main() no hacia. Aca se parte del orden canonico a
+    proposito, como en la corrida real."""
+    tabla = {f"ID{i}": {"h": str(900000 + 50000 * (i - 1))} for i in range(1, 12)}
+    canonico, values, h_base = cp.eligible_pool(tabla, "h", None)
+
+    # El orden de partida es el del problema real, y no esta ordenado por h.
+    assert canonico[:4] == ["ID1", "ID10", "ID11", "ID2"]
+    assert any(values[a] > values[b] for a, b in zip(canonico, canonico[1:]))
+
+    ordenado = pool_by_h(canonico, values)
+    assert ordenado == [f"ID{i}" for i in range(1, 12)]
+
+    niveles = grid_levels(ordenado, 4)
+    assert niveles == ["ID1", "ID4", "ID8", "ID11"]
+
+    # La propiedad que se pedia: extremos dentro y huecos parejos EN h.
+    for k in range(2, len(ordenado) + 1):
+        niveles = grid_levels(ordenado, k)
+        assert niveles[0] == "ID1" and niveles[-1] == "ID11"
+        saltos = [values[b] - values[a] for a, b in zip(niveles, niveles[1:])]
+        assert max(saltos) - min(saltos) <= values["ID2"] - values["ID1"]
+
+    # pool_by_h es idempotente, asi que ordenar dos veces no cambia nada.
+    assert pool_by_h(ordenado, values) == ordenado

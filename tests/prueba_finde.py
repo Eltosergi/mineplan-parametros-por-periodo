@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""TPE vs Random Search vs GridSearch · 6 escenarios x 60 semillas.
+"""TPE vs Random Search vs GridSearch · 7 escenarios x 45 semillas.
 
     Fase 1  enumeracion     GridSearch k=11, 3003 puntos, 1 vez por escenario
-    Fase 2  comparacion     TPE y Random, 60 trials, 60 semillas por escenario
+    Fase 2  comparacion     TPE y Random, 60 trials, 45 semillas por escenario
 
-~50 h estimadas (2,94 s por evaluacion, medido sobre 4.000 reales).
+~53 h estimadas: 74.529 evaluaciones reales de mineplan. El ritmo no es uno
+solo, porque el tiempo de evaluacion crece con la capacidad (1,61 s en el
+nivel 1, 3,47 s en el nivel 10): la enumeracion recorre el espacio entero y
+promedia 3,05 s, mientras TPE y Random se concentran en capacidad alta
+(nivel medio 8,8-9,0) y promedian 3,36 s. Medido sobre 25.200 evaluaciones
+reales ya guardadas en resultados/corridas.db.
+
+Siete escenarios y no seis: 45 semillas siguen sobrando de lejos para
+separar TPE de Random (el analisis de potencia pide N=4; el efecto es
+~650.644 contra una sd de ~327.440), asi que cambiar 15 semillas por un
+escenario entero compra generalidad sin costo estadistico.
 
 POR QUE LA ENUMERACION VA PRIMERO
 ---------------------------------
@@ -15,7 +25,7 @@ toda rejilla es un subconjunto del espacio, los once niveles de GridSearch
 sin evaluar nada mas.
 
 Si la tanda se corta, con las enumeraciones hechas queda lo irreemplazable:
-el optimo de los 6 escenarios, con el que se puede calcular la brecha real de
+el optimo de los 7 escenarios, con el que se puede calcular la brecha real de
 TODAS las tandas anteriores. Al reves quedarian comparaciones a medias y sin
 referencia absoluta.
 
@@ -30,7 +40,12 @@ exactamente los mismos numeros.
 POR QUE GRIDSEARCH VA UNA SOLA VEZ POR ESCENARIO
 ------------------------------------------------
 No usa semilla: su rejilla se arma solo con la tabla de capacidades, sin
-mirar el objetivo. Correrlo con 60 semillas daria 60 copias identicas.
+mirar el objetivo. Correrlo con 45 semillas daria 45 copias identicas.
+
+Y los once niveles de rejilla salen GRATIS de la fase 1: toda rejilla de k
+niveles es un subconjunto del espacio (verificado para k=1..11), asi que
+k=1,2,...,11 (1, 6, 21, 56, 126 ... 3003 puntos) se obtienen filtrando el
+CSV de la enumeracion, sin una sola evaluacion extra.
 Ojo al interpretarlo: su desviacion entre semillas sera 0 y eso es
 determinismo, no estabilidad.
 
@@ -56,14 +71,19 @@ RUN_TEST = PROJECT_DIR / "run_test.sh"
 RUNS_DIR = PROJECT_DIR / "resultados" / "runs"
 LOGS_DIR = PROJECT_DIR / "logs" / "finde"
 
-#: Los 5 de las tandas anteriores + 1 sorteado. Mantener los 5 hace que las
+#: Los 5 de las tandas anteriores + 2 sorteados. Mantener los 5 hace que las
 #: 16.000 evaluaciones ya corridas ganen una referencia absoluta.
 ESCENARIOS_BASE = [9, 47, 64, 106, 117]
+N_EXTRA = 2
 MAX_ESCENARIO = 149
+#: Semilla del sorteo de los escenarios extra, fija para que la tanda sea
+#: reproducible: con random.choice() sin semilla, repetir la corrida daria
+#: otros escenarios y los CSV no se podrian cruzar.
+SEMILLA_ESCENARIOS = 20261127
 VALIDAS = 3003          # secuencias no decrecientes de 5 periodos sobre 11 IDs
 NIVELES = 11            # k=11 -> el espacio entero
 TRIALS = 60
-N_SEMILLAS = 60
+N_SEMILLAS = 45
 
 #: Lista fija y no aleatoria: la tanda tiene que ser reproducible. Las 20
 #: primeras son las de las tandas anteriores, para poder cruzarlas.
@@ -81,7 +101,7 @@ def cli():
     p.add_argument("--horas-max", type=float, default=57.0)
     p.add_argument("--solo", default="enum,corridas")
     p.add_argument("--escenarios", default=None,
-                   help="Coma-separados. Default: los 5 de siempre + 1 al azar.")
+                   help=f"Coma-separados. Default: los 5 de siempre + {N_EXTRA} al azar.")
     p.add_argument("--semillas", type=int, default=N_SEMILLAS)
     p.add_argument("--extra", default="")
     return p.parse_args()
@@ -122,7 +142,8 @@ def main():
         escenarios = [int(x) for x in a.escenarios.split(",")]
     else:
         libres = [i for i in range(1, MAX_ESCENARIO + 1) if i not in ESCENARIOS_BASE]
-        escenarios = ESCENARIOS_BASE + [random.choice(libres)]
+        extra = random.Random(SEMILLA_ESCENARIOS).sample(libres, N_EXTRA)
+        escenarios = ESCENARIOS_BASE + sorted(extra)
 
     for b in (PROJECT_DIR / "Optimizer_3.1_FV" / "mineplan",
               PROJECT_DIR / "MineFlow" / "mineflow"):
@@ -134,13 +155,24 @@ def main():
     queda = lambda: limite - (time.monotonic() - t_ini)
     reloj = lambda: f"{int(time.monotonic()-t_ini)//3600}h {(int(time.monotonic()-t_ini)%3600)//60:02d}m"
 
-    evals = len(escenarios) * (VALIDAS + 2 * len(semillas) * TRIALS)
+    # Dos ritmos y no uno: el tiempo de evaluacion crece con la capacidad, y
+    # la enumeracion recorre el espacio entero mientras TPE y Random se
+    # concentran arriba. Medidos sobre resultados/corridas.db.
+    S_ENUM, S_BUSQ = 3.05, 3.36
+    ev_enum = len(escenarios) * VALIDAS
+    ev_busq = len(escenarios) * 2 * len(semillas) * TRIALS
+    evals = ev_enum + ev_busq
+    horas = (ev_enum * S_ENUM + ev_busq * S_BUSQ) / 3600
     print(f"### inicio {datetime.now():%F %T} · limite {a.horas_max} h "
           f"(hasta {datetime.now()+timedelta(hours=a.horas_max):%F %T})")
-    print(f"### escenarios: {escenarios}   (los 5 de siempre + {escenarios[-1]} sorteado)")
+    sorteados = [e for e in escenarios if e not in ESCENARIOS_BASE]
+    print(f"### escenarios: {escenarios}   (los 5 de siempre + {sorteados} sorteados)")
     print(f"### semillas  : {len(semillas)}   trials: {TRIALS}")
-    print(f"### evaluaciones: {evals:,}".replace(",", ".") +
-          f"  ~{evals*2.94/3600:.1f} h a 2,94 s cada una\n")
+    print(f"### fase 1: {ev_enum:,} eval".replace(",", ".") +
+          f" a {S_ENUM} s = {ev_enum*S_ENUM/3600:.1f} h")
+    print(f"### fase 2: {ev_busq:,} eval".replace(",", ".") +
+          f" a {S_BUSQ} s = {ev_busq*S_BUSQ/3600:.1f} h")
+    print(f"### total : {evals:,} eval".replace(",", ".") + f" = ~{horas:.1f} h\n")
 
     ok = fallos = saltadas = 0
 
@@ -160,7 +192,7 @@ def main():
                 ok += bien; fallos += not bien
 
     if "corridas" in bloques and queda() > 0:
-        print("\n################ FASE 2 · TPE y Random, 60 trials")
+        print(f"\n################ FASE 2 · TPE y Random, {TRIALS} trials")
         for e in escenarios:
             print(f"  --- escenario {e}")
             for i, s in enumerate(semillas, 1):
