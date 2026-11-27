@@ -124,12 +124,20 @@ def corre(metodo, pos, escenario, run_id, extra, espera):
     csv_name = METODOS.get(metodo, "gridsearch")
     if hecho(run_id, csv_name, espera):
         return None
-    cmd = (["bash", str(RUN_TEST), metodo] + [str(x) for x in pos]
-           + ["--scenarios", "1", "--scene-index", str(escenario), "--run-id", run_id]
-           + extra)
+    # El str() va sobre TODO el comando y no solo sobre `pos`: subprocess
+    # exige str en cada elemento y un int suelto revienta recien al hacer
+    # fork ("expected str, bytes or os.PathLike object, not int"), o sea
+    # despues de haber abierto el log y sin decir cual elemento era.
+    cmd = [str(x) for x in
+           ["bash", RUN_TEST, metodo, *pos,
+            "--scenarios", "1", "--scene-index", escenario, "--run-id", run_id,
+            *extra]]
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     with (LOGS_DIR / f"{run_id}_{metodo}.log").open("w") as fh:
+        # El comando encabeza el log: sin esto, reproducir una corrida vieja
+        # obliga a reconstruirlo a mano desde el run_id.
+        print("#", " ".join(shlex.quote(c) for c in cmd), flush=True, file=fh)
         rc = subprocess.run(cmd, stdout=fh, cwd=PROJECT_DIR).returncode
     return rc == 0, int(time.monotonic() - t0)
 

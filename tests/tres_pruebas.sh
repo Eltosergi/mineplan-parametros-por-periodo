@@ -10,11 +10,11 @@
 # van una detras de otra y no en paralelo.
 #
 # No usa nohup: si cierras la sesion, se corta. Para dejarlo corriendo sin
-# mantener el terminal abierto, lanzalo dentro de screen o tmux:
+# mantener el terminal abierto, lanzalo dentro de screen:
 #
-#   tmux new -s pruebas
+#   screen -S pruebas
 #   ./tests/tres_pruebas.sh
-#   (Ctrl-B, D para soltarlo; "tmux attach -t pruebas" para volver)
+#   (Ctrl-A, D para soltarlo; "screen -r pruebas" para volver)
 #
 # Duracion estimada con 1 escenario por evaluacion (~3,1 s cada una):
 #   prueba 1   400 evaluaciones    ~20 min

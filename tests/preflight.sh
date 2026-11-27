@@ -105,7 +105,7 @@ fi
 
 echo
 if [ "$fallos" -eq 0 ]; then
-    printf "\033[32m### TODO LISTO\033[0m — lanza: tmux new -s finde && ./tests/prueba_finde.sh\n"
+    printf "\033[32m### TODO LISTO\033[0m — lanza: screen -S finde  y dentro:  ./tests/prueba_finde.sh\n"
 else
     printf "\033[31m### %s COMPROBACIONES FALLARON\033[0m — arreglalas antes de lanzar\n" "$fallos"
 fi
