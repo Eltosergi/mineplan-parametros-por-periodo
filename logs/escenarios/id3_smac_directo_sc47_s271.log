@@ -1,0 +1,43 @@
+Ejecucion: id3_sc47_s271
+IDs elegibles (h='Capacidad Mina' >= h('ID3')): ['ID10', 'ID11', 'ID3', 'ID4', 'ID5', 'ID6', 'ID7', 'ID8', 'ID9']
+Periodos (NumberOfPeriods): 5
+[INFO][abstract_initial_design.py:129] No initial configurations are used.
+[INFO][abstract_initial_design.py:143] Using 0 initial design configurations and 5 additional configurations.
+[INFO][abstract_intensifier.py:313] Using only one seed for deterministic scenario.
+[1/20] ID10;ID10;ID10;ID10;ID10  NPV=58.673.850,85  2 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:523] Added config ae9b72 as new incumbent because there are no incumbents yet.
+[2/20] ID5;ID5;ID5;ID6;ID10  NPV=57.603.149,41  4 s
+[3/20] ID4;ID6;ID10;ID11;ID11  NPV=57.483.302,72  3 s
+[4/20] ID7;ID7;ID7;ID7;ID11  NPV=57.968.865,95  4 s
+[5/20] ID11;ID11;ID11;ID11;ID11  NPV=58.445.765,01  4 s
+[6/20] ID3;ID10;ID10;ID10;ID10  NPV=58.981.102,99  2 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config 45deff and rejected config ae9b72 as incumbent because it is not better than the incumbents on 1 instances: 
+[7/20] ID3;ID3;ID5;ID5;ID10  NPV=56.389.529,10  3 s
+[8/20] ID3;ID5;ID6;ID7;ID7  NPV=56.833.182,28  2 s
+[9/20] ID3;ID5;ID6;ID7;ID9  NPV=57.037.223,57  3 s
+[10/20] ID5;ID8;ID8;ID9;ID11  NPV=57.177.596,78  3 s
+[WARNING][config_selector.py:244] Could not return a new configuration after 16 retries.
+[WARNING][config_selector.py:249] Did not find enough configurations from the acquisition function. Sampling random configurations.
+[11/20] ID3;ID5;ID5;ID6;ID7  NPV=57.387.791,58  3 s
+[12/20] ID3;ID5;ID5;ID8;ID11  NPV=56.819.205,53  3 s
+[13/20] ID3;ID3;ID5;ID7;ID9  NPV=56.458.893,83  3 s
+[14/20] ID3;ID10;ID10;ID10;ID11  NPV=58.989.294,09  2 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config 394f54 and rejected config 45deff as incumbent because it is not better than the incumbents on 1 instances: 
+[15/20] ID6;ID6;ID6;ID6;ID10  NPV=56.364.370,70  3 s
+[16/20] ID8;ID9;ID9;ID10;ID11  NPV=59.247.751,44  3 s  <- nuevo mejor
+[INFO][abstract_intensifier.py:630] Added config 6e2b30 and rejected config 394f54 as incumbent because it is not better than the incumbents on 1 instances: 
+[17/20] ID7;ID8;ID9;ID10;ID11  NPV=58.863.644,81  3 s
+[WARNING][config_selector.py:244] Could not return a new configuration after 16 retries.
+[WARNING][config_selector.py:249] Did not find enough configurations from the acquisition function. Sampling random configurations.
+[18/20] ID3;ID6;ID8;ID10;ID11  NPV=57.057.371,02  3 s
+[19/20] ID4;ID5;ID6;ID7;ID8  NPV=56.647.120,48  3 s
+[20/20] ID4;ID5;ID5;ID9;ID10  NPV=56.581.847,56  4 s
+
+=== Mejor resultado (SMAC) ===
+Secuencia: ID8;ID9;ID9;ID10;ID11
+NPV: 59247751.443708
+Corridas reales: 20
+Secuencias distintas: 20
+Resultados: /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/runs/id3_sc47_s271/resultados_smac.csv
+Metadatos:  /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/runs/id3_sc47_s271/metadata_smac.json
+Copia de la ultima corrida: /home/aquelopana/SergioParada/mineplan-parametros-por-periodo/resultados/resultados_smac.csv

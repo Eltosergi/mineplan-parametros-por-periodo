@@ -1,0 +1,73 @@
+{
+  "run_id": "id3_sc47_s613",
+  "method": "bo_gp",
+  "title": "BO-GP",
+  "started_at": "2026-11-26T20:23:31",
+  "finished_at": "2026-11-26T20:24:45",
+  "duration_s": 74.0,
+  "args": {
+    "base_id": "ID3",
+    "h_column": "Capacidad Mina",
+    "n0": 5,
+    "run_id": "id3_sc47_s613",
+    "scenarios": 1,
+    "scene_index": 47,
+    "seed": 613,
+    "trials": 20
+  },
+  "number_of_periods": 5,
+  "h_column": "Capacidad Mina",
+  "base_id": "ID3",
+  "eligible_ids": [
+    "ID10",
+    "ID11",
+    "ID3",
+    "ID4",
+    "ID5",
+    "ID6",
+    "ID7",
+    "ID8",
+    "ID9"
+  ],
+  "pool_by_capacity": [
+    "ID3",
+    "ID4",
+    "ID5",
+    "ID6",
+    "ID7",
+    "ID8",
+    "ID9",
+    "ID10",
+    "ID11"
+  ],
+  "n_real_runs": 20,
+  "n_started_runs": 20,
+  "n_distinct_sequences": 20,
+  "n_wasted_runs": 0,
+  "n_failed_evaluations": 0,
+  "best_sequence": [
+    "ID7",
+    "ID8",
+    "ID11",
+    "ID11",
+    "ID11"
+  ],
+  "best_npv": "59189127.940182",
+  "best_plan_file": "plan_bo_gp.txt",
+  "number_of_scenarios": 1,
+  "scene_index": 47,
+  "interrupted_by": null,
+  "git_commit": "be2fd51cdbb563b40453bf1c1145ef7ff8dbe515",
+  "host": "servicioaldo",
+  "python": "3.12.3",
+  "libraries": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "optuna": "5.0.0",
+    "optunahub": "0.5.0",
+    "ConfigSpace": "1.2.2",
+    "smac": "2.4.1"
+  },
+  "extra": {}
+}
