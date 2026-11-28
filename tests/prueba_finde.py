@@ -55,7 +55,7 @@ determinismo, no estabilidad.
 
 Uso:
     ./tests/prueba_finde.sh --dry-run          (los comandos, sin evaluar)
-    ./tests/prueba_finde.sh --smoke            (~12 evaluaciones reales, ~1 min)
+    ./tests/prueba_finde.sh --smoke            (18 evaluaciones reales, ~1 min)
     ./tests/prueba_finde.sh
     ./tests/prueba_finde.sh --solo enum        (o: corridas)
 
@@ -99,6 +99,16 @@ SEMILLAS += [4000 + 97 * i for i in range(N_SEMILLAS - len(SEMILLAS))]
 
 METODOS = {"tpe_directo": "tpe", "random_directo": "random_search"}
 
+#: Presupuestos de --smoke. Chicos, pero no arbitrarios: optimizer_tpe.py
+#: exige --n0 <= --trials y su n0 por defecto es 5, asi que con 3 trials
+#: moria antes de evaluar ("--n0 (5) no puede ser mayor que --trials (3)").
+#: Con 6 ademas se ejercita el diseno inicial completo, que es la parte de
+#: TPE que mas veces se rompio.
+SMOKE_TRIALS = 6
+SMOKE_NIVELES = 2       # k=2 -> ID1 e ID11 -> 6 puntos, igual que SMOKE_TRIALS
+N0_TPE = 5              # el default de optimizer_tpe.py
+assert SMOKE_TRIALS >= N0_TPE
+
 
 def cli():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0],
@@ -114,8 +124,8 @@ def cli():
     modo = p.add_mutually_exclusive_group()
     modo.add_argument("--smoke", action="store_true",
                    help="Corre mineplan DE VERDAD con presupuestos minimos (1 "
-                        "escenario, 1 semilla, rejilla k=2, 3 trials) y revisa "
-                        "los CSV que quedaron. ~12 evaluaciones, ~1 min. Usa "
+                        "escenario, 1 semilla, rejilla k=2, 6 trials) y revisa "
+                        "los CSV que quedaron. 18 evaluaciones, ~1 min. Usa "
                         "run_id con prefijo smoke_, asi que no toca la tanda.")
     modo.add_argument("--dry-run", action="store_true",
                       help="Imprime los comandos que se correrian y termina. No "
@@ -181,9 +191,9 @@ def smoke(escenario, semilla, extra):
     conteo depende la reanudacion."""
     casos = [
         # (metodo, posicionales, csv, filas esperadas)
-        ("gridsearch",     [6, 2],  "gridsearch",    6),
-        ("tpe_directo",    [3, semilla], "tpe",            3),
-        ("random_directo", [3, semilla], "random_search",  3),
+        ("gridsearch",     [SMOKE_TRIALS, SMOKE_NIVELES], "gridsearch",    SMOKE_TRIALS),
+        ("tpe_directo",    [SMOKE_TRIALS, semilla],       "tpe",           SMOKE_TRIALS),
+        ("random_directo", [SMOKE_TRIALS, semilla],       "random_search", SMOKE_TRIALS),
     ]
     print(f"################ CORRIDA DE HUMO · escenario {escenario}, "
           f"semilla {semilla}")
