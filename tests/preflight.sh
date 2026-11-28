@@ -9,10 +9,35 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-ESCENARIOS="9 47 64 106 117"
-VALIDAS=3003
-SEMILLAS=60
-TRIALS=60
+# La configuracion se LEE de prueba_finde.py. Tenerla duplicada aca hacia
+# que el preflight proyectara una tanda distinta de la que se iba a correr
+# (proyectaba 6 escenarios x 60 semillas cuando ya eran 7 x 50).
+eval "$(python3 - <<'EOF'
+import importlib.util
+s = importlib.util.spec_from_file_location("pf", "tests/prueba_finde.py")
+m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+esc = len(m.ESCENARIOS_BASE) + m.N_EXTRA
+print(f"ESC={esc}")
+print(f"VALIDAS={m.VALIDAS}")
+print(f"SEMILLAS={m.N_SEMILLAS}")
+print(f"TRIALS={m.TRIALS}")
+print(f"EV_ENUM={esc * m.VALIDAS}")
+print(f"EV_BUSQ={esc * 2 * m.N_SEMILLAS * m.TRIALS}")
+EOF
+)"
+
+# Tiempos de referencia, medidos sobre 25.200 evaluaciones reales guardadas
+# en resultados/corridas.db. Son TRES y no uno porque el tiempo de
+# evaluacion crece con la capacidad (1,61 s en el nivel 1, 3,47 s en el 10):
+#   S_K2    las 6 secuencias de la rejilla k=2, que es lo que mide el paso 7
+#   S_ENUM  el espacio entero, que es lo que recorre la fase 1
+#   S_BUSQ  la zona de capacidad alta, donde se concentran TPE y Random
+# El paso 7 mide S_K2 en ESTA maquina y de ahi sale el factor de velocidad
+# con el que se escalan los otros dos. Proyectar la tanda entera al ritmo de
+# k=2 la subestimaba en un 19 %.
+S_K2_REF=2.461
+S_ENUM_REF=3.049
+S_BUSQ_REF=3.356
 fallos=0
 ok()    { printf "  \033[32mOK\033[0m    %s\n" "$1"; }
 mal()   { printf "  \033[31mFALLA\033[0m %s\n" "$1"; fallos=$((fallos+1)); }
@@ -20,9 +45,16 @@ aviso() { printf "  \033[33mAVISO\033[0m %s\n" "$1"; }
 
 echo "=== 1. Repositorio"
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 && ok "es un repo git" || mal "no es un repo git"
-git fetch -q origin 2>/dev/null
-tras=$(git rev-list --count HEAD..origin/main 2>/dev/null || echo "?")
-[ "$tras" = "0" ] && ok "al dia con origin/main" || aviso "$tras commits por detras: haz git pull"
+# GIT_TERMINAL_PROMPT=0: sin esto, un remoto por HTTPS sin credenciales
+# cacheadas se queda pidiendo usuario y contrasena, y un chequeo previo no
+# tiene por que bloquear. Si no puede consultar, lo dice y sigue.
+if GIT_TERMINAL_PROMPT=0 git fetch -q origin 2>/dev/null; then
+    tras=$(git rev-list --count HEAD..origin/main 2>/dev/null || echo "?")
+    [ "$tras" = "0" ] && ok "al dia con origin/main" \
+        || aviso "$tras commits por detras: haz git pull"
+else
+    aviso "no se pudo consultar origin (sin red o sin credenciales): haz git pull a mano"
+fi
 [ -f tests/prueba_finde.sh ] && ok "existe tests/prueba_finde.sh" || mal "falta tests/prueba_finde.sh (haz git pull)"
 sucio=$(git status --porcelain | wc -l | tr -d ' ')
 [ "$sucio" = "0" ] && ok "arbol limpio" || aviso "$sucio archivos sin commitear"
@@ -88,11 +120,20 @@ print(f'{sum(v)/len(v):.2f}')")
         ok "mineplan corre: $n evaluaciones en ${dur}s"
         ok "tiempo por evaluacion en esta maquina: ${seg} s"
         python3 -c "
-seg=float('$seg'); ev=6*($VALIDAS + 2*$SEMILLAS*$TRIALS)
-h=ev*seg/3600
-print(f'  \033[36mPROYECCION\033[0m {ev:,} evaluaciones x {seg} s = {h:.1f} h'.replace(',','.'))
-print('  \033[32m          \033[0m cabe en el fin de semana' if h<=57 else
-      f'  \033[33m  AVISO   \033[0m se pasa de las 57 h de limite: baja semillas o escenarios')"
+seg = float('$seg')
+factor = seg / $S_K2_REF          # >1 = esta maquina es mas lenta
+s_enum, s_busq = $S_ENUM_REF * factor, $S_BUSQ_REF * factor
+h_enum = $EV_ENUM * s_enum / 3600
+h_busq = $EV_BUSQ * s_busq / 3600
+ev, h = $EV_ENUM + $EV_BUSQ, h_enum + h_busq
+print(f'  \033[36mVELOCIDAD\033[0m  esta maquina {factor:.3f}x la de referencia '
+      f'({seg:.2f} s vs {$S_K2_REF} s en la rejilla k=2)')
+print(f'  \033[36mPROYECCION\033[0m fase 1  {$EV_ENUM:,} eval x {s_enum:.2f} s = {h_enum:5.1f} h'.replace(',','.'))
+print(f'  \033[36m          \033[0m fase 2  {$EV_BUSQ:,} eval x {s_busq:.2f} s = {h_busq:5.1f} h'.replace(',','.'))
+print(f'  \033[36m          \033[0m total   {ev:,} eval            = {h:5.1f} h'.replace(',','.'))
+print(f'  \033[32m          \033[0m holgado para el fin de semana' if h <= 55 else
+      f'  \033[32m          \033[0m cabe en el fin de semana' if h <= 60 else
+      f'  \033[33m  AVISO   \033[0m se pasa de las 60 h: baja --semillas')"
     else
         mal "mineplan no completo la corrida de prueba (ver /tmp/preflight.log)"
         tail -3 /tmp/preflight.log | sed 's/^/        /'
