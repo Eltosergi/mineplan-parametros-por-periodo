@@ -672,7 +672,109 @@ with PdfPages(pdf_path) as pdf:
           "por eso TPE tarda más por evaluación: explora más arriba")
     pdf.savefig(fig); plt.close(fig)
 
-    # ------------------------------------------ 8. una pagina por escenario
+    # ------------------------------ 8. TPE contra GridSearch: tiempo
+    fig = plt.figure(figsize=APAISADO)
+    encabezado(fig, "TPE contra GridSearch: el costo de la certeza",
+               "GridSearch con k=" + str(len(POR_H)) + " garantiza el óptimo porque evalúa todo. "
+               "La pregunta es cuánto cuesta esa garantía.",
+               "Todos los tiempos son medidos, no estimados: salen de las "
+               + f"{len(ESC)*len(REJILLA_PTS[len(POR_H)]) + 2*N*TRIALS:,}".replace(",", ".")
+               + " evaluaciones reales de esta tanda.")
+
+    s_tpe = st.mean([r[0] for r in con.execute(
+        """SELECT wall_s FROM evaluaciones WHERE metodo='tpe' AND wall_s IS NOT NULL
+           AND run_id LIKE ?""", (f"{ARGS.tanda}_%",))])
+    s_grid = st.mean([r[0] for r in con.execute(
+        "SELECT wall_s FROM evaluaciones WHERE run_id LIKE 'enum_sc%' AND wall_s IS NOT NULL")])
+
+    #: Para cada resolucion de rejilla: cuantas evaluaciones necesita TPE
+    #: para alcanzar esa misma calidad, y cuanto tiempo ahorra.
+    ax = fig.add_axes([0.05, 0.50, 0.90, 0.34])
+    filas = []
+    for k in sorted(GRID):
+        n_pts, por = GRID[k]
+        g = st.mean(por.values())
+        t_grid = n_pts * s_grid
+        alc = next((t + 1 for t in range(TRIALS) if MT[t] <= g), None)
+        if alc is None:
+            filas.append([f"k={k}", f"{n_pts:,}".replace(",", "."), pct(g),
+                          f"{t_grid/60:,.1f} min".replace(".", ","),
+                          f"más de {TRIALS}", "—", "—"])
+        else:
+            t_tpe = alc * s_tpe
+            filas.append([f"k={k}", f"{n_pts:,}".replace(",", "."), pct(g),
+                          f"{t_grid/60:,.1f} min".replace(".", ","), str(alc),
+                          f"{t_tpe/60:,.1f} min".replace(".", ","),
+                          f"{t_grid/t_tpe:,.1f}×".replace(".", ",")])
+    tabla(ax, ["Rejilla", "Puntos", "Brecha que logra", "Tiempo de GridSearch",
+               "Evaluaciones de TPE", "Tiempo de TPE", "TPE es más rápido"],
+          filas, [0.095, 0.10, 0.155, 0.185, 0.175, 0.145, 0.145],
+          "8 · Cuánto tarda cada uno en llegar a la misma calidad",
+          nota="Para cada resolución de rejilla se busca en qué trial la curva media de TPE alcanza esa misma brecha. "
+               "A " + f"{s_tpe:.2f}".replace(".", ",") + " s por evaluación en TPE y "
+               + f"{s_grid:.2f}".replace(".", ",") + " s en GridSearch, medidos en esta tanda.\n"
+               "Las dos últimas rejillas llegan a brecha cero, que la MEDIA de TPE no alcanza en "
+               + str(TRIALS) + " evaluaciones; el panel de la derecha mide eso aparte, corrida por corrida.",
+          resaltar=(len(filas) - 1,))
+
+    ax = fig.add_axes([0.095, 0.085, 0.375, 0.32])
+    ax.plot([(t + 1) * s_tpe / 60 for t in range(TRIALS)], MT, color=COLOR["tpe"],
+            lw=2, label="TPE", zorder=4)
+    xs = [GRID[k][0] * s_grid / 60 for k in sorted(GRID)]
+    ys = [st.mean(GRID[k][1].values()) for k in sorted(GRID)]
+    ax.plot(xs, ys, "o-", ms=4.5, lw=1.6, color=COLOR["gridsearch"],
+            label="GridSearch", zorder=3)
+    for k in (1, 4, 7, 9, 11):
+        ax.annotate(f"k={k}", (GRID[k][0] * s_grid / 60, st.mean(GRID[k][1].values())),
+                    textcoords="offset points", xytext=(6, 4), fontsize=7.2, color=TINTA_3)
+    ax.set_xscale("log")
+    ax.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+    ax.set_xlabel("minutos de mineplan (escala logarítmica)", labelpad=4)
+    ax.set_ylabel("brecha al óptimo (%)", labelpad=6)
+    ax.set_ylim(0, None)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
+        lambda v, _: (f"{v:.0f}" if v >= 1 else f"{v:.1f}".replace(".", ",")) if v > 0 else ""))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
+        lambda v, _: f"{v:.0f}".replace(".", ",")))
+    lg = ax.legend(frameon=False, fontsize=8.5, loc="upper right")
+    for t in lg.get_texts():
+        t.set_color(TINTA_2)
+    panel(ax, "Calidad por minuto invertido",
+          "más abajo y más a la izquierda es mejor · eje x logarítmico")
+
+    #: El otro lado: GridSearch k=11 da el optimo con certeza. TPE no lo
+    #: garantiza en una corrida, pero en el mismo tiempo entran muchas.
+    ax2 = fig.add_axes([0.60, 0.085, 0.355, 0.32])
+    t_enum = st.mean([r[0] for r in con.execute(
+        "SELECT t_mineplan FROM corridas WHERE tanda='enum'")])
+    caben = t_enum / (TRIALS * s_tpe)
+    reinicios = list(range(1, int(caben) + 1))
+    for e in ESC:
+        p = sum(1 for sm in SEM if brecha("tpe", (e, sm)) == 0) / len(SEM)
+        ax2.plot(reinicios, [100 * (1 - (1 - p) ** n) for n in reinicios],
+                 lw=1.5, color=COLOR["tpe"], alpha=0.45, zorder=3)
+    p_med = st.mean([sum(1 for sm in SEM if brecha("tpe", (e, sm)) == 0) / len(SEM) for e in ESC])
+    ax2.plot(reinicios, [100 * (1 - (1 - p_med) ** n) for n in reinicios],
+             lw=2.4, color=COLOR["tpe"], zorder=5, label="media de los escenarios")
+    ax2.axhline(100, color=COLOR["gridsearch"], lw=2, zorder=4,
+                label=f"GridSearch k={len(POR_H)} ({t_enum/60:.0f} min)")
+    ax2.set_ylim(0, 108)
+    ax2.set_xlim(1, int(caben))
+    ax2.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax2.set_axisbelow(True)
+    ax2.tick_params(length=0)
+    ax2.set_xlabel(f"corridas de TPE con semillas distintas (caben {int(caben)} en ese tiempo)",
+                   labelpad=4)
+    ax2.set_ylabel("% de hallar el óptimo exacto", labelpad=6)
+    lg = ax2.legend(frameon=False, fontsize=8, loc="lower right")
+    for t in lg.get_texts():
+        t.set_color(TINTA_2)
+    panel(ax2, "Reiniciar TPE en vez de enumerar",
+          "una línea tenue por escenario · medido sobre las "
+          + str(len(SEM)) + " semillas de cada uno")
+    pdf.savefig(fig); plt.close(fig)
+
+    # ------------------------------------------ 9. una pagina por escenario
     for e in ESC:
         fig = plt.figure(figsize=APAISADO)
         encabezado(fig, f"Escenario {e}",
