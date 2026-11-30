@@ -889,81 +889,100 @@ with PdfPages(pdf_path) as pdf:
                "El puesto es exacto, no aproximado: en las 84.000 veces que una misma secuencia "
                "se evaluó dos veces, la diferencia de VAN fue cero en el 100 %.")
 
-    PUESTOS = {k: collections.Counter(puesto_de(k, p) for p in PARES)
-               for k in ("tpe", "random_search")}
+    #: puesto_de() consulta la base, asi que se cachea: son 350 corridas x
+    #: 3 presupuestos x 2 metodos.
+    PU = {(k, t): [puesto_de(k, p, t) for p in PARES]
+          for k in ("tpe", "random_search") for t in CORTES}
 
-    ax = fig.add_axes([0.05, 0.435, 0.455, 0.405])
-    filas, acum = [], 0
-    for pu in sorted(PUESTOS["tpe"]):
-        c = PUESTOS["tpe"][pu]
-        acum += c
-        lo, hi = ic_wilson(acum, N)
-        filas.append([f"{pu}.º" + (" (el máximo)" if pu == 1 else ""), str(c),
-                      f"{100*c/N:.1f} %".replace(".", ","),
-                      f"{100*acum/N:.1f} %".replace(".", ","),
-                      fmt_ic(100 * lo, 100 * hi, 1)])
-    tabla(ax, ["Puesto", "Corridas", "%", "Acumulado", "IC 95 % del acumulado"],
-          filas, [0.235, 0.145, 0.145, 0.185, 0.29],
-          f"9 · TPE · puesto alcanzado en {TRIALS} evaluaciones",
-          nota="Los puestos que no aparecen son aquellos en que no terminó ninguna de las "
-               + str(N) + " corridas.\nIC de Wilson, el apropiado para proporciones cerca de 0 o de 1.")
+    #: Los puestos del 1 al 10 van uno por uno y la cola agrupada: hay 36
+    #: puestos distintos entre los tres presupuestos y listarlos todos daria
+    #: una tabla de pura fila vacia.
+    TRAMOS = ([(p, p, f"{p}.º" + (" (el máximo)" if p == 1 else "")) for p in range(1, 11)]
+              + [(11, 25, "11.º – 25.º"), (26, 50, "26.º – 50.º"),
+                 (51, 10 ** 9, "51.º o peor")])
 
-    ax2 = fig.add_axes([0.565, 0.435, 0.39, 0.405])
+    ax = fig.add_axes([0.05, 0.435, 0.485, 0.405])
+    filas, acum = [], {t: 0 for t in CORTES}
+    for lo_p, hi_p, etq in TRAMOS:
+        fila = [etq]
+        for t in CORTES:
+            c = sum(1 for x in PU[("tpe", t)] if lo_p <= x <= hi_p)
+            acum[t] += c
+            fila += [str(c) if c else "—", f"{100*acum[t]/N:.1f} %".replace(".", ",")]
+        filas.append(fila)
+    tabla(ax, ["Puesto"] + [x for t in CORTES for x in (f"{t} ev.", "acum.")],
+          filas, [0.235, 0.105, 0.145, 0.105, 0.145, 0.105, 0.16],
+          "9 · TPE · puesto alcanzado, por presupuesto",
+          nota="«acum.»: corridas en ese puesto o mejor.\n"
+               "Mediana: " + " · ".join(f"{t} ev. → {st.median(PU[('tpe', t)]):.0f}.º" for t in CORTES)
+               + "\nPeor caso: "
+               + " · ".join(f"{t} ev. → {max(PU[('tpe', t)])}.º" for t in CORTES),
+          resaltar=(0,))
+
+    ax2 = fig.add_axes([0.585, 0.435, 0.37, 0.405])
     filas = []
-    for k in ("tpe", "random_search"):
-        pu = [puesto_de(k, p) for p in PARES]
-        for etq, cond in (("1.º", lambda x: x == 1), ("Top-3", lambda x: x <= 3),
-                          ("Top-10", lambda x: x <= 10), ("Top-25", lambda x: x <= 25)):
-            c = sum(1 for x in pu if cond(x))
-            lo, hi = ic_wilson(c, N)
-            filas.append([f"{METODOS[k]} · {etq}", f"{c}/{N}",
-                          f"{100*c/N:.1f} %".replace(".", ","),
-                          fmt_ic(100 * lo, 100 * hi, 1)])
-    tabla(ax2, ["Método y corte", "Corridas", "%", "IC 95 %"],
-          filas, [0.325, 0.195, 0.175, 0.305],
-          "Los dos métodos, por corte",
-          nota="«Top-N»: corridas cuyo mejor resultado está entre las N mejores secuencias del escenario.",
-          resaltar=(0, 1, 2, 3))
+    for etq, corte in (("1.º", 1), ("Top-3", 3), ("Top-10", 10), ("Top-25", 25)):
+        fila = [etq]
+        for t in CORTES:
+            c = sum(1 for x in PU[("tpe", t)] if x <= corte)
+            fila.append(f"{100*c/N:.1f} %".replace(".", ","))
+        c60 = sum(1 for x in PU[("tpe", TRIALS)] if x <= corte)
+        lo, hi = ic_wilson(c60, N)
+        r60 = sum(1 for x in PU[("random_search", TRIALS)] if x <= corte)
+        fila += [fmt_ic(100 * lo, 100 * hi, 1, suf=""), f"{100*r60/N:.1f} %".replace(".", ",")]
+        filas.append(fila)
+    tabla(ax2, ["Corte"] + [f"{t} ev." for t in CORTES]
+          + [f"IC 95 % ({TRIALS} ev.)", f"Random {TRIALS}"],
+          filas, [0.135, 0.125, 0.125, 0.125, 0.275, 0.215],
+          "Por corte, y contra Random",
+          nota="«Top-N»: el mejor resultado está entre\nlas N mejores del escenario.\n"
+               "IC de Wilson sobre el presupuesto completo.",
+          resaltar=(0,))
 
     ax3 = fig.add_axes([0.095, 0.075, 0.375, 0.26])
     cortes = [1, 3, 10, 25, 50, 100]
-    for k in ("tpe", "random_search"):
-        pu = [puesto_de(k, p) for p in PARES]
-        ys = [100 * sum(1 for x in pu if x <= c) / N for c in cortes]
-        ax3.plot(range(len(cortes)), ys, "o-", ms=5, lw=1.8, color=COLOR[k],
-                 label=METODOS[k], zorder=4)
-        for i, c in enumerate(cortes):
-            lo, hi = ic_wilson(sum(1 for x in pu if x <= c), N)
-            ax3.plot([i, i], [100 * lo, 100 * hi], color=COLOR[k], lw=1.1, alpha=0.6, zorder=3)
+    for t, alfa in zip(CORTES, (0.35, 0.62, 1.0)):
+        ys = [100 * sum(1 for x in PU[("tpe", t)] if x <= c) / N for c in cortes]
+        ax3.plot(range(len(cortes)), ys, "o-", ms=4.5, lw=1.8, color=COLOR["tpe"],
+                 alpha=alfa, label=f"TPE · {t} eval.", zorder=4)
+    ys = [100 * sum(1 for x in PU[("random_search", TRIALS)] if x <= c) / N for c in cortes]
+    ax3.plot(range(len(cortes)), ys, "o-", ms=4.5, lw=1.8, color=COLOR["random_search"],
+             label=f"Random · {TRIALS} eval.", zorder=4)
+    for i, c in enumerate(cortes):
+        lo, hi = ic_wilson(sum(1 for x in PU[("tpe", TRIALS)] if x <= c), N)
+        ax3.plot([i, i], [100 * lo, 100 * hi], color=COLOR["tpe"], lw=1.1, alpha=0.5, zorder=3)
     ax3.set_xticks(range(len(cortes)))
     ax3.set_xticklabels([f"top-{c}" if c > 1 else "1.º" for c in cortes])
     ax3.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax3.set_axisbelow(True)
     ax3.tick_params(length=0)
     ax3.set_ylim(0, 105)
     ax3.set_ylabel("% de corridas", labelpad=6)
-    lg = ax3.legend(frameon=False, fontsize=8.5, loc="lower right")
+    lg = ax3.legend(frameon=False, fontsize=7.8, loc="lower right", ncol=2)
     for t in lg.get_texts():
         t.set_color(TINTA_2)
     panel(ax3, "Cuántas corridas llegan a cada corte",
-          "barras verticales: IC 95 % de Wilson · eje desde cero")
+          "barras verticales: IC 95 % de Wilson sobre " + str(TRIALS) + " eval. · eje desde cero")
 
     ax4 = fig.add_axes([0.60, 0.075, 0.355, 0.26])
-    anchos = [1 - 0.5 / 1.6, 0]
-    for j, k in enumerate(("tpe", "random_search")):
-        pu = [puesto_de(k, p) for p in PARES]
-        bordes = [0.5, 1.5, 3.5, 10.5, 25.5, 100.5, len(ENUM_NPV[ESC[0]]) + 0.5]
-        alturas = [100 * sum(1 for x in pu if a < x <= b) / N
+    bordes = [0.5, 1.5, 3.5, 10.5, 25.5, 10 ** 9]
+    etiquetas = ["1.º", "2.º–3.º", "4.º–10.º", "11.º–25.º", "26.º o peor"]
+    for j, t in enumerate(CORTES):
+        alturas = [100 * sum(1 for x in PU[("tpe", t)] if a < x <= b) / N
                    for a, b in zip(bordes, bordes[1:])]
-        off = (j - 0.5) * 0.42
-        ax4.bar([i + off for i in range(len(alturas))], alturas, width=0.4,
-                color=COLOR[k], edgecolor="none", label=METODOS[k], zorder=3)
-    ax4.set_xticks(range(6))
-    ax4.set_xticklabels(["1.º", "2.º–3.º", "4.º–10.º", "11.º–25.º", "26.º–100.º", "peor"],
-                        fontsize=7.8)
+        off = (j - 1) * 0.28
+        ax4.bar([i + off for i in range(len(alturas))], alturas, width=0.26,
+                color=COLOR["tpe"], alpha=(0.35, 0.62, 1.0)[j],
+                edgecolor="none", label=f"{t} eval.", zorder=3)
+    ax4.set_xticks(range(len(etiquetas)))
+    ax4.set_xticklabels(etiquetas, fontsize=7.8)
     ax4.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax4.set_axisbelow(True)
     ax4.tick_params(length=0)
     ax4.set_ylabel("% de corridas", labelpad=6)
-    panel(ax4, "Reparto por tramo de puesto", "eje desde cero · suman 100 % cada uno")
+    lg = ax4.legend(frameon=False, fontsize=8, loc="upper right", ncol=3)
+    for t in lg.get_texts():
+        t.set_color(TINTA_2)
+    panel(ax4, "Cómo se corre el reparto al dar más presupuesto",
+          "cada grupo suma 100 % · eje desde cero")
     pdf.savefig(fig); plt.close(fig)
 
     # ----------------------------------------- 10. una pagina por escenario
