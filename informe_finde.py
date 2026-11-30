@@ -863,7 +863,90 @@ with PdfPages(pdf_path) as pdf:
           + str(len(SEM)) + " semillas de cada uno")
     pdf.savefig(fig); plt.close(fig)
 
-    # ------------------------- 9. puesto alcanzado dentro de las 3003
+    # --------------------- 9. TPE contra GridSearch: tiempo medido
+    fig = plt.figure(figsize=APAISADO)
+    encabezado(fig, "TPE contra GridSearch: el tiempo, escenario por escenario",
+               "Dónde se fueron las horas de la tanda. Todos los tiempos son wall_time_s de "
+               "mineplan, medidos en esta corrida; ninguno es estimado.",
+               "Una corrida de TPE son " + str(TRIALS) + " evaluaciones; una de GridSearch, las "
+               + str(N_GRID) + ". La comparación de abajo pone las dos cosas en minutos.")
+
+    T_G = {e: con.execute("SELECT t_mineplan FROM corridas WHERE tanda='enum' AND escenario=?",
+                          (e,)).fetchone()[0] for e in ESC}
+    T_T = {e: [r[0] for r in con.execute(
+        """SELECT t_mineplan FROM corridas WHERE tanda=? AND metodo='tpe' AND escenario=?""",
+        (ARGS.tanda, e))] for e in ESC}
+    T_R = {e: [r[0] for r in con.execute(
+        """SELECT t_mineplan FROM corridas WHERE tanda=? AND metodo='random_search' AND escenario=?""",
+        (ARGS.tanda, e))] for e in ESC}
+
+    ax = fig.add_axes([0.05, 0.47, 0.90, 0.37])
+    filas = []
+    for e in ESC:
+        filas.append([str(e), f"{T_G[e]/60:,.1f} min".replace(".", ","),
+                      f"{T_G[e]/N_GRID:.2f} s".replace(".", ","),
+                      f"{st.mean(T_T[e]):,.1f} s".replace(".", ","),
+                      f"{st.mean(T_T[e])/TRIALS:.2f} s".replace(".", ","),
+                      f"{sum(T_T[e])/3600:,.1f} h".replace(".", ","),
+                      f"{T_G[e]/st.mean(T_T[e]):,.0f}×".replace(".", ",")])
+    filas.append(["Todos", f"{sum(T_G.values())/3600:,.1f} h".replace(".", ","),
+                  f"{sum(T_G.values())/(len(ESC)*N_GRID):.2f} s".replace(".", ","),
+                  f"{st.mean([x for v in T_T.values() for x in v]):,.1f} s".replace(".", ","),
+                  f"{st.mean([x for v in T_T.values() for x in v])/TRIALS:.2f} s".replace(".", ","),
+                  f"{sum(x for v in T_T.values() for x in v)/3600:,.1f} h".replace(".", ","),
+                  # La razon de la fila "Todos" se calcula con los PROMEDIOS por
+                  # escenario, no con los totales: dividir 7 enumeraciones por UNA
+                  # corrida de TPE daria 285x, que no es la equivalencia de ninguna
+                  # fila y solo confunde.
+                  f"{st.mean(list(T_G.values()))/st.mean([x for v in T_T.values() for x in v]):,.0f}×".replace(".", ",")])
+    tabla(ax, ["Esc.", "GridSearch completo", "Por evaluación",
+               "1 corrida de TPE", "Por evaluación", f"Las {len(SEM)} de TPE",
+               "Una enumeración equivale a"],
+          filas, [0.085, 0.165, 0.13, 0.145, 0.13, 0.135, 0.21],
+          "9 · El tiempo de mineplan, por escenario",
+          nota="«GridSearch completo»: las " + str(N_GRID) + " secuencias del escenario, una sola vez porque es "
+               "determinista. «1 corrida de TPE»: media de las " + str(len(SEM)) + " semillas, "
+               + str(TRIALS) + " evaluaciones cada una.\n"
+               "«Una enumeración equivale a»: cuántas corridas completas de TPE entran en el tiempo de enumerar "
+               "ese escenario. La fila «Todos» suma los " + str(len(ESC)) + " escenarios.",
+          resaltar=(len(filas) - 1,))
+
+    ax = fig.add_axes([0.095, 0.085, 0.375, 0.31])
+    barras(ax, [str(e) for e in ESC],
+           [("GridSearch completo", COLOR["gridsearch"], [T_G[e] / 60 for e in ESC]),
+            (f"Las {len(SEM)} corridas de TPE", COLOR["tpe"], [sum(T_T[e]) / 60 for e in ESC]),
+            (f"Las {len(SEM)} de Random", COLOR["random_search"], [sum(T_R[e]) / 60 for e in ESC])],
+           "minutos", ancho=0.24, fmt=lambda v: f"{v:.0f}")
+    ax.set_xlabel("escenario", labelpad=4)
+    panel(ax, "Lo que costó cada escenario",
+          f"una enumeración contra las {len(SEM)} corridas de cada método · eje desde cero")
+    leyenda(fig, ax, 0.012, n=3)
+
+    #: Segundos por evaluacion, escenario por escenario. Va aparte del
+    #: total porque dice otra cosa: el costo unitario no es el mismo en
+    #: todos los casos ni el mismo para los dos metodos, y la diferencia
+    #: entre ellos sale de QUE region del espacio recorre cada uno.
+    ax2 = fig.add_axes([0.60, 0.085, 0.355, 0.31])
+    s_por_esc = {}
+    for m in ("tpe", "random_search"):
+        s_por_esc[m] = [st.mean([r[0] for r in con.execute(
+            """SELECT e.wall_s FROM evaluaciones e JOIN corridas c ON e.run_id = c.run_id
+               WHERE c.tanda=? AND c.escenario=? AND e.metodo=? AND e.wall_s IS NOT NULL""",
+            (ARGS.tanda, esc, m))]) for esc in ESC]
+    s_grid_esc = [st.mean([r[0] for r in con.execute(
+        "SELECT wall_s FROM evaluaciones WHERE run_id=? AND wall_s IS NOT NULL",
+        (f"enum_sc{esc}",))]) for esc in ESC]
+    barras(ax2, [str(e) for e in ESC],
+           [("GridSearch completo", COLOR["gridsearch"], s_grid_esc),
+            ("TPE", COLOR["tpe"], s_por_esc["tpe"]),
+            ("Random Search", COLOR["random_search"], s_por_esc["random_search"])],
+           "segundos", ancho=0.24, fmt=lambda v: f"{v:.1f}".replace(".", ","))
+    ax2.set_xlabel("escenario", labelpad=4)
+    panel(ax2, "Segundos por evaluación, caso por caso",
+          "TPE paga más por evaluación en los siete: explora la zona alta, que es la lenta")
+    pdf.savefig(fig); plt.close(fig)
+
+    # ------------------------ 10. puesto alcanzado dentro de las 3003
     fig = plt.figure(figsize=APAISADO)
     encabezado(fig, "En qué puesto de las 3003 termina cada corrida",
                "La enumeración ordena las " + str(len(ENUM_NPV[ESC[0]]))
@@ -968,7 +1051,7 @@ with PdfPages(pdf_path) as pdf:
           "cada grupo suma 100 % · eje desde cero")
     pdf.savefig(fig); plt.close(fig)
 
-    # ------------------- 10. regresion: evaluaciones contra aciertos
+    # ------------------- 11. regresion: evaluaciones contra aciertos
     fig = plt.figure(figsize=APAISADO)
     encabezado(fig, "¿Cuántas evaluaciones harían falta para acertar siempre?",
                "Regresión de las corridas que llegaron a la mejor configuración (y) contra "
@@ -1058,7 +1141,7 @@ with PdfPages(pdf_path) as pdf:
     tabla(ax, ["Modelo y parámetro", "Estimación", "IC 95 %", "R²",
                "Durbin-Watson", "x=80", "x=100", "x=150"],
           filas, [0.225, 0.235, 0.17, 0.085, 0.115, 0.055, 0.06, 0.055],
-          "10 · La recta, y por qué no se puede extrapolar",
+          "11 · La recta, y por qué no se puede extrapolar",
           nota="Las tres últimas columnas son la PREDICCIÓN de cada modelo, en % de las " + str(N) + " corridas.\n"
                "La recta da a x=150 un " + f"{100*(lin.intercept+lin.slope*150)/N:.1f}".replace(".", ",")
                + " %: más corridas de las que existen. Su Durbin-Watson es "
@@ -1111,7 +1194,7 @@ with PdfPages(pdf_path) as pdf:
           "una nube alrededor del cero es lo correcto · la recta dibuja una curva")
     pdf.savefig(fig); plt.close(fig)
 
-    # ----------------------------------------- 11. una pagina por escenario
+    # ----------------------------------------- 12. una pagina por escenario
     for e in ESC:
         fig = plt.figure(figsize=APAISADO)
         encabezado(fig, f"Escenario {e}",

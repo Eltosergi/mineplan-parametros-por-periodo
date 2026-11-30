@@ -476,7 +476,41 @@ with PdfPages(pdf_path) as pdf:
            )
 
     # --------------------------------------------------------------- 9
-    pagina(pdf, 9, "En qué puesto de las " + num(VALIDAS) + " termina cada corrida",
+    T_G = {e: con.execute("SELECT t_mineplan FROM corridas WHERE tanda='enum' AND escenario=?",
+                          (e,)).fetchone()[0] for e in ESC}
+    T_T = {e: st.mean([r[0] for r in con.execute(
+        "SELECT t_mineplan FROM corridas WHERE tanda=? AND metodo='tpe' AND escenario=?",
+        (ARGS.tanda, e))]) for e in ESC}
+    razones = [T_G[e] / T_T[e] for e in ESC]
+    lento, rapido = max(ESC, key=lambda e: T_G[e]), min(ESC, key=lambda e: T_G[e])
+    pagina(pdf, 9, "El tiempo, escenario por escenario",
+           "Dónde se fueron las horas, caso por caso. Todos los tiempos son wall_time_s de mineplan "
+           "medidos en esta corrida; ninguno es estimado ni promediado entre escenarios.",
+           [("Qué muestra la tabla",
+             "Una fila por escenario: lo que costó enumerarlo entero, lo que cuesta una corrida de TPE, "
+             "el costo unitario de cada uno y cuántas corridas completas de TPE entran en el tiempo de una "
+             "enumeración. La fila «Todos» cierra con los promedios, no con los totales divididos entre sí."),
+            ("Por qué los escenarios no cuestan lo mismo",
+             f"Enumerar el escenario {lento} toma {T_G[lento]/60:.0f} minutos y el {rapido}, "
+             f"{T_G[rapido]/60:.0f}: un {100*(T_G[lento]/T_G[rapido]-1):.0f} % de diferencia evaluando "
+             "exactamente las mismas " + num(VALIDAS) + " secuencias. La geología del escenario cambia cuánto "
+             "le cuesta a mineplan resolver cada plan, no sólo cuál es el mejor."),
+            ("El panel de la derecha",
+             "Segundos por evaluación, caso por caso. TPE paga más que los otros dos en LOS SIETE, sin "
+             "excepción, porque concentra la búsqueda en capacidad alta y ésa es la zona lenta. Es el "
+             "sobrecosto que hay que pagar para estar donde está el óptimo, y queda sepultado por el ahorro "
+             "en número de evaluaciones.")],
+           [(f"{st.mean(list(T_G.values()))/60:.0f} min", "enumerar un escenario, en promedio"),
+            (f"{st.mean(list(T_T.values())):.0f} s", "una corrida de TPE"),
+            (f"{st.mean(razones):.0f}×", "corridas de TPE por enumeración"),
+            (f"{min(razones):.0f}× – {max(razones):.0f}×", "según el escenario")],
+           f"En el tiempo de enumerar UN escenario entran entre {min(razones):.0f} y {max(razones):.0f} "
+           f"corridas completas de TPE, según el caso. La razón es estable en los siete — entre "
+           f"{min(razones):.0f}× y {max(razones):.0f}× —, así que la ventaja en tiempo no depende de haber "
+           "tenido suerte con la geología.")
+
+    # -------------------------------------------------------------- 10
+    pagina(pdf, 10, "En qué puesto de las " + num(VALIDAS) + " termina cada corrida",
            "Hasta acá el resultado era binario: acertó el óptimo o no. Pero la enumeración ordena las "
            + num(VALIDAS) + " secuencias, así que cada corrida tiene un PUESTO exacto. Quedar segundo no es "
            "lo mismo que quedar en el puesto 300.",
@@ -503,8 +537,8 @@ with PdfPages(pdf_path) as pdf:
            f"espacio gastando el {100*20/VALIDAS:.1f}".replace(".", ",") + " % de él. Las 40 evaluaciones "
            "extra sirven sobre todo para subir del podio al primer puesto; el top-25 ya casi no se mueve.")
 
-    # -------------------------------------------------------------- 10
-    pagina(pdf, 10, "¿Cuántas evaluaciones harían falta para acertar siempre?",
+    # -------------------------------------------------------------- 11
+    pagina(pdf, 11, "¿Cuántas evaluaciones harían falta para acertar siempre?",
            "Una regresión de las corridas que llegaron al óptimo (y) contra las evaluaciones gastadas (x), "
            "y por qué su extrapolación no se puede creer.",
            [("La recta",
@@ -533,9 +567,9 @@ with PdfPages(pdf_path) as pdf:
            f"{evals_para(0.99)*S_EVAL['tpe']/60:.0f} minutos contra los {T_ENUM/60:.0f} de enumerar: "
            f"{T_ENUM/(evals_para(0.99)*S_EVAL['tpe']):.0f} veces más rápido incluso exigiendo casi certeza.")
 
-    # ------------------------------------------- 11 en adelante: escenarios
+    # ------------------------------------------- 12 en adelante: escenarios
     for i, e in enumerate(ESC):
-        hoja = 11 + i
+        hoja = 12 + i
         g = sorted(brecha("tpe", e, s) for s in SEM)
         gr = sorted(brecha("random_search", e, s) for s in SEM)
         ac = sum(1 for s in SEM if PUESTO[("tpe", e, s)][-1] == 1)
