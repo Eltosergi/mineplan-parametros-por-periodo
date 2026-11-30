@@ -186,18 +186,25 @@ def fmt_ic(a, b, dec=3, suf=" %"):
     return f"[{a:.{dec}f}; {b:.{dec}f}]".replace(".", ",") + suf
 
 
-#: GridSearch por resolucion, filtrando la enumeracion. REJILLA_PTS[k] son
-#: las secuencias de la rejilla de k niveles; toda rejilla es subconjunto
-#: del espacio, asi que no hace falta correrla.
+#: Solo la rejilla COMPLETA (k = todos los IDs elegibles), que es la que se
+#: corrio de verdad y la unica comparable.
+#:
+#: Las resoluciones intermedias se quitaron a proposito. Una rejilla de k<11
+#: niveles no es "GridSearch con presupuesto k": es GridSearch con UNA
+#: eleccion particular de niveles, y el resultado depende de esa eleccion
+#: mucho mas que del tamano. Con k=4, que siempre son 56 puntos, la brecha
+#: va de 0,027 % a 5,120 % segun que cuatro IDs se tomen: un factor 188.
+#: Atribuirle al metodo el numero que sale de una regla de seleccion
+#: concreta —equiespaciada, informada, la que sea— seria presentar como
+#: propiedad de GridSearch algo que es una propiedad de la regla. Con k=11
+#: no hay eleccion que hacer: son las 3003.
 raw = cp.load_raw_table()
 _pool, VALS, H_BASE = cp.eligible_pool(raw, cp.DEFAULT_H_COLUMN, None)
 POR_H = pool_by_h(_pool, VALS)
 T_PERIODOS = len(OPT_IDS[ESC[0]].split(";"))
-REJILLA_PTS, REJILLA_NIV = {}, {}
-for k in range(1, len(POR_H) + 1):
-    niv = grid_levels(POR_H, k)
-    REJILLA_NIV[k] = niv
-    REJILLA_PTS[k] = {";".join(p) for p in grid_points(niv, VALS, H_BASE, T_PERIODOS)}
+K_COMPLETA = len(POR_H)
+REJILLA_COMPLETA = {";".join(p) for p in
+                    grid_points(grid_levels(POR_H, K_COMPLETA), VALS, H_BASE, T_PERIODOS)}
 
 #: Puesto de cada secuencia dentro de su escenario (1 = la mejor de las
 #: 3003). Los empates comparten puesto, como en una tabla de posiciones.
@@ -232,17 +239,10 @@ def puesto_de(k, par, t=None):
         (rid, k, t or TRIALS)))
 
 
-GRID = {}   # GRID[k] = (puntos, {esc: brecha})
-for k, pts in REJILLA_PTS.items():
-    por_esc = {e: 100 * (OPT[e] - max(v for i, v in ENUM_NPV[e].items() if i in pts)) / OPT[e]
-               for e in ESC}
-    GRID[k] = (len(pts), por_esc)
-
-#: La rejilla MAS FINA que cabe entera en cada presupuesto. Una rejilla solo
-#: toma los tamanos C(k+T-1, T), asi que casi siempre deja presupuesto sin
-#: usar, y eso es una propiedad del metodo.
-def rejilla_que_cabe(presupuesto):
-    return max(k for k, (n, _) in GRID.items() if n <= presupuesto)
+#: La rejilla completa recorre todo el espacio, asi que su brecha es cero
+#: por construccion en los dos sentidos: encuentra el optimo siempre, y
+#: gasta las 3003 evaluaciones siempre.
+N_GRID = len(REJILLA_COMPLETA)
 
 
 # ====================================================== helpers de dibujo
@@ -336,7 +336,7 @@ with PdfPages(pdf_path) as pdf:
 
     # ------------------------------------------------- 1. resumen global
     fig = plt.figure(figsize=APAISADO)
-    total_ev = len(ESC) * len(REJILLA_PTS[len(POR_H)]) + 2 * N * TRIALS
+    total_ev = len(ESC) * N_GRID + 2 * N * TRIALS
     encabezado(fig, ARGS.titulo or "TPE vs Random Search vs GridSearch",
                f"{len(ESC)} escenarios × {len(SEM)} semillas × {TRIALS} trials · "
                + f"{total_ev:,}".replace(",", ".")
@@ -355,44 +355,30 @@ with PdfPages(pdf_path) as pdf:
                       f"{exactos}/{N}", f"{100*exactos/N:.1f} %".replace(".", ","),
                       f"{tm:,.1f} s".replace(".", ","),
                       f"{tm/TRIALS:.2f} s".replace(".", ",")])
-    for t in CORTES:
-        k = rejilla_que_cabe(t)
-        n, por = GRID[k]
-        exactos = sum(1 for e in ESC if por[e] == 0)
-        filas.append([f"GridSearch (presupuesto {t} → k={k})",
-                      pct(por[ESC[0]] if False else st.mean(por.values())) if False else "",
-                      "", "", f"{exactos}/{len(ESC)}", "", "", ""])
-    # la fila de grid se arma aparte para no mezclar presupuestos
-    filas = filas[:2]
-    for t in CORTES:
-        k = rejilla_que_cabe(t)
-        n, por = GRID[k]
-        exactos = sum(1 for e in ESC if por[e] == 0)
-        m = st.mean(por.values())
-        celdas = ["", "", ""]
-        celdas[CORTES.index(t)] = pct(m)
-        filas.append([f"GridSearch · k={k} ({n} puntos)"] + celdas
-                     + [f"{exactos}/{len(ESC)}", f"{100*exactos/len(ESC):.1f} %".replace(".", ","),
-                        "—", "—"])
+    tm_g = st.mean([r[0] for r in con.execute(
+        "SELECT t_mineplan FROM corridas WHERE tanda='enum'")])
+    filas.append([f"GridSearch completo ({N_GRID} puntos)", "—", "—", "0,000 %",
+                  f"{len(ESC)}/{len(ESC)}", "100,0 %",
+                  f"{tm_g:,.1f} s".replace(".", ","),
+                  f"{tm_g/N_GRID:.2f} s".replace(".", ",")])
     tabla(ax, ["Método"] + [f"Brecha a {t} eval." for t in CORTES]
           + ["Óptimo exacto", "% exacto", "Sólo mineplan", "Por evaluación"],
           filas, [0.235, 0.115, 0.115, 0.115, 0.105, 0.09, 0.115, 0.11],
           "1 · Resumen global · brecha media al óptimo exacto",
           nota="«Brecha a N eval.»: media sobre las " + str(N) + " corridas de (óptimo − mejor encontrado) / óptimo, "
-               "con el óptimo salido de enumerar las 3003 secuencias.\n"
-               "«Óptimo exacto»: corridas que dieron con la mejor secuencia del espacio. GridSearch es determinista "
-               "y corre una vez por escenario, así que su denominador son los " + str(len(ESC)) + " escenarios,\n"
-               "y sólo tiene una columna: su tamaño no se ajusta a un presupuesto cualquiera, sólo toma los valores "
-               "C(k+T−1, T) = 1, 6, 21, 56, 126…",
+               "con el óptimo salido de enumerar las " + str(N_GRID) + " secuencias.\n"
+               "GridSearch aparece sólo con la rejilla COMPLETA, que es la que se corrió: evalúa las "
+               + str(N_GRID) + " y por eso su brecha es cero y su «% exacto» es 100, a cambio de gastar "
+               + f"{N_GRID/TRIALS:.0f}".replace(".", ",") + " veces el presupuesto de los otros.\n"
+               "Las rejillas parciales no se comparan: con k<11 el resultado depende de QUÉ niveles se "
+               "eligen mucho más que de cuántos, y sería una propiedad de esa regla, no del método.",
           resaltar=(0,))
 
     ax = fig.add_axes([0.095, 0.085, 0.375, 0.33])
     barras(ax, [f"{t} eval." for t in CORTES],
            [(METODOS[k], COLOR[k], [st.mean([brecha(k, p, t) for p in PARES]) for t in CORTES])
-            for k in ("tpe", "random_search")]
-           + [("GridSearch", COLOR["gridsearch"],
-               [st.mean(GRID[rejilla_que_cabe(t)][1].values()) for t in CORTES])],
-           "brecha al óptimo (%)", fmt=lambda v: f"{v:.1f}".replace(".", ","))
+            for k in ("tpe", "random_search")],
+           "brecha al óptimo (%)", ancho=0.3, fmt=lambda v: f"{v:.1f}".replace(".", ","))
     # Bigotes de IC 95 % sobre TPE y Random. GridSearch no lleva: es
     # determinista, su unica variacion es entre escenarios.
     tope = 0.0
@@ -415,20 +401,17 @@ with PdfPages(pdf_path) as pdf:
     barras(ax2, [f"{t} eval." for t in CORTES],
            [(METODOS[k], COLOR[k],
              [100 * sum(1 for p in PARES if brecha(k, p, t) == 0) / N for t in CORTES])
-            for k in ("tpe", "random_search")]
-           + [("GridSearch", COLOR["gridsearch"],
-               [100 * sum(1 for e in ESC if GRID[rejilla_que_cabe(t)][1][e] == 0) / len(ESC)
-                for t in CORTES])],
-           "% de corridas", fmt=lambda v: f"{v:.0f}")
+            for k in ("tpe", "random_search")],
+           "% de corridas", ancho=0.3, fmt=lambda v: f"{v:.0f}")
     panel(ax2, "Corridas que hallan el óptimo exacto", "más es mejor · eje desde cero")
-    leyenda(fig, ax, 0.012, n=3)
+    leyenda(fig, ax, 0.012, n=2)
     pdf.savefig(fig); plt.close(fig)
 
     # --------------------------------- 2. el optimo exacto por escenario
     fig = plt.figure(figsize=APAISADO)
     encabezado(fig, "El óptimo exacto de cada escenario",
                f"Fase 1 de la tanda: GridSearch con k={len(POR_H)} evalúa las "
-               f"{len(REJILLA_PTS[len(POR_H)])} secuencias válidas, o sea el espacio entero.",
+               f"{N_GRID} secuencias válidas, o sea el espacio entero.",
                "Es el dato que no se puede obtener de otra forma y que da sentido a toda "
                "comparación posterior, incluidas las tandas anteriores.")
 
@@ -441,7 +424,7 @@ with PdfPages(pdf_path) as pdf:
                "Rango", "Media del espacio", "Brecha de la media"],
           filas, [0.10, 0.14, 0.255, 0.12, 0.085, 0.15, 0.15],
           "2 · Óptimo, peor y media de las "
-          + str(len(REJILLA_PTS[len(POR_H)])) + " secuencias válidas",
+          + str(N_GRID) + " secuencias válidas",
           nota="«Rango»: (óptimo − peor) / óptimo, o sea cuánto VAN separa la mejor decisión de la peor. "
                "«Brecha de la media»: lo que pierde elegir una secuencia válida al azar.")
 
@@ -497,13 +480,12 @@ with PdfPages(pdf_path) as pdf:
     ax = fig.add_axes([0.095, 0.085, 0.86, 0.31])
     barras(ax, [str(e) for e in ESC],
            [(METODOS[k], COLOR[k], [st.mean([brecha(k, (e, s)) for s in SEM]) for e in ESC])
-            for k in ("tpe", "random_search")]
-           + [("GridSearch k=4 (56 puntos)", COLOR["gridsearch"], [GRID[4][1][e] for e in ESC])],
-           "brecha al óptimo (%)", ancho=0.24, fmt=lambda v: f"{v:.1f}".replace(".", ","))
+            for k in ("tpe", "random_search")],
+           "brecha al óptimo (%)", ancho=0.3, fmt=lambda v: f"{v:.1f}".replace(".", ","))
     ax.set_xlabel("escenario", labelpad=4)
     panel(ax, f"Brecha al óptimo tras {TRIALS} evaluaciones",
-          "menos es mejor · eje desde cero · GridSearch es determinista, una sola corrida")
-    leyenda(fig, ax, 0.012, n=3)
+          "menos es mejor · eje desde cero")
+    leyenda(fig, ax, 0.012, n=2)
     pdf.savefig(fig); plt.close(fig)
 
     # ----------------------------------------- 4. prueba estadistica
@@ -589,18 +571,10 @@ with PdfPages(pdf_path) as pdf:
     objetivo = MR[-1]
     alcanza = next((t for t in range(TRIALS) if MT[t] <= objetivo), None)
 
-    ax = fig.add_axes([0.075, 0.48, 0.40, 0.325])
+    ax = fig.add_axes([0.075, 0.47, 0.40, 0.34])
     ax.plot(range(1, TRIALS + 1), MT, color=COLOR["tpe"], lw=2, label="TPE", zorder=4)
     ax.plot(range(1, TRIALS + 1), MR, color=COLOR["random_search"], lw=2,
             label="Random Search", zorder=4)
-    for k in range(1, len(POR_H)):
-        n, por = GRID[k]
-        if n <= TRIALS:
-            ax.plot([n], [st.mean(por.values())], "o", ms=5.5,
-                    color=COLOR["gridsearch"], zorder=5)
-            ax.annotate(f"k={k}", (n, st.mean(por.values())), textcoords="offset points",
-                        xytext=(7, -10), fontsize=7.5, color=TINTA_3)
-    ax.plot([], [], "o", ms=5.5, color=COLOR["gridsearch"], label="GridSearch (por resolución)")
     if alcanza is not None:
         ax.axhline(objetivo, color=TINTA_3, lw=0.7, ls=(0, (4, 3)), zorder=2)
         ax.plot([alcanza + 1], [MT[alcanza]], "o", ms=6, mfc=SUPERFICIE,
@@ -620,9 +594,9 @@ with PdfPages(pdf_path) as pdf:
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
         lambda v, _: f"{v:.0f}".replace(".", ",")))
     panel(ax, "Brecha al óptimo por presupuesto", "menos es mejor · eje desde cero")
-    leyenda(fig, ax, 0.395, n=3)
+    leyenda(fig, ax, 0.385, n=2)
 
-    ax2 = fig.add_axes([0.58, 0.44, 0.375, 0.37])
+    ax2 = fig.add_axes([0.58, 0.43, 0.375, 0.38])
     filas = [[str(t), pct(MT[t - 1]), pct(MR[t - 1]),
               f"{MR[t-1]/MT[t-1]:.1f}×".replace(".", ",") if MT[t - 1] else "—"]
              for t in (1, 2, 3, 5, 10, 15, 20, 30, 40, 50, 60) if t <= TRIALS]
@@ -631,13 +605,19 @@ with PdfPages(pdf_path) as pdf:
           "5 · Brecha trial a trial",
           nota="«Razón»: brecha de Random dividida por la de TPE al mismo presupuesto.")
 
-    ax3 = fig.add_axes([0.075, 0.07, 0.88, 0.225])
-    barras(ax3, [f"k={k}\n({GRID[k][0]} pts)" for k in sorted(GRID)],
-           [("GridSearch", COLOR["gridsearch"], [st.mean(GRID[k][1].values()) for k in sorted(GRID)])],
-           "brecha (%)", ancho=0.55, fmt=lambda v: f"{v:.0f}".replace(".", ","))
-    ax3.set_xlabel("resolución de la rejilla", labelpad=4)
-    panel(ax3, "GridSearch: brecha por resolución",
-          "sale de filtrar la enumeración, sin evaluaciones extra · no mejora de forma monótona")
+    ax3 = fig.add_axes([0.075, 0.075, 0.88, 0.235])
+    ax3.plot(range(1, TRIALS + 1), [MR[t] / MT[t] for t in range(TRIALS)],
+             color=COLOR["tpe"], lw=2, zorder=4)
+    ax3.axhline(1, color=TINTA_3, lw=0.8, zorder=2)
+    ax3.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax3.set_axisbelow(True)
+    ax3.tick_params(length=0)
+    ax3.set_xlabel("evaluaciones de mineplan", labelpad=4)
+    ax3.set_ylabel("Random ÷ TPE", labelpad=6)
+    ax3.set_ylim(0, None)
+    ax3.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
+        lambda v, _: f"{v:.0f}×"))
+    panel(ax3, "La ventaja crece con el presupuesto",
+          "cuántas veces menor es la brecha de TPE · 1× sería empate")
     pdf.savefig(fig); plt.close(fig)
 
     # ---------------------------------------------- 6. dispersion y riesgo
@@ -786,7 +766,7 @@ with PdfPages(pdf_path) as pdf:
                "GridSearch con k=" + str(len(POR_H)) + " garantiza el óptimo porque evalúa todo. "
                "La pregunta es cuánto cuesta esa garantía.",
                "Todos los tiempos son medidos, no estimados: salen de las "
-               + f"{len(ESC)*len(REJILLA_PTS[len(POR_H)]) + 2*N*TRIALS:,}".replace(",", ".")
+               + f"{len(ESC)*N_GRID + 2*N*TRIALS:,}".replace(",", ".")
                + " evaluaciones reales de esta tanda.")
 
     s_tpe = st.mean([r[0] for r in con.execute(
@@ -794,53 +774,56 @@ with PdfPages(pdf_path) as pdf:
            AND run_id LIKE ?""", (f"{ARGS.tanda}_%",))])
     s_grid = st.mean([r[0] for r in con.execute(
         "SELECT wall_s FROM evaluaciones WHERE run_id LIKE 'enum_sc%' AND wall_s IS NOT NULL")])
+    t_enum = st.mean([r[0] for r in con.execute(
+        "SELECT t_mineplan FROM corridas WHERE tanda='enum'")])
 
-    #: Para cada resolucion de rejilla: cuantas evaluaciones necesita TPE
-    #: para alcanzar esa misma calidad, y cuanto tiempo ahorra.
+    #: La unica comparacion que no depende de como se arme la rejilla: la
+    #: rejilla COMPLETA contra TPE. Se invierte la pregunta —en vez de "que
+    #: brecha logra cada rejilla", "cuanto tarda TPE en bajar a cada
+    #: brecha"— porque asi el eje es el presupuesto y no una resolucion.
     ax = fig.add_axes([0.05, 0.50, 0.90, 0.34])
     filas = []
-    for k in sorted(GRID):
-        n_pts, por = GRID[k]
-        g = st.mean(por.values())
-        t_grid = n_pts * s_grid
-        alc = next((t + 1 for t in range(TRIALS) if MT[t] <= g), None)
+    for objetivo in (2.0, 1.0, 0.5, 0.3, 0.2):
+        alc = next((t + 1 for t in range(TRIALS) if MT[t] <= objetivo), None)
         if alc is None:
-            filas.append([f"k={k}", f"{n_pts:,}".replace(",", "."), pct(g),
-                          f"{t_grid/60:,.1f} min".replace(".", ","),
-                          f"más de {TRIALS}", "—", "—"])
-        else:
-            t_tpe = alc * s_tpe
-            filas.append([f"k={k}", f"{n_pts:,}".replace(",", "."), pct(g),
-                          f"{t_grid/60:,.1f} min".replace(".", ","), str(alc),
-                          f"{t_tpe/60:,.1f} min".replace(".", ","),
-                          f"{t_grid/t_tpe:,.1f}×".replace(".", ",")])
-    tabla(ax, ["Rejilla", "Puntos", "Brecha que logra", "Tiempo de GridSearch",
-               "Evaluaciones de TPE", "Tiempo de TPE", "TPE es más rápido"],
-          filas, [0.095, 0.10, 0.155, 0.185, 0.175, 0.145, 0.145],
-          "8 · Cuánto tarda cada uno en llegar a la misma calidad",
-          nota="Para cada resolución de rejilla se busca en qué trial la curva media de TPE alcanza esa misma brecha. "
+            continue
+        t_tpe = alc * s_tpe
+        filas.append([f"bajar del {objetivo:.1f} %".replace(".", ","), str(alc),
+                      f"{t_tpe/60:,.1f} min".replace(".", ","),
+                      f"{100*alc/N_GRID:.1f} %".replace(".", ","),
+                      f"{t_enum/t_tpe:,.0f}×".replace(".", ",")])
+    filas.append([f"brecha cero, garantizada", f"{N_GRID:,}".replace(",", "."),
+                  f"{t_enum/60:,.0f} min".replace(".", ","), "100,0 %", "—"])
+    tabla(ax, ["Objetivo de calidad", "Evaluaciones de TPE", "Tiempo de TPE",
+               "Del espacio", "Más rápido que enumerar"],
+          filas, [0.26, 0.195, 0.175, 0.17, 0.20],
+          "8 · Lo que cuesta cada nivel de calidad",
+          nota="Las cuatro primeras filas son TPE: en qué trial su curva media baja de ese umbral. La última es "
+               "GridSearch con la rejilla COMPLETA, que no apunta a un umbral sino que garantiza el óptimo "
+               "evaluando las " + str(N_GRID) + ".\n"
                "A " + f"{s_tpe:.2f}".replace(".", ",") + " s por evaluación en TPE y "
-               + f"{s_grid:.2f}".replace(".", ",") + " s en GridSearch, medidos en esta tanda.\n"
-               "Las dos últimas rejillas llegan a brecha cero, que la MEDIA de TPE no alcanza en "
-               + str(TRIALS) + " evaluaciones; el panel de la derecha mide eso aparte, corrida por corrida.",
+               + f"{s_grid:.2f}".replace(".", ",") + " s en GridSearch, medidos en esta tanda. No se comparan "
+               "rejillas parciales: con k<11 el resultado depende de qué niveles se elijan, no del método.",
           resaltar=(len(filas) - 1,))
 
     ax = fig.add_axes([0.095, 0.085, 0.375, 0.32])
     ax.plot([(t + 1) * s_tpe / 60 for t in range(TRIALS)], MT, color=COLOR["tpe"],
-            lw=2, label="TPE", zorder=4)
-    xs = [GRID[k][0] * s_grid / 60 for k in sorted(GRID)]
-    ys = [st.mean(GRID[k][1].values()) for k in sorted(GRID)]
-    ax.plot(xs, ys, "o-", ms=4.5, lw=1.6, color=COLOR["gridsearch"],
-            label="GridSearch", zorder=3)
-    for k in (1, 4, 7, 9, 11):
-        ax.annotate(f"k={k}", (GRID[k][0] * s_grid / 60, st.mean(GRID[k][1].values())),
-                    textcoords="offset points", xytext=(6, 4), fontsize=7.2, color=TINTA_3)
+            lw=2.2, label="TPE", zorder=4)
+    ax.plot([t_enum / 60], [0], "o", ms=8, color=COLOR["gridsearch"], zorder=5,
+            label=f"GridSearch completo ({N_GRID} puntos)")
+    ax.annotate(f"{t_enum/60:.0f} min\npara brecha cero",
+                (t_enum / 60, 0), textcoords="offset points", xytext=(-14, 16),
+                fontsize=7.5, color=TINTA_3, ha="right")
     ax.set_xscale("log")
     ax.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax.set_axisbelow(True)
     ax.tick_params(length=0)
     ax.set_xlabel("minutos de mineplan (escala logarítmica)", labelpad=4)
     ax.set_ylabel("brecha al óptimo (%)", labelpad=6)
-    ax.set_ylim(0, None)
+    # Ticks enteros fijados a mano: con el limite inferior en -0,3 para que
+    # el punto de GridSearch no quede pegado al borde, matplotlib metia un
+    # tick negativo que el formato de cero decimales imprimia como "0".
+    ax.set_ylim(-0.3, max(MT) * 1.08)
+    ax.set_yticks(range(0, int(max(MT)) + 2))
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
         lambda v, _: (f"{v:.0f}" if v >= 1 else f"{v:.1f}".replace(".", ",")) if v > 0 else ""))
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
@@ -854,8 +837,6 @@ with PdfPages(pdf_path) as pdf:
     #: El otro lado: GridSearch k=11 da el optimo con certeza. TPE no lo
     #: garantiza en una corrida, pero en el mismo tiempo entran muchas.
     ax2 = fig.add_axes([0.60, 0.085, 0.355, 0.32])
-    t_enum = st.mean([r[0] for r in con.execute(
-        "SELECT t_mineplan FROM corridas WHERE tanda='enum'")])
     caben = t_enum / (TRIALS * s_tpe)
     reinicios = list(range(1, int(caben) + 1))
     for e in ESC:
@@ -866,7 +847,7 @@ with PdfPages(pdf_path) as pdf:
     ax2.plot(reinicios, [100 * (1 - (1 - p_med) ** n) for n in reinicios],
              lw=2.4, color=COLOR["tpe"], zorder=5, label="media de los escenarios")
     ax2.axhline(100, color=COLOR["gridsearch"], lw=2, zorder=4,
-                label=f"GridSearch k={len(POR_H)} ({t_enum/60:.0f} min)")
+                label=f"GridSearch completo ({t_enum/60:.0f} min)")
     ax2.set_ylim(0, 108)
     ax2.set_xlim(1, int(caben))
     ax2.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax2.set_axisbelow(True)
@@ -1148,15 +1129,15 @@ with PdfPages(pdf_path) as pdf:
                           pct(st.mean([brecha(k, p, 40) for p in ps])),
                           pct(st.mean(g)), pct(st.stdev(g)), pct(g[0]), pct(g[-1]),
                           f"{sum(1 for x in g if x == 0)}/{len(SEM)}"])
-        for k in (3, 4, 5):
-            filas.append([f"GridSearch k={k} ({GRID[k][0]} pts)", "", "",
-                          pct(GRID[k][1][e]), "0,000 %", pct(GRID[k][1][e]),
-                          pct(GRID[k][1][e]), f"{1 if GRID[k][1][e]==0 else 0}/1"])
+        filas.append([f"GridSearch completo ({N_GRID} pts)", "—", "—",
+                      "0,000 %", "0,000 %", "0,000 %", "0,000 %", "1/1"])
         tabla(ax, ["Método", "Brecha 20", "Brecha 40", f"Brecha {TRIALS}",
                    "Desv. est.", "Mejor", "Peor", "Brecha cero"],
               filas, [0.215, 0.11, 0.11, 0.115, 0.115, 0.11, 0.11, 0.115],
               f"Escenario {e} · brecha al óptimo exacto",
-              nota="GridSearch es determinista: una sola corrida, sin dispersión entre semillas.",
+              nota="GridSearch evalúa las " + str(N_GRID) + " secuencias, así que acierta siempre y no tiene "
+                   "dispersión entre semillas; gasta " + f"{N_GRID/TRIALS:.0f}".replace(".", ",")
+                   + " veces el presupuesto de los otros dos.",
               resaltar=(0,))
 
         ax = fig.add_axes([0.095, 0.085, 0.375, 0.32])
@@ -1167,11 +1148,6 @@ with PdfPages(pdf_path) as pdf:
         ax.plot(range(1, TRIALS + 1), mt, color=COLOR["tpe"], lw=2, label="TPE", zorder=4)
         ax.plot(range(1, TRIALS + 1), mr, color=COLOR["random_search"], lw=2,
                 label="Random Search", zorder=4)
-        for k in range(1, len(POR_H)):
-            if GRID[k][0] <= TRIALS:
-                ax.plot([GRID[k][0]], [GRID[k][1][e]], "o", ms=5,
-                        color=COLOR["gridsearch"], zorder=5)
-        ax.plot([], [], "o", ms=5, color=COLOR["gridsearch"], label="GridSearch")
         ax.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax.set_axisbelow(True)
         ax.tick_params(length=0)
         ax.set_xlabel("evaluaciones de mineplan", labelpad=4)
@@ -1180,7 +1156,7 @@ with PdfPages(pdf_path) as pdf:
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
             lambda v, _: f"{v:.0f}".replace(".", ",")))
         panel(ax, "Convergencia", "promedio de las semillas · eje desde cero")
-        leyenda(fig, ax, 0.012, n=3)
+        leyenda(fig, ax, 0.012, n=2)
 
         ax2 = fig.add_axes([0.60, 0.085, 0.355, 0.32])
         ax2.hist([brecha("random_search", p) for p in ps], bins=18,
@@ -1233,17 +1209,6 @@ with (SALIDA / "corridas.csv").open("w", newline="") as fh:
                            + [f"{brecha(k, p, t):.6f}" for t in CORTES]
                            + [int(brecha(k, p) == 0), f"{TIEMPO[k][p][0]:.3f}",
                               f"{TIEMPO[k][p][1]:.3f}", ids])
-
-with (SALIDA / "gridsearch_por_resolucion.csv").open("w", newline="") as fh:
-    w = csv.writer(fh)
-    w.writerow(["k", "niveles", "puntos"] + [f"brecha_pct_sc{e}" for e in ESC]
-               + ["brecha_pct_media", "halla_optimo_en"])
-    for k in sorted(GRID):
-        n, por = GRID[k]
-        w.writerow([k, ";".join(REJILLA_NIV[k]), n]
-                   + [f"{por[e]:.6f}" for e in ESC]
-                   + [f"{st.mean(por.values()):.6f}",
-                      f"{sum(1 for e in ESC if por[e] == 0)}/{len(ESC)}"])
 
 with (SALIDA / "convergencia.csv").open("w", newline="") as fh:
     w = csv.writer(fh)

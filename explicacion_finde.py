@@ -145,16 +145,6 @@ raw = cp.load_raw_table()
 _pool, VALS, H_BASE = cp.eligible_pool(raw, cp.DEFAULT_H_COLUMN, None)
 POR_H = pool_by_h(_pool, VALS)
 T_PER = len(OPT_IDS[ESC[0]].split(";"))
-GRID = {}
-for k in range(1, len(POR_H) + 1):
-    pts = {";".join(p) for p in grid_points(grid_levels(POR_H, k), VALS, H_BASE, T_PER)}
-    GRID[k] = (len(pts), {e: 100 * (OPT[e] - max(v for i, v in ENUM[e].items() if i in pts))
-                          / OPT[e] for e in ESC})
-
-
-def grid_que_cabe(presupuesto):
-    return max(k for k, (n, _) in GRID.items() if n <= presupuesto)
-
 
 # curva media y modelos de la pagina 10
 MT = [st.mean([100 * (OPT[e] - CURVA[("tpe", e, s)][t]) / OPT[e] for e, s in PARES])
@@ -271,9 +261,15 @@ with PdfPages(pdf_path) as pdf:
              "la fase de enumeración, que evaluó el espacio entero de cada escenario."),
             ("Cómo leerlo",
              "Menos es mejor: una brecha de 0 % significa haber dado con la mejor secuencia que existe. "
-             "GridSearch aparece con una sola columna por fila porque su tamaño no se ajusta a un presupuesto "
-             "cualquiera: una rejilla sólo puede tener 1, 6, 21, 56, 126 puntos, así que con 20 evaluaciones "
-             "gasta 6 y deja 14 sin usar. Eso es una propiedad del método, no un defecto de la implementación."),
+             "GridSearch aparece sólo con la rejilla COMPLETA, que evalúa las " + num(VALIDAS) + ": por eso su "
+             "brecha es cero y acierta el 100 % de las veces, a cambio de gastar "
+             + f"{VALIDAS//TRIALS}" + " veces el presupuesto de los otros dos."),
+            ("Por qué no hay rejillas parciales",
+             "Una rejilla de k<11 niveles no es «GridSearch con presupuesto k»: es GridSearch con UNA elección "
+             "particular de niveles, y el resultado depende de esa elección mucho más que del tamaño. Con k=4, "
+             "que siempre son 56 puntos, la brecha va de 0,027 % a 5,120 % según qué cuatro IDs se tomen: un "
+             "factor 188. Publicar el número de una regla concreta sería presentar como propiedad del método "
+             "algo que es una propiedad de la regla. Con la rejilla completa no hay nada que elegir."),
             ("Cómo leer los bigotes",
              "Las barras verticales son el intervalo de confianza al 95 %. Se calculan remuestreando "
              "ESCENARIOS, no corridas: las " + str(N) + " corridas no son independientes entre sí, porque un "
@@ -377,13 +373,10 @@ with PdfPages(pdf_path) as pdf:
              "que esa rejilla necesita. La anotación marca en qué trial TPE alcanza la brecha que Random logra "
              "recién al final."),
             ("El panel de abajo",
-             "GridSearch por resolución, de k=1 (un punto) a k=11 (las " + num(VALIDAS) + ", el espacio entero). "
-             "Sale GRATIS de la enumeración: toda rejilla de k niveles es un subconjunto del espacio, así que "
-             "las once resoluciones se obtienen filtrando lo ya evaluado, sin una corrida extra."),
-            ("Un detalle que conviene declarar",
-             "La rejilla NO mejora de forma monótona: k=4 (56 puntos) es peor que k=3 (21 puntos). No es un "
-             "error de medición. Los niveles de una rejilla se reparten parejo en capacidad y no tienen por qué "
-             "contener la región donde está el óptimo; una rejilla más fina puede caer peor que una gruesa.")],
+             "La razón entre las dos brechas, trial a trial: cuántas veces menor es la de TPE. Empieza en 1,4× "
+             "con una sola evaluación y termina en 10,4× con " + str(TRIALS) + ". La ventaja no se agota con el "
+             "presupuesto, crece: cuanto más se busca, más se nota la diferencia entre buscar con modelo y "
+             "buscar al azar.")],
            [(f"{IGUALA}", "trials que TPE necesita para igualar"),
             (f"{TRIALS}", "trials que gasta Random para lo mismo"),
             (f"{TRIALS/IGUALA:.0f}×".replace(".", ","), "menos evaluaciones"),
@@ -444,37 +437,43 @@ with PdfPages(pdf_path) as pdf:
            "mucho al sobrecosto por evaluación.")
 
     # --------------------------------------------------------------- 8
-    k9 = 9
-    t_g9 = GRID[k9][0] * S_EVAL["gridsearch"]
-    alc9 = next((t + 1 for t in range(TRIALS) if MT[t] <= st.mean(GRID[k9][1].values())), None)
     caben = T_ENUM / (TRIALS * S_EVAL["tpe"])
     p_esc = {e: sum(1 for s in SEM if PUESTO[("tpe", e, s)][-1] == 1) / len(SEM) for e in ESC}
     p5 = {e: 1 - (1 - p) ** 5 for e, p in p_esc.items()}
+    umbral = 0.5
+    alc = next((t + 1 for t in range(TRIALS) if MT[t] <= umbral), None)
     pagina(pdf, 8, "TPE contra GridSearch: el costo de la certeza",
-           "GridSearch con k=11 SIEMPRE encuentra el óptimo, porque evalúa las " + num(VALIDAS) +
-           ". No hay nada que discutirle a esa garantía. La pregunta de esta hoja es qué cuesta.",
+           "GridSearch con la rejilla completa SIEMPRE encuentra el óptimo, porque evalúa las "
+           + num(VALIDAS) + ". No hay nada que discutirle a esa garantía. La pregunta de esta "
+           "hoja es qué cuesta.",
            [("La tabla",
-             "Para cada resolución de rejilla se busca en qué trial la curva media de TPE alcanza esa misma "
-             "calidad, y se comparan los dos tiempos. La última columna es cuántas veces más rápido es TPE "
-             "en llegar al mismo resultado."),
-            ("Por qué la ventaja crece",
-             "Con rejilla gruesa casi empatan, porque poca calidad es barata para cualquiera. Cuanto más fina "
-             "la rejilla, más puntos necesita — y el crecimiento es combinatorio: 56, 126, 252, 462, 792… — "
-             "mientras TPE necesita apenas unas evaluaciones más. Ahí se abre la diferencia."),
+             "Para cada umbral de calidad, en qué trial la curva media de TPE lo cruza y cuántos minutos son. "
+             "La última fila es la rejilla completa, que no apunta a un umbral sino que garantiza el óptimo "
+             "evaluando el espacio entero. La última columna compara los dos tiempos."),
+            ("Por qué sólo aparece la rejilla completa",
+             "Las resoluciones intermedias no son comparables. Una rejilla de k<11 niveles no es «GridSearch "
+             "con presupuesto k»: es GridSearch con UNA elección de niveles, y el resultado depende de esa "
+             "elección más que del tamaño. Con k=4, que siempre son 56 puntos, la brecha va de 0,027 % a "
+             "5,120 % según qué cuatro IDs se tomen — un factor 188. Publicar el número de una regla concreta "
+             "sería presentar como propiedad del método algo que es propiedad de la regla. Con las "
+             + num(VALIDAS) + " no hay nada que elegir, y por eso es la única comparación limpia."),
             ("El panel de la derecha: la garantía, medida bien",
-             "Las dos últimas rejillas llegan a brecha cero y la MEDIA de TPE no, así que compararlas por la "
-             "media sería tramposo. La comparación honesta es otra: en el tiempo de UNA enumeración caben "
-             f"{int(caben)} corridas de TPE con semillas distintas. Con la tasa de acierto medida en cada "
-             "escenario, se calcula la probabilidad de que al menos una de ellas dé con el óptimo.")],
-           [(f"{t_g9/60:.0f} min", f"GridSearch k={k9} ({GRID[k9][0]} puntos)"),
-            (f"{alc9*S_EVAL['tpe']/60:.1f} min".replace(".", ","), f"TPE para igualarlo ({alc9} eval.)"),
-            (f"{t_g9/(alc9*S_EVAL['tpe']):.0f}×", "más rápido"),
+             "La rejilla completa llega a brecha cero y la MEDIA de TPE no, así que compararlas por la media "
+             "sería tramposo. La comparación honesta es otra: en el tiempo de UNA enumeración caben "
+             + f"{int(caben)}" + " corridas de TPE con semillas distintas. Con la tasa de acierto medida en "
+             "cada escenario se calcula la probabilidad de que al menos una dé con el óptimo.")],
+           [(f"{T_ENUM/60:.0f} min", f"enumerar las {num(VALIDAS)}"),
+            (f"{alc*S_EVAL['tpe']/60:.1f} min".replace(".", ","),
+             f"TPE para bajar del {umbral:.1f} %".replace(".", ",")),
+            (f"{T_ENUM/(alc*S_EVAL['tpe']):.0f}×", "más rápido"),
             (f"{int(caben)}", "corridas de TPE por enumeración")],
-           f"La ventaja crece con la calidad exigida: hasta {t_g9/(alc9*S_EVAL['tpe']):.0f} veces más rápido "
-           f"para igualar la rejilla de {GRID[k9][0]} puntos. Y la garantía se compra más barato reiniciando: "
-           f"con 5 corridas de TPE la probabilidad de acertar exacto va de "
-           f"{100*min(p5.values()):.0f} % a {100*max(p5.values()):.0f} % según el escenario, en una octava "
-           "parte del tiempo.")
+           f"La garantía de la enumeración cuesta {T_ENUM/60:.0f} minutos. TPE baja del {umbral:.1f} %".replace(".", ",")
+           + f" en {alc*S_EVAL['tpe']/60:.1f}".replace(".", ",") + " minutos — "
+           f"{T_ENUM/(alc*S_EVAL['tpe']):.0f} veces más rápido —, y la certeza se compra más barato reiniciando: "
+           f"con 5 corridas la probabilidad de acertar exacto va de {100*min(p5.values()):.0f} % a "
+           f"{100*max(p5.values()):.0f} % según el escenario, en una octava parte del tiempo."
+
+           )
 
     # --------------------------------------------------------------- 9
     pagina(pdf, 9, "En qué puesto de las " + num(VALIDAS) + " termina cada corrida",
@@ -549,7 +548,7 @@ with PdfPages(pdf_path) as pdf:
                f"El detalle de las {len(SEM)} semillas sobre este escenario.",
                [("Qué muestra",
                  "La tabla da la brecha de cada método a 20, 40 y 60 evaluaciones más su dispersión, y agrega "
-                 "tres resoluciones de GridSearch como referencia. El gráfico de la izquierda es la "
+                 "la rejilla completa como referencia. El gráfico de la izquierda es la "
                  "convergencia promediada sobre las semillas; el de la derecha, cómo se repartieron las "
                  + str(len(SEM)) + " semillas."),
                 ("Qué tan difícil es este escenario",
