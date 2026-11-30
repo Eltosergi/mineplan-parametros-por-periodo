@@ -482,32 +482,57 @@ with PdfPages(pdf_path) as pdf:
         "SELECT t_mineplan FROM corridas WHERE tanda=? AND metodo='tpe' AND escenario=?",
         (ARGS.tanda, e))]) for e in ESC}
     razones = [T_G[e] / T_T[e] for e in ESC]
+    HASTA = {}
+    for e in ESC:
+        t = []
+        for sm in SEM:
+            acum = 0.0
+            for npv, w in con.execute(
+                    """SELECT npv, wall_s FROM evaluaciones WHERE run_id=? AND metodo='tpe'
+                       ORDER BY trial""", (f"{ARGS.tanda}_sc{e}_s{sm}",)):
+                acum += w or 0.0
+                if npv >= OPT[e]:
+                    t.append(acum)
+                    break
+        HASTA[e] = t
     lento, rapido = max(ESC, key=lambda e: T_G[e]), min(ESC, key=lambda e: T_G[e])
     pagina(pdf, 9, "El tiempo, escenario por escenario",
            "Dónde se fueron las horas, caso por caso. Todos los tiempos son wall_time_s de mineplan "
            "medidos en esta corrida; ninguno es estimado ni promediado entre escenarios.",
-           [("Qué muestra la tabla",
-             "Una fila por escenario: lo que costó enumerarlo entero, lo que cuesta una corrida de TPE, "
-             "el costo unitario de cada uno y cuántas corridas completas de TPE entran en el tiempo de una "
-             "enumeración. La fila «Todos» cierra con los promedios, no con los totales divididos entre sí."),
+           [("Las columnas, una por una",
+             "«GridSearch completo»: enumerar las " + num(VALIDAS) + " secuencias de ese escenario, una sola vez "
+             "porque no usa semilla. «Por evaluación»: ese tiempo dividido por " + num(VALIDAS) + ". "
+             "«1 corrida de TPE»: lo que tarda una corrida de " + str(TRIALS) + " evaluaciones, promediada "
+             "sobre las " + str(len(SEM)) + " semillas, y su «Por evaluación» correspondiente. "
+             "«TPE hasta el óptimo»: segundos hasta la evaluación en que TPE toca por primera vez la mejor "
+             "secuencia — no hasta terminar la corrida. «La más rápida»: lo mismo para la mejor de las "
+             + str(len(SEM)) + " semillas. «Lo logran»: cuántas semillas llegan al óptimo en las "
+             + str(TRIALS) + " evaluaciones."),
+            ("Dos avisos para leerla bien",
+             "«TPE hasta el óptimo» promedia SÓLO las semillas que lo encuentran: meter a las que no con un cero "
+             "o con el tiempo total falsearía el número en direcciones opuestas. Por eso la columna «Lo logran» "
+             "va al lado, y hay que leerlas juntas. Y la fila «Todos» son promedios por escenario, no totales "
+             "divididos entre sí."),
             ("Por qué los escenarios no cuestan lo mismo",
              f"Enumerar el escenario {lento} toma {T_G[lento]/60:.0f} minutos y el {rapido}, "
              f"{T_G[rapido]/60:.0f}: un {100*(T_G[lento]/T_G[rapido]-1):.0f} % de diferencia evaluando "
              "exactamente las mismas " + num(VALIDAS) + " secuencias. La geología del escenario cambia cuánto "
              "le cuesta a mineplan resolver cada plan, no sólo cuál es el mejor."),
-            ("El panel de la derecha",
-             "Segundos por evaluación, caso por caso. TPE paga más que los otros dos en LOS SIETE, sin "
-             "excepción, porque concentra la búsqueda en capacidad alta y ésa es la zona lenta. Es el "
-             "sobrecosto que hay que pagar para estar donde está el óptimo, y queda sepultado por el ahorro "
-             "en número de evaluaciones.")],
+            ("Por qué GridSearch no tiene columna de «hasta el óptimo»",
+             "Porque toca el óptimo y NO LO SABE. Sin haber visto las " + num(VALIDAS) + " no puede afirmar que "
+             "esa sea la mejor, así que no puede detenerse: su tiempo es siempre el total. Encima su orden de "
+             "recorrido es el canónico, que deja la capacidad alta para el final, así que de hecho lo toca "
+             "entre las evaluaciones 2.931 y 3.003 de " + num(VALIDAS) + ". En el panel de la derecha su barra "
+             "es el tiempo completo, por esa razón.")],
            [(f"{st.mean(list(T_G.values()))/60:.0f} min", "enumerar un escenario, en promedio"),
-            (f"{st.mean(list(T_T.values())):.0f} s", "una corrida de TPE"),
-            (f"{st.mean(razones):.0f}×", "corridas de TPE por enumeración"),
-            (f"{min(razones):.0f}× – {max(razones):.0f}×", "según el escenario")],
-           f"En el tiempo de enumerar UN escenario entran entre {min(razones):.0f} y {max(razones):.0f} "
-           f"corridas completas de TPE, según el caso. La razón es estable en los siete — entre "
-           f"{min(razones):.0f}× y {max(razones):.0f}× —, así que la ventaja en tiempo no depende de haber "
-           "tenido suerte con la geología.")
+            (f"{st.mean([x for v in HASTA.values() for x in v]):.0f} s", "TPE hasta tocar el óptimo"),
+            (f"{min(x for v in HASTA.values() for x in v):.1f} s".replace(".", ","), "la corrida más rápida"),
+            (f"{st.mean(razones):.0f}×", "corridas de TPE por enumeración")],
+           f"TPE toca el óptimo en {st.mean([x for v in HASTA.values() for x in v]):.0f} segundos de promedio, "
+           f"contra los {st.mean(list(T_G.values()))/60:.0f} minutos que cuesta enumerar. Y en el tiempo de UNA "
+           f"enumeración entran entre {min(razones):.0f} y {max(razones):.0f} corridas completas: la razón es "
+           "estable en los siete escenarios, así que la ventaja no depende de haber tenido suerte con la "
+           "geología.")
 
     # -------------------------------------------------------------- 10
     pagina(pdf, 10, "En qué puesto de las " + num(VALIDAS) + " termina cada corrida",

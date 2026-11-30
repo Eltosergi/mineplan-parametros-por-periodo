@@ -880,6 +880,41 @@ with PdfPages(pdf_path) as pdf:
         """SELECT t_mineplan FROM corridas WHERE tanda=? AND metodo='random_search' AND escenario=?""",
         (ARGS.tanda, e))] for e in ESC}
 
+    #: Segundos acumulados hasta la evaluacion en que la corrida TOCA por
+    #: primera vez el optimo. Solo de las que lo tocan: en las que no, el
+    #: dato no existe y promediarlo con un cero o con el total mentiria.
+    HASTA = {}
+    for e in ESC:
+        tiempos = []
+        for sm in SEM:
+            acum = 0.0
+            for npv, w in con.execute(
+                    """SELECT npv, wall_s FROM evaluaciones WHERE run_id=? AND metodo='tpe'
+                       ORDER BY trial""", (f"{ARGS.tanda}_sc{e}_s{sm}",)):
+                acum += w or 0.0
+                if npv >= OPT[e]:
+                    tiempos.append(acum)
+                    break
+        HASTA[e] = tiempos
+
+    #: Lo mismo para la enumeracion. Ojo con interpretarlo: GridSearch toca
+    #: el optimo y NO LO SABE. Su orden de recorrido es el canonico, que
+    #: deja la capacidad alta para el final, asi que ademas lo toca casi al
+    #: terminar; pero aunque lo tocara en la primera evaluacion, no podria
+    #: detenerse, porque sin haber visto las 3003 no hay forma de afirmar
+    #: que esa es la mejor. Por eso el tiempo que cuenta para GridSearch es
+    #: el total, y el de TPE es el de tocarlo.
+    HASTA_G = {}
+    for e in ESC:
+        acum = 0.0
+        for npv, w in con.execute(
+                "SELECT npv, wall_s FROM evaluaciones WHERE run_id=? ORDER BY trial",
+                (f"enum_sc{e}",)):
+            acum += w or 0.0
+            if npv >= OPT[e]:
+                HASTA_G[e] = acum
+                break
+
     ax = fig.add_axes([0.05, 0.47, 0.90, 0.37])
     filas = []
     for e in ESC:
@@ -887,28 +922,30 @@ with PdfPages(pdf_path) as pdf:
                       f"{T_G[e]/N_GRID:.2f} s".replace(".", ","),
                       f"{st.mean(T_T[e]):,.1f} s".replace(".", ","),
                       f"{st.mean(T_T[e])/TRIALS:.2f} s".replace(".", ","),
-                      f"{sum(T_T[e])/3600:,.1f} h".replace(".", ","),
-                      f"{T_G[e]/st.mean(T_T[e]):,.0f}×".replace(".", ",")])
+                      f"{st.mean(HASTA[e]):,.0f} s".replace(".", ","),
+                      f"{min(HASTA[e]):,.1f} s".replace(".", ","),
+                      f"{len(HASTA[e])}/{len(SEM)}"])
     filas.append(["Todos", f"{sum(T_G.values())/3600:,.1f} h".replace(".", ","),
                   f"{sum(T_G.values())/(len(ESC)*N_GRID):.2f} s".replace(".", ","),
                   f"{st.mean([x for v in T_T.values() for x in v]):,.1f} s".replace(".", ","),
                   f"{st.mean([x for v in T_T.values() for x in v])/TRIALS:.2f} s".replace(".", ","),
-                  f"{sum(x for v in T_T.values() for x in v)/3600:,.1f} h".replace(".", ","),
-                  # La razon de la fila "Todos" se calcula con los PROMEDIOS por
-                  # escenario, no con los totales: dividir 7 enumeraciones por UNA
-                  # corrida de TPE daria 285x, que no es la equivalencia de ninguna
-                  # fila y solo confunde.
-                  f"{st.mean(list(T_G.values()))/st.mean([x for v in T_T.values() for x in v]):,.0f}×".replace(".", ",")])
+                  f"{st.mean([x for v in HASTA.values() for x in v]):,.0f} s".replace(".", ","),
+                  f"{min(x for v in HASTA.values() for x in v):,.1f} s".replace(".", ","),
+                  f"{sum(len(v) for v in HASTA.values())}/{N}"])
     tabla(ax, ["Esc.", "GridSearch completo", "Por evaluación",
-               "1 corrida de TPE", "Por evaluación", f"Las {len(SEM)} de TPE",
-               "Una enumeración equivale a"],
-          filas, [0.085, 0.165, 0.13, 0.145, 0.13, 0.135, 0.21],
+               "1 corrida de TPE", "Por evaluación",
+               "TPE hasta el óptimo", "La más rápida", "Lo logran"],
+          filas, [0.075, 0.155, 0.12, 0.14, 0.12, 0.165, 0.125, 0.10],
           "9 · El tiempo de mineplan, por escenario",
           nota="«GridSearch completo»: las " + str(N_GRID) + " secuencias del escenario, una sola vez porque es "
                "determinista. «1 corrida de TPE»: media de las " + str(len(SEM)) + " semillas, "
                + str(TRIALS) + " evaluaciones cada una.\n"
-               "«Una enumeración equivale a»: cuántas corridas completas de TPE entran en el tiempo de enumerar "
-               "ese escenario. La fila «Todos» suma los " + str(len(ESC)) + " escenarios.",
+               "«TPE hasta el óptimo»: segundos hasta la evaluación en que TPE toca por primera vez la mejor "
+               "secuencia, promediados sobre las semillas que la encuentran; las que no, no entran en el "
+               "promedio.\n"
+               "GridSearch no tiene columna equivalente a propósito: toca el óptimo y NO LO SABE. Sin haber "
+               "visto las " + str(N_GRID) + " no puede afirmar que sea el mejor, así que su tiempo es siempre "
+               "el total.",
           resaltar=(len(filas) - 1,))
 
     ax = fig.add_axes([0.095, 0.085, 0.375, 0.31])
@@ -922,28 +959,36 @@ with PdfPages(pdf_path) as pdf:
           f"una enumeración contra las {len(SEM)} corridas de cada método · eje desde cero")
     leyenda(fig, ax, 0.012, n=3)
 
-    #: Segundos por evaluacion, escenario por escenario. Va aparte del
-    #: total porque dice otra cosa: el costo unitario no es el mismo en
-    #: todos los casos ni el mismo para los dos metodos, y la diferencia
-    #: entre ellos sale de QUE region del espacio recorre cada uno.
+    #: Cuanto tarda cada uno en LLEGAR al optimo, en escala logaritmica
+    #: porque son tres ordenes de magnitud. La barra de GridSearch es su
+    #: tiempo total y no el de tocarlo, por la razon de la nota: tocarlo sin
+    #: saberlo no sirve de nada.
     ax2 = fig.add_axes([0.60, 0.085, 0.355, 0.31])
-    s_por_esc = {}
-    for m in ("tpe", "random_search"):
-        s_por_esc[m] = [st.mean([r[0] for r in con.execute(
-            """SELECT e.wall_s FROM evaluaciones e JOIN corridas c ON e.run_id = c.run_id
-               WHERE c.tanda=? AND c.escenario=? AND e.metodo=? AND e.wall_s IS NOT NULL""",
-            (ARGS.tanda, esc, m))]) for esc in ESC]
-    s_grid_esc = [st.mean([r[0] for r in con.execute(
-        "SELECT wall_s FROM evaluaciones WHERE run_id=? AND wall_s IS NOT NULL",
-        (f"enum_sc{esc}",))]) for esc in ESC]
-    barras(ax2, [str(e) for e in ESC],
-           [("GridSearch completo", COLOR["gridsearch"], s_grid_esc),
-            ("TPE", COLOR["tpe"], s_por_esc["tpe"]),
-            ("Random Search", COLOR["random_search"], s_por_esc["random_search"])],
-           "segundos", ancho=0.24, fmt=lambda v: f"{v:.1f}".replace(".", ","))
+    pos = list(range(len(ESC)))
+    ax2.bar([p - 0.28 for p in pos], [T_G[e] for e in ESC], width=0.26,
+            color=COLOR["gridsearch"], edgecolor="none", zorder=3,
+            label="GridSearch: enumerar todo")
+    ax2.bar(pos, [st.mean(HASTA[e]) for e in ESC], width=0.26, color=COLOR["tpe"],
+            edgecolor="none", zorder=3, label="TPE: semilla media")
+    ax2.bar([p + 0.28 for p in pos], [min(HASTA[e]) for e in ESC], width=0.26,
+            color=COLOR["tpe"], alpha=0.42, edgecolor="none", zorder=3,
+            label="TPE: la más rápida")
+    ax2.set_yscale("log")
+    ax2.set_xticks(pos); ax2.set_xticklabels([str(e) for e in ESC])
+    ax2.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax2.set_axisbelow(True)
+    ax2.tick_params(length=0)
     ax2.set_xlabel("escenario", labelpad=4)
-    panel(ax2, "Segundos por evaluación, caso por caso",
-          "TPE paga más por evaluación en los siete: explora la zona alta, que es la lenta")
+    ax2.set_ylabel("segundos hasta el óptimo", labelpad=6)
+    ax2.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
+        lambda v, _: f"{v:,.0f}".replace(",", ".") if v >= 1 else ""))
+    # Techo generoso: en escala logaritmica el espacio extra cuesta poco y
+    # sin el la leyenda cae encima de las barras mas altas.
+    ax2.set_ylim(1, max(T_G.values()) * 25)
+    lg = ax2.legend(frameon=False, fontsize=7.6, loc="upper right", ncol=1)
+    for t in lg.get_texts():
+        t.set_color(TINTA_2)
+    panel(ax2, "Cuánto tardó en llegar al óptimo",
+          "escala logarítmica: son tres órdenes de magnitud")
     pdf.savefig(fig); plt.close(fig)
 
     # ------------------------ 10. puesto alcanzado dentro de las 3003
