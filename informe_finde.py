@@ -992,8 +992,8 @@ with PdfPages(pdf_path) as pdf:
     encabezado(fig, "¿Cuántas evaluaciones harían falta para acertar siempre?",
                "Regresión de las corridas que llegaron a la mejor configuración (y) contra "
                "las evaluaciones gastadas (x), sobre los " + str(TRIALS) + " trials medidos.",
-               "La recta y el modelo saturante ajustan parecido dentro del rango medido y dicen "
-               "cosas opuestas fuera de él; la página existe para mostrar esa diferencia.")
+               "Los dos modelos ajustan parecido dentro del rango medido y dicen cosas opuestas "
+               "fuera de él. El techo del 100 % no es supuesto: es una cota dura.")
 
     #: Trial en que cada corrida toco por primera vez el optimo exacto
     #: (None si no lo toco en los TRIALS medidos).
@@ -1011,13 +1011,41 @@ with PdfPages(pdf_path) as pdf:
     lin = linregress(X, Y)
     y_lin = lin.intercept + lin.slope * X
 
-    #: Modelo saturante y = N·c·(1 − e^(−λx)): el mismo numero de corridas
-    #: no puede crecer sin techo, y la recta no lo sabe.
-    def saturante(x, c, lam):
-        return N * c * (1 - np.exp(-lam * x))
+    #: Modelo de RIESGO CONSTANTE, con el techo forzado en las N corridas:
+    #:
+    #:     y = N − (N − y₀)·e^(−λ(x − x₀))
+    #:
+    #: El techo no es una eleccion de ajuste, es una cota dura. --trials
+    #: cuenta secuencias DISTINTAS (optimizer_tpe.py usa CachedEvaluator y
+    #: no evalua dos veces la misma), asi que en x = 3003 una corrida ya
+    #: recorrio el espacio entero y tiene el optimo con certeza. Cualquier
+    #: modelo que se estanque por debajo del 100 % es falso por
+    #: construccion, y ese es el motivo para no dejar el techo libre: un
+    #: y = N·c·(1−e^(−λx)) con c libre ajusta algo mejor dentro del rango
+    #: medido (R² 0,976) y predice que TPE NUNCA converge, lo que
+    #: contradice la cota.
+    #:
+    #: Se ajusta solo con los trials >= X0_RIESGO: antes la tasa todavia
+    #: esta cayendo (2,21 % por trial en el primer tramo, 1,82 % en el
+    #: segundo) porque el diseno inicial cubre lo facil. De ahi en adelante
+    #: se estabiliza entre 0,89 % y 1,62 % por trial, y esa es la parte que
+    #: sirve para extrapolar.
+    X0_RIESGO = 21
 
-    par, _ = optimize.curve_fit(saturante, X, Y, p0=[0.8, 0.02], maxfev=20000)
-    y_sat = saturante(X, *par)
+    def riesgo(x, lam, y0=None, x0=X0_RIESGO):
+        y0 = Y[X0_RIESGO - 1] if y0 is None else y0
+        return N - (N - y0) * np.exp(-lam * (x - x0))
+
+    estable = X >= X0_RIESGO
+    (LAM,), _ = optimize.curve_fit(lambda x, l: riesgo(x, l), X[estable], Y[estable],
+                                   p0=[0.01], maxfev=20000)
+    y_sat = riesgo(X, LAM)
+
+    def evals_para(objetivo):
+        """Evaluaciones que el modelo de riesgo pide para que una fraccion
+        `objetivo` de las corridas haya dado con el optimo."""
+        y0 = Y[X0_RIESGO - 1]
+        return X0_RIESGO - np.log((1 - objetivo) * N / (N - y0)) / LAM
 
     def r2(y, ajuste):
         return 1 - ((y - ajuste) ** 2).sum() / ((y - y.mean()) ** 2).sum()
@@ -1040,17 +1068,25 @@ with PdfPages(pdf_path) as pdf:
          fmt_ic(lin.intercept - 1.96 * lin.intercept_stderr,
                 lin.intercept + 1.96 * lin.intercept_stderr, 3, suf=""), "", "", "", "", ""],
     ]
-    tabla(ax, ["Regresión lineal  y = a + b·x", "Estimación", "IC 95 %", "R²",
+    filas.append(["Riesgo constante · λ",
+                  f"{LAM:.5f}".replace(".", ",") + " por evaluación", "",
+                  f"{r2(Y[estable], y_sat[estable]):.4f}".replace(".", ","), "",
+                  f"{100*riesgo(80.0, LAM)/N:.1f} %".replace(".", ","),
+                  f"{100*riesgo(100.0, LAM)/N:.1f} %".replace(".", ","),
+                  f"{100*riesgo(150.0, LAM)/N:.1f} %".replace(".", ",")])
+    tabla(ax, ["Modelo y parámetro", "Estimación", "IC 95 %", "R²",
                "Durbin-Watson", "x=80", "x=100", "x=150"],
           filas, [0.225, 0.235, 0.17, 0.085, 0.115, 0.055, 0.06, 0.055],
           "10 · La recta, y por qué no se puede extrapolar",
-          nota="Las tres últimas columnas son la PREDICCIÓN de la recta, en % de las " + str(N) + " corridas: "
-               "a x=150 da " + f"{100*(lin.intercept+lin.slope*150)/N:.1f}".replace(".", ",")
-               + " %, más corridas de las que existen.\n"
-               "«Durbin-Watson» mide autocorrelación de los residuos: 2 es lo esperado si la recta describe "
-               "bien la forma, y acá da " + f"{dw:.3f}".replace(".", ",") + ".\n"
-               "El residuo en x=1 es " + f"{res[0]:.1f}".replace(".", ",")
-               + " corridas. El R² alto no salva eso: la curva es creciente, pero CÓNCAVA.",
+          nota="Las tres últimas columnas son la PREDICCIÓN de cada modelo, en % de las " + str(N) + " corridas.\n"
+               "La recta da a x=150 un " + f"{100*(lin.intercept+lin.slope*150)/N:.1f}".replace(".", ",")
+               + " %: más corridas de las que existen. Su Durbin-Watson es "
+               + f"{dw:.3f}".replace(".", ",") + " donde 2 sería lo esperado, y su residuo en x=1 es de "
+               + f"{res[0]:.1f}".replace(".", ",") + " corridas.\n"
+               "El R² alto no lo salva: la curva es creciente pero CÓNCAVA. El modelo de riesgo se ajusta "
+               "sólo con los trials ≥ " + str(X0_RIESGO) + ", donde la tasa ya se estabilizó.\n"
+               "Su techo del 100 % no se eligió para que ajustara: «--trials» cuenta secuencias DISTINTAS, "
+               "así que en x=3003 ya se recorrió el espacio entero.",
           resaltar=(0,))
 
     ax = fig.add_axes([0.095, 0.10, 0.375, 0.39])
@@ -1059,8 +1095,8 @@ with PdfPages(pdf_path) as pdf:
     ax.text(158, 101.5, f"las {N} corridas", fontsize=7.5, color=TINTA_3, ha="right")
     ax.plot(XE, 100 * (lin.intercept + lin.slope * XE) / N, color=COLOR["random_search"],
             lw=1.8, ls=(0, (5, 2)), label="recta ajustada", zorder=4)
-    ax.plot(XE, 100 * saturante(XE, *par) / N, color=COLOR["gridsearch"], lw=1.8,
-            ls=(0, (5, 2)), label="modelo saturante", zorder=4)
+    ax.plot(XE, 100 * riesgo(XE, LAM) / N, color=COLOR["gridsearch"], lw=1.8,
+            ls=(0, (5, 2)), label="riesgo constante", zorder=4)
     ax.plot(X, 100 * Y / N, color=COLOR["tpe"], lw=2.4, label="observado", zorder=5)
     ax.axvline(TRIALS, color=TINTA_3, lw=0.7, zorder=2)
     ax.text(TRIALS + 3, 8, "fin de lo medido", fontsize=7.5, color=TINTA_3, rotation=90)
@@ -1073,13 +1109,16 @@ with PdfPages(pdf_path) as pdf:
     for t in lg.get_texts():
         t.set_color(TINTA_2)
     panel(ax, "Las dos extrapolaciones",
-          f"la recta cruza el 100 % en x≈{cruce:.0f}; el saturante se estanca en "
-          f"{100*par[0]:.0f} %")
+          f"la recta cruza el 100 % en x≈{cruce:.0f} y sigue subiendo; "
+          f"el de riesgo llega al 99 % en x≈{evals_para(0.99):.0f}")
 
     ax2 = fig.add_axes([0.60, 0.10, 0.355, 0.39])
     ax2.axhline(0, color=TINTA_3, lw=0.8, zorder=2)
     ax2.plot(X, res, color=COLOR["random_search"], lw=1.8, label="recta", zorder=4)
-    ax2.plot(X, Y - y_sat, color=COLOR["gridsearch"], lw=1.8, label="saturante", zorder=4)
+    # Solo desde X0_RIESGO: antes de ahi el modelo no se ajusto, y dibujar
+    # su residuo seria reprocharle una zona que no pretende describir.
+    ax2.plot(X[estable], (Y - y_sat)[estable], color=COLOR["gridsearch"], lw=1.8,
+             label=f"riesgo constante (x ≥ {X0_RIESGO})", zorder=4)
     ax2.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax2.set_axisbelow(True)
     ax2.tick_params(length=0)
     ax2.set_xlabel("evaluaciones de mineplan", labelpad=4)
@@ -1241,7 +1280,7 @@ with (SALIDA / "puestos_por_corrida.csv").open("w", newline="") as fh:
 with (SALIDA / "regresion_aciertos.csv").open("w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["evaluaciones", "corridas_en_optimo", "pct_observado",
-                "ajuste_lineal", "residuo_lineal", "ajuste_saturante", "residuo_saturante"])
+                "ajuste_lineal", "residuo_lineal", "ajuste_riesgo", "residuo_riesgo"])
     for i, t in enumerate(X):
         w.writerow([int(t), int(Y[i]), f"{100*Y[i]/N:.4f}", f"{y_lin[i]:.4f}",
                     f"{Y[i]-y_lin[i]:.4f}", f"{y_sat[i]:.4f}", f"{Y[i]-y_sat[i]:.4f}"])
@@ -1258,13 +1297,19 @@ with (SALIDA / "regresion_coeficientes.csv").open("w", newline="") as fh:
     w.writerow(["lineal", "durbin_watson", f"{dw:.6f}", "", "", ""])
     w.writerow(["lineal", "p_valor", f"{lin.pvalue:.6e}", "", "", ""])
     w.writerow(["lineal", "cruza_100pct_en_x", f"{cruce:.4f}", "", "", ""])
-    w.writerow(["saturante", "techo_c", f"{par[0]:.6f}", "", "", ""])
-    w.writerow(["saturante", "lambda", f"{par[1]:.6f}", "", "", ""])
-    w.writerow(["saturante", "r2", f"{r2(Y, y_sat):.6f}", "", "", ""])
-    for t in (80, 100, 120, 150):
-        w.writerow(["lineal", f"prediccion_x{t}_pct", f"{100*(lin.intercept+lin.slope*t)/N:.4f}", "", "", ""])
-        w.writerow(["saturante", f"prediccion_x{t}_pct",
-                    f"{100*saturante(np.array([float(t)]), *par)[0]/N:.4f}", "", "", ""])
+    w.writerow(["riesgo_constante", "lambda", f"{LAM:.6f}", "", "", ""])
+    w.writerow(["riesgo_constante", "r2_tramo_estable", f"{r2(Y[estable], y_sat[estable]):.6f}",
+                "", "", ""])
+    w.writerow(["riesgo_constante", "x0_ajuste", str(X0_RIESGO), "", "", ""])
+    w.writerow(["riesgo_constante", "techo", str(N), "", "", ""])
+    for t in (80, 100, 120, 150, 200, 300):
+        w.writerow(["lineal", f"prediccion_x{t}_pct",
+                    f"{100*(lin.intercept+lin.slope*t)/N:.4f}", "", "", ""])
+        w.writerow(["riesgo_constante", f"prediccion_x{t}_pct",
+                    f"{100*riesgo(float(t), LAM)/N:.4f}", "", "", ""])
+    for obj in (0.90, 0.95, 0.99):
+        w.writerow(["riesgo_constante", f"evals_para_{int(100*obj)}pct",
+                    f"{evals_para(obj):.2f}", "", "", ""])
 
 with (SALIDA / "wilcoxon.csv").open("w", newline="") as fh:
     w = csv.writer(fh)
