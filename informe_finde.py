@@ -31,10 +31,12 @@ from pathlib import Path
 
 import matplotlib
 import matplotlib.ticker
+import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
-from scipy.stats import wilcoxon
+from scipy import optimize
+from scipy.stats import linregress, wilcoxon
 
 RAIZ = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ))
@@ -985,7 +987,111 @@ with PdfPages(pdf_path) as pdf:
           "cada grupo suma 100 % · eje desde cero")
     pdf.savefig(fig); plt.close(fig)
 
-    # ----------------------------------------- 10. una pagina por escenario
+    # ------------------- 10. regresion: evaluaciones contra aciertos
+    fig = plt.figure(figsize=APAISADO)
+    encabezado(fig, "¿Cuántas evaluaciones harían falta para acertar siempre?",
+               "Regresión de las corridas que llegaron a la mejor configuración (y) contra "
+               "las evaluaciones gastadas (x), sobre los " + str(TRIALS) + " trials medidos.",
+               "La recta y el modelo saturante ajustan parecido dentro del rango medido y dicen "
+               "cosas opuestas fuera de él; la página existe para mostrar esa diferencia.")
+
+    #: Trial en que cada corrida toco por primera vez el optimo exacto
+    #: (None si no lo toco en los TRIALS medidos).
+    PRIMERO = []
+    for p in PARES:
+        e = p[0]
+        v = [r[0] for r in con.execute(
+            """SELECT npv FROM evaluaciones WHERE run_id=? AND metodo='tpe' ORDER BY trial""",
+            (f"{ARGS.tanda}_sc{p[0]}_s{p[1]}",))]
+        PRIMERO.append(next((i for i, x in enumerate(v, 1) if x >= OPT[e]), None))
+
+    X = np.arange(1, TRIALS + 1, dtype=float)
+    Y = np.array([sum(1 for h in PRIMERO if h and h <= t) for t in X])
+
+    lin = linregress(X, Y)
+    y_lin = lin.intercept + lin.slope * X
+
+    #: Modelo saturante y = N·c·(1 − e^(−λx)): el mismo numero de corridas
+    #: no puede crecer sin techo, y la recta no lo sabe.
+    def saturante(x, c, lam):
+        return N * c * (1 - np.exp(-lam * x))
+
+    par, _ = optimize.curve_fit(saturante, X, Y, p0=[0.8, 0.02], maxfev=20000)
+    y_sat = saturante(X, *par)
+
+    def r2(y, ajuste):
+        return 1 - ((y - ajuste) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+
+    res = Y - y_lin
+    dw = (np.diff(res) ** 2).sum() / (res ** 2).sum()
+    cruce = (N - lin.intercept) / lin.slope
+
+    # Caja baja: la tabla tiene dos filas y tabla() reparte el alto entre
+    # ellas, asi que con la altura habitual quedan separadisimas.
+    ax = fig.add_axes([0.05, 0.635, 0.90, 0.205])
+    filas = [
+        ["Pendiente b", f"{lin.slope:.4f}".replace(".", ",") + " corridas por evaluación",
+         fmt_ic(lin.slope - 1.96 * lin.stderr, lin.slope + 1.96 * lin.stderr, 4, suf=""),
+         f"{r2(Y, y_lin):.4f}".replace(".", ","), f"{dw:.3f}".replace(".", ","),
+         f"{100*(lin.intercept+lin.slope*80)/N:.1f} %".replace(".", ","),
+         f"{100*(lin.intercept+lin.slope*100)/N:.1f} %".replace(".", ","),
+         f"{100*(lin.intercept+lin.slope*150)/N:.1f} %".replace(".", ",")],
+        ["Intercepto a", f"{lin.intercept:.3f}".replace(".", ",") + " corridas",
+         fmt_ic(lin.intercept - 1.96 * lin.intercept_stderr,
+                lin.intercept + 1.96 * lin.intercept_stderr, 3, suf=""), "", "", "", "", ""],
+    ]
+    tabla(ax, ["Regresión lineal  y = a + b·x", "Estimación", "IC 95 %", "R²",
+               "Durbin-Watson", "x=80", "x=100", "x=150"],
+          filas, [0.225, 0.235, 0.17, 0.085, 0.115, 0.055, 0.06, 0.055],
+          "10 · La recta, y por qué no se puede extrapolar",
+          nota="Las tres últimas columnas son la PREDICCIÓN de la recta, en % de las " + str(N) + " corridas: "
+               "a x=150 da " + f"{100*(lin.intercept+lin.slope*150)/N:.1f}".replace(".", ",")
+               + " %, más corridas de las que existen.\n"
+               "«Durbin-Watson» mide autocorrelación de los residuos: 2 es lo esperado si la recta describe "
+               "bien la forma, y acá da " + f"{dw:.3f}".replace(".", ",") + ".\n"
+               "El residuo en x=1 es " + f"{res[0]:.1f}".replace(".", ",")
+               + " corridas. El R² alto no salva eso: la curva es creciente, pero CÓNCAVA.",
+          resaltar=(0,))
+
+    ax = fig.add_axes([0.095, 0.10, 0.375, 0.39])
+    XE = np.arange(1, 161, dtype=float)
+    ax.axhline(100, color=TINTA_3, lw=0.8, ls=(0, (4, 3)), zorder=2)
+    ax.text(158, 101.5, f"las {N} corridas", fontsize=7.5, color=TINTA_3, ha="right")
+    ax.plot(XE, 100 * (lin.intercept + lin.slope * XE) / N, color=COLOR["random_search"],
+            lw=1.8, ls=(0, (5, 2)), label="recta ajustada", zorder=4)
+    ax.plot(XE, 100 * saturante(XE, *par) / N, color=COLOR["gridsearch"], lw=1.8,
+            ls=(0, (5, 2)), label="modelo saturante", zorder=4)
+    ax.plot(X, 100 * Y / N, color=COLOR["tpe"], lw=2.4, label="observado", zorder=5)
+    ax.axvline(TRIALS, color=TINTA_3, lw=0.7, zorder=2)
+    ax.text(TRIALS + 3, 8, "fin de lo medido", fontsize=7.5, color=TINTA_3, rotation=90)
+    ax.set_ylim(0, 150); ax.set_xlim(0, 160)
+    ax.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+    ax.set_xlabel("evaluaciones de mineplan", labelpad=4)
+    ax.set_ylabel("% de corridas en el óptimo", labelpad=6)
+    lg = ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+    for t in lg.get_texts():
+        t.set_color(TINTA_2)
+    panel(ax, "Las dos extrapolaciones",
+          f"la recta cruza el 100 % en x≈{cruce:.0f}; el saturante se estanca en "
+          f"{100*par[0]:.0f} %")
+
+    ax2 = fig.add_axes([0.60, 0.10, 0.355, 0.39])
+    ax2.axhline(0, color=TINTA_3, lw=0.8, zorder=2)
+    ax2.plot(X, res, color=COLOR["random_search"], lw=1.8, label="recta", zorder=4)
+    ax2.plot(X, Y - y_sat, color=COLOR["gridsearch"], lw=1.8, label="saturante", zorder=4)
+    ax2.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax2.set_axisbelow(True)
+    ax2.tick_params(length=0)
+    ax2.set_xlabel("evaluaciones de mineplan", labelpad=4)
+    ax2.set_ylabel("observado − ajustado (corridas)", labelpad=6)
+    lg = ax2.legend(frameon=False, fontsize=8.5, loc="lower right")
+    for t in lg.get_texts():
+        t.set_color(TINTA_2)
+    panel(ax2, "Residuos: dónde falla cada modelo",
+          "una nube alrededor del cero es lo correcto · la recta dibuja una curva")
+    pdf.savefig(fig); plt.close(fig)
+
+    # ----------------------------------------- 11. una pagina por escenario
     for e in ESC:
         fig = plt.figure(figsize=APAISADO)
         encabezado(fig, f"Escenario {e}",
@@ -1131,6 +1237,34 @@ with (SALIDA / "puestos_por_corrida.csv").open("w", newline="") as fh:
                 w.writerow([e, sm, METODOS[k]]
                            + [puesto_de(k, (e, sm), t) for t in CORTES]
                            + [len(ENUM_NPV[e])])
+
+with (SALIDA / "regresion_aciertos.csv").open("w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(["evaluaciones", "corridas_en_optimo", "pct_observado",
+                "ajuste_lineal", "residuo_lineal", "ajuste_saturante", "residuo_saturante"])
+    for i, t in enumerate(X):
+        w.writerow([int(t), int(Y[i]), f"{100*Y[i]/N:.4f}", f"{y_lin[i]:.4f}",
+                    f"{Y[i]-y_lin[i]:.4f}", f"{y_sat[i]:.4f}", f"{Y[i]-y_sat[i]:.4f}"])
+
+with (SALIDA / "regresion_coeficientes.csv").open("w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(["modelo", "parametro", "valor", "ee", "ic95_inf", "ic95_sup"])
+    w.writerow(["lineal", "pendiente_b", f"{lin.slope:.6f}", f"{lin.stderr:.6f}",
+                f"{lin.slope-1.96*lin.stderr:.6f}", f"{lin.slope+1.96*lin.stderr:.6f}"])
+    w.writerow(["lineal", "intercepto_a", f"{lin.intercept:.6f}", f"{lin.intercept_stderr:.6f}",
+                f"{lin.intercept-1.96*lin.intercept_stderr:.6f}",
+                f"{lin.intercept+1.96*lin.intercept_stderr:.6f}"])
+    w.writerow(["lineal", "r2", f"{r2(Y, y_lin):.6f}", "", "", ""])
+    w.writerow(["lineal", "durbin_watson", f"{dw:.6f}", "", "", ""])
+    w.writerow(["lineal", "p_valor", f"{lin.pvalue:.6e}", "", "", ""])
+    w.writerow(["lineal", "cruza_100pct_en_x", f"{cruce:.4f}", "", "", ""])
+    w.writerow(["saturante", "techo_c", f"{par[0]:.6f}", "", "", ""])
+    w.writerow(["saturante", "lambda", f"{par[1]:.6f}", "", "", ""])
+    w.writerow(["saturante", "r2", f"{r2(Y, y_sat):.6f}", "", "", ""])
+    for t in (80, 100, 120, 150):
+        w.writerow(["lineal", f"prediccion_x{t}_pct", f"{100*(lin.intercept+lin.slope*t)/N:.4f}", "", "", ""])
+        w.writerow(["saturante", f"prediccion_x{t}_pct",
+                    f"{100*saturante(np.array([float(t)]), *par)[0]/N:.4f}", "", "", ""])
 
 with (SALIDA / "wilcoxon.csv").open("w", newline="") as fh:
     w = csv.writer(fh)
