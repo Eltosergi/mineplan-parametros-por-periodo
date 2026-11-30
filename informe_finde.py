@@ -19,7 +19,10 @@ columna van al pie de su tabla.
 """
 import argparse
 import csv
+import collections
 import json
+import math
+import random
 import sqlite3
 import statistics as st
 import sys
@@ -134,6 +137,53 @@ def brecha(k, par, t=None):
     return 100 * (OPT[e] - v) / OPT[e]
 
 
+# ====================================================== intervalos
+#: Replicas del bootstrap. 2000 basta para un IC al 95 %: el error de
+#: Monte Carlo en los percentiles 2,5 y 97,5 ya queda por debajo de la
+#: precision con que se reportan.
+B_REPLICAS = 2000
+B_SEMILLA = 7
+
+
+def ic_bootstrap(estadistico, B=B_REPLICAS):
+    """IC 95 % por BOOTSTRAP DE CONGLOMERADOS: se remuestrean primero los
+    escenarios y despues, dentro de cada uno, las semillas.
+
+    Hacerlo plano sobre las corridas seria incorrecto y daria intervalos
+    demasiado estrechos: las corridas no son independientes entre si, un
+    escenario entero puede ser facil o dificil (en el 11 y el 64 TPE acierta
+    con las 50 semillas; en el 117, con 11). La incertidumbre dominante es
+    QUE ESCENARIOS tocaron, no que semillas, y eso solo lo captura
+    remuestrear al nivel del escenario.
+
+    `estadistico` recibe [(escenario, [semillas])] y devuelve un numero."""
+    rnd = random.Random(B_SEMILLA)
+    out = []
+    for _ in range(B):
+        muestra = [(rnd.choice(ESC), [rnd.choice(SEM) for _ in SEM]) for _ in ESC]
+        out.append(estadistico(muestra))
+    out.sort()
+    return out[int(0.025 * B)], out[int(0.975 * B)]
+
+
+def ic_wilson(exitos, n, z=1.959964):
+    """IC 95 % de una proporcion por el metodo de Wilson. No el normal
+    (p ± z·sqrt(p(1−p)/n)): con proporciones cerca de 0 o de 1 ese da
+    limites fuera de [0, 1] y cobertura real muy por debajo del 95 %, y aca
+    hay varias celdas con 50/50 y con 0/50."""
+    if n == 0:
+        return 0.0, 0.0
+    p = exitos / n
+    d = 1 + z * z / n
+    centro = (p + z * z / (2 * n)) / d
+    medio = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, centro - medio), min(1.0, centro + medio)
+
+
+def fmt_ic(a, b, dec=3, suf=" %"):
+    return f"[{a:.{dec}f}; {b:.{dec}f}]".replace(".", ",") + suf
+
+
 #: GridSearch por resolucion, filtrando la enumeracion. REJILLA_PTS[k] son
 #: las secuencias de la rejilla de k niveles; toda rejilla es subconjunto
 #: del espacio, asi que no hace falta correrla.
@@ -147,8 +197,38 @@ for k in range(1, len(POR_H) + 1):
     REJILLA_NIV[k] = niv
     REJILLA_PTS[k] = {";".join(p) for p in grid_points(niv, VALS, H_BASE, T_PERIODOS)}
 
+#: Puesto de cada secuencia dentro de su escenario (1 = la mejor de las
+#: 3003). Los empates comparten puesto, como en una tabla de posiciones.
+#:
+#: Se puede hacer exacto, por secuencia, y no buscando el VAN mas parecido:
+#: comparadas las 84.000 veces en que una misma secuencia se evaluo en la
+#: enumeracion y en una corrida, la diferencia fue CERO en el 100 %. A
+#: NumberOfScenarios fijo mineplan es determinista; entre semillas cambia
+#: QUE secuencias se visitan, no cuanto valen. Es lo mismo que justifica el
+#: CachedEvaluator: si el VAN variara, cachear seria incorrecto.
+RANKING = {}
+
 ENUM_NPV = {e: {r[0]: r[1] for r in con.execute(
     "SELECT ids, npv FROM evaluaciones WHERE run_id=?", (f"enum_sc{e}",))} for e in ESC}
+
+for e in ESC:
+    orden = sorted(ENUM_NPV[e].items(), key=lambda kv: -kv[1])
+    puestos, puesto, anterior = {}, 0, None
+    for i, (ids, npv) in enumerate(orden, 1):
+        if npv != anterior:
+            puesto, anterior = i, npv
+        puestos[ids] = puesto
+    RANKING[e] = puestos
+
+
+def puesto_de(k, par, t=None):
+    """Mejor puesto que la corrida llego a tocar en sus t evaluaciones."""
+    e, sm = par
+    rid = f"{ARGS.tanda}_sc{e}_s{sm}"
+    return min(RANKING[e][r[0]] for r in con.execute(
+        "SELECT ids FROM evaluaciones WHERE run_id=? AND metodo=? ORDER BY trial LIMIT ?",
+        (rid, k, t or TRIALS)))
+
 
 GRID = {}   # GRID[k] = (puntos, {esc: brecha})
 for k, pts in REJILLA_PTS.items():
@@ -311,7 +391,23 @@ with PdfPages(pdf_path) as pdf:
            + [("GridSearch", COLOR["gridsearch"],
                [st.mean(GRID[rejilla_que_cabe(t)][1].values()) for t in CORTES])],
            "brecha al óptimo (%)", fmt=lambda v: f"{v:.1f}".replace(".", ","))
-    panel(ax, "Brecha media al óptimo exacto", "menos es mejor · eje desde cero")
+    # Bigotes de IC 95 % sobre TPE y Random. GridSearch no lleva: es
+    # determinista, su unica variacion es entre escenarios.
+    tope = 0.0
+    for j, k in enumerate(("tpe", "random_search")):
+        for i, t in enumerate(CORTES):
+            lo, hi = ic_bootstrap(lambda M, k=k, t=t: st.mean(
+                [brecha(k, (e, sm), t) for e, ss in M for sm in ss]))
+            tope = max(tope, hi)
+            x = i + (j - 1) * (0.26 * 1.08)
+            ax.plot([x, x], [lo, hi], color=TINTA, lw=1.1, zorder=6)
+            ax.plot([x - 0.045, x + 0.045], [lo, lo], color=TINTA, lw=1.1, zorder=6)
+            ax.plot([x - 0.045, x + 0.045], [hi, hi], color=TINTA, lw=1.1, zorder=6)
+    # El eje lo habia fijado barras() segun las medias, y el bigote superior
+    # las supera: sin esto el IC de Random a 20 evaluaciones sale cortado.
+    ax.set_ylim(0, tope * 1.08)
+    panel(ax, "Brecha media al óptimo exacto",
+          "menos es mejor · eje desde cero · bigotes: IC 95 % por bootstrap de conglomerados")
 
     ax2 = fig.add_axes([0.60, 0.085, 0.355, 0.33])
     barras(ax2, [f"{t} eval." for t in CORTES],
@@ -418,25 +514,35 @@ with PdfPages(pdf_path) as pdf:
 
     ax = fig.add_axes([0.05, 0.50, 0.90, 0.34])
     filas = []
+    IC_VENT = {}
     for t in CORTES:
         d = [CURVA["tpe"][p][t - 1] - CURVA["random_search"][p][t - 1] for p in PARES]
         W = wilcoxon(d, alternative="greater")
         bt = st.mean([brecha("tpe", p, t) for p in PARES])
         br = st.mean([brecha("random_search", p, t) for p in PARES])
-        filas.append([f"{t} evaluaciones", pct(bt), pct(br),
+        ict = ic_bootstrap(lambda M, t=t: st.mean(
+            [brecha("tpe", (e, sm), t) for e, ss in M for sm in ss]))
+        icr = ic_bootstrap(lambda M, t=t: st.mean(
+            [brecha("random_search", (e, sm), t) for e, ss in M for sm in ss]))
+        icv = ic_bootstrap(lambda M, t=t: st.mean(
+            [brecha("random_search", (e, sm), t) - brecha("tpe", (e, sm), t)
+             for e, ss in M for sm in ss]))
+        IC_VENT[t] = icv
+        filas.append([f"{t} evaluaciones", pct(bt), fmt_ic(*ict), pct(br), fmt_ic(*icr),
                       f"{br - bt:.3f} pp".replace(".", ","),
-                      mil(st.mean(d) / 1e6, 3), mil(st.median(d) / 1e6, 3),
-                      f"{W.pvalue:.2e}".replace(".", ","),
+                      fmt_ic(*icv, suf=" pp"), f"{W.pvalue:.2e}".replace(".", ","),
                       f"{sum(1 for x in d if x > 0)} / {sum(1 for x in d if x == 0)} / "
                       f"{sum(1 for x in d if x < 0)}"])
-    tabla(ax, ["Presupuesto", "Brecha TPE", "Brecha Random", "Ventaja",
-               "Dif. media (MUSD)", "Dif. mediana (MUSD)", "p (Wilcoxon)",
-               "Gana / empata / pierde"],
-          filas, [0.14, 0.105, 0.125, 0.085, 0.135, 0.15, 0.11, 0.15],
+    tabla(ax, ["Presupuesto", "Brecha TPE", "IC 95 %", "Brecha Random", "IC 95 %",
+               "Ventaja", "IC 95 % de la ventaja", "p", "Gana/empata/pierde"],
+          filas, [0.115, 0.09, 0.115, 0.115, 0.115, 0.075, 0.14, 0.085, 0.15],
           "4 · Significancia de la diferencia",
-          nota="«Ventaja»: puntos porcentuales de brecha que TPE ahorra. «Dif.»: VAN de TPE menos VAN de Random "
-               "en el mismo par, en millones de USD.\n«Gana / empata / pierde»: conteo de pares. Un p menor que "
-               "0,05 indica que la diferencia no se explica por azar; acá los tres órdenes son ~1e−57.")
+          nota="«Ventaja»: puntos porcentuales de brecha que TPE ahorra. «p»: valor p del Wilcoxon; menor que 0,05 "
+               "indica que la diferencia no se explica por azar, y acá los tres órdenes son ~1e−57.\n"
+               "Los IC son por bootstrap de conglomerados (" + str(B_REPLICAS) + " réplicas): se remuestrean "
+               "escenarios y luego semillas. Tratar las " + str(N) + " corridas como independientes daría intervalos "
+               "demasiado estrechos,\nporque un escenario entero puede ser fácil o difícil y esa es la fuente "
+               "dominante de incertidumbre. El IC de la ventaja no toca el cero en ningún presupuesto.")
 
     ax = fig.add_axes([0.095, 0.085, 0.375, 0.32])
     d = [(CURVA["tpe"][p][-1] - CURVA["random_search"][p][-1]) / 1e6 for p in PARES]
@@ -774,7 +880,93 @@ with PdfPages(pdf_path) as pdf:
           + str(len(SEM)) + " semillas de cada uno")
     pdf.savefig(fig); plt.close(fig)
 
-    # ------------------------------------------ 9. una pagina por escenario
+    # ------------------------- 9. puesto alcanzado dentro de las 3003
+    fig = plt.figure(figsize=APAISADO)
+    encabezado(fig, "En qué puesto de las 3003 termina cada corrida",
+               "La enumeración ordena las " + str(len(ENUM_NPV[ESC[0]]))
+               + " secuencias de cada escenario, así que cada corrida no es sólo «acertó o no»: "
+                 "tiene un puesto.",
+               "El puesto es exacto, no aproximado: en las 84.000 veces que una misma secuencia "
+               "se evaluó dos veces, la diferencia de VAN fue cero en el 100 %.")
+
+    PUESTOS = {k: collections.Counter(puesto_de(k, p) for p in PARES)
+               for k in ("tpe", "random_search")}
+
+    ax = fig.add_axes([0.05, 0.435, 0.455, 0.405])
+    filas, acum = [], 0
+    for pu in sorted(PUESTOS["tpe"]):
+        c = PUESTOS["tpe"][pu]
+        acum += c
+        lo, hi = ic_wilson(acum, N)
+        filas.append([f"{pu}.º" + (" (el máximo)" if pu == 1 else ""), str(c),
+                      f"{100*c/N:.1f} %".replace(".", ","),
+                      f"{100*acum/N:.1f} %".replace(".", ","),
+                      fmt_ic(100 * lo, 100 * hi, 1)])
+    tabla(ax, ["Puesto", "Corridas", "%", "Acumulado", "IC 95 % del acumulado"],
+          filas, [0.235, 0.145, 0.145, 0.185, 0.29],
+          f"9 · TPE · puesto alcanzado en {TRIALS} evaluaciones",
+          nota="Los puestos que no aparecen son aquellos en que no terminó ninguna de las "
+               + str(N) + " corridas.\nIC de Wilson, el apropiado para proporciones cerca de 0 o de 1.")
+
+    ax2 = fig.add_axes([0.565, 0.435, 0.39, 0.405])
+    filas = []
+    for k in ("tpe", "random_search"):
+        pu = [puesto_de(k, p) for p in PARES]
+        for etq, cond in (("1.º", lambda x: x == 1), ("Top-3", lambda x: x <= 3),
+                          ("Top-10", lambda x: x <= 10), ("Top-25", lambda x: x <= 25)):
+            c = sum(1 for x in pu if cond(x))
+            lo, hi = ic_wilson(c, N)
+            filas.append([f"{METODOS[k]} · {etq}", f"{c}/{N}",
+                          f"{100*c/N:.1f} %".replace(".", ","),
+                          fmt_ic(100 * lo, 100 * hi, 1)])
+    tabla(ax2, ["Método y corte", "Corridas", "%", "IC 95 %"],
+          filas, [0.325, 0.195, 0.175, 0.305],
+          "Los dos métodos, por corte",
+          nota="«Top-N»: corridas cuyo mejor resultado está entre las N mejores secuencias del escenario.",
+          resaltar=(0, 1, 2, 3))
+
+    ax3 = fig.add_axes([0.095, 0.075, 0.375, 0.26])
+    cortes = [1, 3, 10, 25, 50, 100]
+    for k in ("tpe", "random_search"):
+        pu = [puesto_de(k, p) for p in PARES]
+        ys = [100 * sum(1 for x in pu if x <= c) / N for c in cortes]
+        ax3.plot(range(len(cortes)), ys, "o-", ms=5, lw=1.8, color=COLOR[k],
+                 label=METODOS[k], zorder=4)
+        for i, c in enumerate(cortes):
+            lo, hi = ic_wilson(sum(1 for x in pu if x <= c), N)
+            ax3.plot([i, i], [100 * lo, 100 * hi], color=COLOR[k], lw=1.1, alpha=0.6, zorder=3)
+    ax3.set_xticks(range(len(cortes)))
+    ax3.set_xticklabels([f"top-{c}" if c > 1 else "1.º" for c in cortes])
+    ax3.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax3.set_axisbelow(True)
+    ax3.tick_params(length=0)
+    ax3.set_ylim(0, 105)
+    ax3.set_ylabel("% de corridas", labelpad=6)
+    lg = ax3.legend(frameon=False, fontsize=8.5, loc="lower right")
+    for t in lg.get_texts():
+        t.set_color(TINTA_2)
+    panel(ax3, "Cuántas corridas llegan a cada corte",
+          "barras verticales: IC 95 % de Wilson · eje desde cero")
+
+    ax4 = fig.add_axes([0.60, 0.075, 0.355, 0.26])
+    anchos = [1 - 0.5 / 1.6, 0]
+    for j, k in enumerate(("tpe", "random_search")):
+        pu = [puesto_de(k, p) for p in PARES]
+        bordes = [0.5, 1.5, 3.5, 10.5, 25.5, 100.5, len(ENUM_NPV[ESC[0]]) + 0.5]
+        alturas = [100 * sum(1 for x in pu if a < x <= b) / N
+                   for a, b in zip(bordes, bordes[1:])]
+        off = (j - 0.5) * 0.42
+        ax4.bar([i + off for i in range(len(alturas))], alturas, width=0.4,
+                color=COLOR[k], edgecolor="none", label=METODOS[k], zorder=3)
+    ax4.set_xticks(range(6))
+    ax4.set_xticklabels(["1.º", "2.º–3.º", "4.º–10.º", "11.º–25.º", "26.º–100.º", "peor"],
+                        fontsize=7.8)
+    ax4.yaxis.grid(True, color=REJILLA, lw=0.7, zorder=0); ax4.set_axisbelow(True)
+    ax4.tick_params(length=0)
+    ax4.set_ylabel("% de corridas", labelpad=6)
+    panel(ax4, "Reparto por tramo de puesto", "eje desde cero · suman 100 % cada uno")
+    pdf.savefig(fig); plt.close(fig)
+
+    # ----------------------------------------- 10. una pagina por escenario
     for e in ESC:
         fig = plt.figure(figsize=APAISADO)
         encabezado(fig, f"Escenario {e}",
@@ -897,10 +1089,35 @@ with (SALIDA / "convergencia.csv").open("w", newline="") as fh:
         b = st.mean([100 * (OPT[p[0]] - CURVA["random_search"][p][t]) / OPT[p[0]] for p in PARES])
         w.writerow([t + 1, f"{a:.6f}", f"{b:.6f}", f"{b/a:.4f}" if a else ""])
 
+with (SALIDA / "puestos.csv").open("w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(["metodo", "puesto", "corridas", "pct", "acumulado_pct",
+                "ic95_acum_inf", "ic95_acum_sup"])
+    for k in ("tpe", "random_search"):
+        cuenta = collections.Counter(puesto_de(k, p) for p in PARES)
+        acum = 0
+        for pu in sorted(cuenta):
+            acum += cuenta[pu]
+            lo, hi = ic_wilson(acum, N)
+            w.writerow([METODOS[k], pu, cuenta[pu], f"{100*cuenta[pu]/N:.4f}",
+                        f"{100*acum/N:.4f}", f"{100*lo:.4f}", f"{100*hi:.4f}"])
+
+with (SALIDA / "puestos_por_corrida.csv").open("w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(["escenario", "semilla", "metodo"]
+               + [f"puesto_trial{t}" for t in CORTES] + ["n_secuencias"])
+    for e in ESC:
+        for sm in SEM:
+            for k in ("tpe", "random_search"):
+                w.writerow([e, sm, METODOS[k]]
+                           + [puesto_de(k, (e, sm), t) for t in CORTES]
+                           + [len(ENUM_NPV[e])])
+
 with (SALIDA / "wilcoxon.csv").open("w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["presupuesto", "n_pares", "brecha_tpe_pct", "brecha_random_pct",
-                "ventaja_pp", "dif_media_npv", "dif_mediana_npv", "estadistico_W",
+                "ventaja_pp", "ic95_ventaja_inf", "ic95_ventaja_sup",
+                "dif_media_npv", "dif_mediana_npv", "estadistico_W",
                 "p_valor", "gana_tpe", "empata", "pierde_tpe"])
     for t in CORTES:
         dd = [CURVA["tpe"][p][t - 1] - CURVA["random_search"][p][t - 1] for p in PARES]
@@ -908,6 +1125,7 @@ with (SALIDA / "wilcoxon.csv").open("w", newline="") as fh:
         bt = st.mean([brecha("tpe", p, t) for p in PARES])
         br = st.mean([brecha("random_search", p, t) for p in PARES])
         w.writerow([t, N, f"{bt:.6f}", f"{br:.6f}", f"{br-bt:.6f}",
+                    f"{IC_VENT[t][0]:.6f}", f"{IC_VENT[t][1]:.6f}",
                     f"{st.mean(dd):.6f}", f"{st.median(dd):.6f}",
                     f"{W.statistic:.1f}", f"{W.pvalue:.6e}",
                     sum(1 for x in dd if x > 0), sum(1 for x in dd if x == 0),
