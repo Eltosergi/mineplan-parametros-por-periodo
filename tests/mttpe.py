@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""MTTPE · TPE a 500 trials: hasta dónde llega con presupuesto largo.
+"""MTTPE · TPE a 200 trials: hasta dónde llega con presupuesto largo.
 
-    5 escenarios x 10 semillas x 500 trials = 25.000 evaluaciones, ~20 h.
+    7 escenarios x 50 semillas x 200 trials = 70.000 evaluaciones, ~57 h.
 
 QUE PREGUNTA RESPONDE
 ---------------------
@@ -9,34 +9,32 @@ La tanda del fin de semana dejo abierta una sola cosa. Con 60 trials TPE
 acierta el optimo exacto en el 60,9 % de las corridas, y al extrapolar, dos
 modelos daban respuestas distintas: la recta decia 100 % con ~100
 evaluaciones y el de riesgo constante, 76,5 % con 100 y 99 % recien con
-341. Ninguno estaba validado fuera de 60. Esto lo mide en vez de
-extrapolarlo.
+341. Ninguno estaba validado fuera de 60. Con 200 trials el rango medido
+cubre de sobra el punto donde los dos modelos se separan.
 
-POR QUE 500 TRIALS Y POCAS SEMILLAS
------------------------------------
-Porque de cada corrida sale la curva ENTERA. Una corrida de 500 trials
-registra en que trial toco el optimo por primera vez, asi que una sola
-corrida informa sobre todos los presupuestos de 1 a 500; las semillas solo
-afinan la precision de la tasa. Lo contrario —muchas semillas y pocos
-trials— no abriria el rango, que es justo lo que falta medir.
+MISMOS ESCENARIOS Y MISMAS SEMILLAS QUE LA TANDA DEL FINDE
+----------------------------------------------------------
+No es un detalle de comodidad: es lo que hace que las dos tandas se puedan
+unir en una sola curva. TPE reproduce sus prefijos, asi que con el mismo
+escenario y la misma semilla los primeros 60 trials de estas corridas son
+IDENTICOS a los de aquellas. Eso permite dos cosas:
 
-El pedido original era 100 semillas x 500 trials x 7 escenarios: 350.000
-evaluaciones, 283 h, casi 12 dias. Con el tope de 24 h hay que recortar 12
-veces, y se recorta donde menos duele.
+  - Verificar antes de creerle nada: si el trial 60 no coincide con el de
+    la tanda vieja, algo cambio en el entorno y hay que averiguar que.
+  - Extender la medicion de 60 a 200 sobre exactamente las mismas 350
+    corridas, sin mezclar poblaciones distintas.
 
-POR QUE ESTOS 5 ESCENARIOS
---------------------------
-Se dejan fuera el 11 y el 64. Con 60 trials TPE ya acierta en 50 de 50
-semillas en los dos: su optimo esta pegado al tope de capacidad, que es
-donde TPE busca. Gastarles 500 trials confirmaria algo que ya se sabe.
+Los escenarios van del mas dificil al menos, por la proporcion de semillas
+que ya aciertan con 60 trials, para que un corte prematuro deje hecho lo
+que mas informa:
 
-Los cinco que quedan son los que tienen margen, del mas dificil al menos:
-
-    esc 117   11/50 aciertan con 60 trials
-    esc  47   19/50
+    esc 117   11/50      esc   9   29/50      esc  64   50/50
+    esc  47   19/50      esc 106   35/50      esc  11   50/50
     esc  70   19/50
-    esc   9   29/50
-    esc 106   35/50
+
+El 11 y el 64 van al final a proposito: con 60 trials ya aciertan 50/50,
+asi que son los unicos que no agregan nada y los primeros que se pueden
+sacrificar.
 
 NO HAY FASE DE ENUMERACION
 --------------------------
@@ -46,7 +44,7 @@ cambia entre tandas.
 
 Uso:
     ./tests/mttpe.sh --dry-run          (los comandos, sin evaluar)
-    ./tests/mttpe.sh --smoke            (12 evaluaciones reales, ~1 min)
+    ./tests/mttpe.sh --smoke            (6 evaluaciones reales, ~20 s)
     ./tests/mttpe.sh
 
 Reanudable: salta lo que ya tenga su CSV completo.
@@ -68,15 +66,15 @@ LOGS_DIR = PROJECT_DIR / "logs" / "mttpe"
 
 #: Los cinco con margen, ordenados del mas dificil al menos. El orden
 #: importa: si la tanda se corta, lo que quede hecho es lo que mas informa.
-ESCENARIOS = [117, 47, 70, 9, 106]
-TRIALS = 500
-N_SEMILLAS = 10
+ESCENARIOS = [117, 47, 70, 9, 106, 64, 11]
+TRIALS = 200
+N_SEMILLAS = 50
 
-#: Las 10 primeras de la tanda del finde, para poder cruzar: con la misma
-#: semilla y el mismo escenario, los primeros 60 trials de estas corridas
-#: son identicos a los de aquellas, y eso permite verificar que la tanda
-#: nueva reproduce la vieja antes de creerle nada.
-SEMILLAS = [42, 137, 271, 404, 519, 613, 728, 853, 967, 1024][:N_SEMILLAS]
+#: Las mismas 50 de la tanda del finde, en el mismo orden. Las 20 primeras
+#: vienen a su vez de las tandas anteriores.
+SEMILLAS = [42, 137, 271, 404, 519, 613, 728, 853, 967, 1024,
+            1111, 1234, 1500, 1777, 2023, 2222, 2500, 2718, 3141, 3333]
+SEMILLAS += [4000 + 97 * i for i in range(N_SEMILLAS - len(SEMILLAS))]
 
 METODO = "tpe_directo"
 CSV_NAME = "tpe"
