@@ -11,7 +11,7 @@ aca. Un texto explicativo con cifras copiadas se desincroniza del informe a
 la primera corrida nueva, y entonces miente con mas autoridad que un
 grafico mal hecho.
 
-    python3 explicacion_finde.py [--salida ~/Desktop/informe_finde]
+    python3 explicacion_finde.py [--salida ~/Desktop/resultados/informe_finde]
 """
 import argparse
 import sqlite3
@@ -38,7 +38,7 @@ ap.add_argument("--db", default=str(RAIZ / "resultados/corridas.db"))
 ap.add_argument("--tanda", default="fds")
 ap.add_argument("--salida", default=None)
 ARGS = ap.parse_args()
-SALIDA = Path(ARGS.salida).expanduser() if ARGS.salida else Path.home() / "Desktop/informe_finde"
+SALIDA = Path(ARGS.salida).expanduser() if ARGS.salida else Path.home() / "Desktop/resultados/informe_finde"
 
 AZUL, NARANJA, VERDE = "#2a78d6", "#eb6834", "#1baf7a"
 TINTA, TINTA_2, TINTA_3 = "#1a1a19", "#5c5c58", "#8a8a84"
