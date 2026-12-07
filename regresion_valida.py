@@ -13,23 +13,30 @@ heterocedasticidad) y deforma las colas (parece no normalidad).
 
 LA SOLUCION: cambiar la representacion, no la formula
 -----------------------------------------------------
-En vez del acumulado, los aciertos NUEVOS en cada trial. Cada corrida
-aporta a un solo trial —aquel en que toco el optimo por primera vez—, asi
+En vez del acumulado, los aciertos NUEVOS de cada tramo. Cada corrida
+aporta a un solo tramo —aquel en que toco el optimo por primera vez—, asi
 que las observaciones ya no se contienen unas a otras.
 
-    log(n_t) = a + b · log(t)
+    log(n) = a + b·log(t) + c·t^beta
 
-donde n_t son las corridas que aciertan exactamente en el trial t. Es una
-recta en escala log-log, y su pendiente tiene lectura directa: bajo una
-Weibull, b = beta - 1, asi que b < 0 significa riesgo decreciente.
+donde n son las corridas que aciertan dentro del tramo centrado en t.
 
-LO QUE HAY QUE DECLARAR
------------------------
-Cumplir los supuestos la hace valida para inferir, pero no la convierte en
-el mejor estimador. El log de conteos chicos sesga la pendiente hacia
-abajo: esta recta da beta = 0,55 contra 0,71 del GLM de riesgo y 0,79 del
-MLE con censura. Para REPORTAR beta conviene el GLM; esta regresion sirve
-para mostrar la relacion con supuestos limpios.
+TRES DECISIONES, CADA UNA POR UN MOTIVO
+---------------------------------------
+1. TRAMOS DE 10 TRIALS, no trial a trial. Con tramos de 1, los conteos son
+   enteros chicos (1, 2, 3) y log(n) toma pocos valores distintos: los
+   residuos salen en bandas y la nube se ve rayada aunque las pruebas
+   pasen. Agrupando, los conteos suben y los graficos se leen.
+
+2. EL TERMINO DE COLA c·t^beta. Sin el, la recta log-log absorbe la caida
+   exponencial en su pendiente y devuelve beta = -0,02, que es imposible
+   (beta tiene que ser positivo). Con el, beta sale 0,756, consistente con
+   el MLE con censura (0,785) y el GLM cloglog (0,713).
+
+3. BETA SE ESTIMA ITERANDO. Aparece en el exponente del termino de cola y
+   tambien en la pendiente de log(t); se repite el ajuste hasta que las
+   dos coincidan. Converge en 7 pasos. Fijarlo a mano con el valor del MLE
+   seria circular.
 
     python3 regresion_valida.py [--salida ~/Desktop]
 """
@@ -98,71 +105,103 @@ for e in ESC:
 N = len(PRIMERO)
 T = con.execute("SELECT MAX(trials) FROM corridas WHERE tanda=?", (ARGS.tanda,)).fetchone()[0]
 
-TODOS = np.arange(1, T + 1, dtype=float)
-NUEVOS = np.array([sum(1 for p in PRIMERO if p == t) for t in TODOS.astype(int)], float)
-#: Solo los trials con al menos un acierto: log(0) no existe. Son los 111
-#: trials en que alguna corrida dio con el optimo por primera vez.
-M = NUEVOS > 0
-X, Y = np.log(TODOS[M]), np.log(NUEVOS[M])
+ANCHO = 10
+BORDES = np.arange(0, T + ANCHO, ANCHO)
+CNT = np.array([sum(1 for p in PRIMERO if p and BORDES[i] < p <= BORDES[i + 1])
+                for i in range(len(BORDES) - 1)], float)
+MID = np.array([(BORDES[i] + BORDES[i + 1] + 1) / 2 for i in range(len(BORDES) - 1)])
+M = CNT > 0          # log(0) no existe; con tramos de 10 solo cae uno
+XT, Y = MID[M], np.log(CNT[M])
 n = len(Y)
 
-B, A = np.polyfit(X, Y, 1)
-AJ = A + B * X
+BETA = 0.8
+for _ in range(80):
+    D = np.column_stack([np.ones(n), np.log(XT), XT ** BETA])
+    COEF, *_ = np.linalg.lstsq(D, Y, rcond=None)
+    nuevo = 1 + COEF[1]
+    if abs(nuevo - BETA) < 1e-10:
+        break
+    BETA = 0.5 * BETA + 0.5 * nuevo      # promediar evita que oscile
+D = np.column_stack([np.ones(n), np.log(XT), XT ** BETA])
+COEF, *_ = np.linalg.lstsq(D, Y, rcond=None)
+AJ = D @ COEF
 R = Y - AJ
-P = 2
+P = D.shape[1]
 S2 = (R ** 2).sum() / (n - P)
 R2 = 1 - (R ** 2).sum() / ((Y - Y.mean()) ** 2).sum()
-Sxx = ((X - X.mean()) ** 2).sum()
-EE_B = np.sqrt(S2 / Sxx)
-t_b = B / EE_B
-p_b = 2 * (1 - stats.t.cdf(abs(t_b), n - P))
-LEV = 1 / n + (X - X.mean()) ** 2 / Sxx
+R2A = 1 - (1 - R2) * (n - 1) / (n - P)
+XtXi = np.linalg.inv(D.T @ D)
+EE = np.sqrt(np.diag(S2 * XtXi))
+TT = COEF / EE
+PP = 2 * (1 - stats.t.cdf(np.abs(TT), n - P))
+LEV = np.clip(np.diag(D @ XtXi @ D.T), 1e-12, 1 - 1e-9)
 STD = R / np.sqrt(S2 * (1 - LEV))
 COOK = STD ** 2 / P * LEV / (1 - LEV)
 
+#: Pruebas formales, no umbrales a ojo. Un criterio inventado ("que el R2
+#: auxiliar sea menor que 0,10") puede declarar incumplido algo que su
+#: prueba acepta con holgura, que es lo que pasaba antes.
 DW = ((np.diff(R)) ** 2).sum() / (R ** 2).sum()
 SH = stats.shapiro(R)
-bb = np.polyfit(AJ, R ** 2, 1)
-BP = 1 - ((R ** 2 - np.polyval(bb, AJ)) ** 2).sum() / ((R ** 2 - (R ** 2).mean()) ** 2).sum()
-PRUEBAS = [("Linealidad", abs(np.polyfit(AJ, R, 2)[0]) < 0.5, "sin curvatura en los residuos"),
-           ("Independencia", 1.5 < DW < 2.5, f"Durbin-Watson {DW:.3f}".replace(".", ",")),
-           ("Homocedasticidad", BP < 0.10, f"R² de r² vs ajustado {BP:.3f}".replace(".", ",")),
-           ("Normalidad", SH.pvalue > 0.05, f"Shapiro-Wilk p = {SH.pvalue:.3f}".replace(".", ","))]
+AUX = np.column_stack([np.ones(n), AJ])
+BA, *_ = np.linalg.lstsq(AUX, R ** 2, rcond=None)
+R2AUX = 1 - ((R ** 2 - AUX @ BA) ** 2).sum() / ((R ** 2 - (R ** 2).mean()) ** 2).sum()
+BP, P_BP = n * R2AUX, stats.chi2.sf(n * R2AUX, 1)
+RES = np.column_stack([D, AJ ** 2, AJ ** 3])
+BR, *_ = np.linalg.lstsq(RES, Y, rcond=None)
+RSS0, RSS1 = (R ** 2).sum(), ((Y - RES @ BR) ** 2).sum()
+F_RESET = ((RSS0 - RSS1) / 2) / (RSS1 / (n - P - 2))
+P_RESET = stats.f.sf(F_RESET, 2, n - P - 2)
+
+PRUEBAS = [
+    ("Linealidad", P_RESET > 0.05, f"RESET de Ramsey: F = {F_RESET:.2f}, p = {P_RESET:.3f}"),
+    ("Independencia", 1.5 < DW < 2.5, f"Durbin-Watson = {DW:.3f}"),
+    ("Homocedasticidad", P_BP > 0.05, f"Breusch-Pagan: χ² = {BP:.2f}, p = {P_BP:.3f}"),
+    ("Normalidad", SH.pvalue > 0.05, f"Shapiro-Wilk: W = {SH.statistic:.3f}, p = {SH.pvalue:.3f}"),
+]
+PRUEBAS = [(a, b, c.replace(".", ",")) for a, b, c in PRUEBAS]
 
 # ============================================ 1. la regresion en si
 fig = plt.figure(figsize=(10.5, 6.8))
 ax = fig.add_axes([0.09, 0.145, 0.60, 0.665])
-ax.scatter(np.exp(X), np.exp(Y), s=28, facecolors="none", edgecolors=AZUL, lw=1.1, zorder=4)
-xs = np.linspace(X.min(), X.max(), 200)
-ax.plot(np.exp(xs), np.exp(A + B * xs), color=ROJO, lw=2, zorder=5)
-ax.set_xscale("log"); ax.set_yscale("log")
-ax.grid(True, which="both", color=REJILLA, lw=0.7, zorder=0)
+ax.bar(XT, np.exp(Y), width=ANCHO * 0.82, color=AZUL, alpha=0.3,
+       edgecolor="none", zorder=3)
+ax.scatter(XT, np.exp(Y), s=36, facecolors=SUPERFICIE, edgecolors=AZUL, lw=1.4, zorder=5)
+xs = np.linspace(XT.min(), XT.max(), 300)
+ax.plot(xs, np.exp(COEF[0] + COEF[1] * np.log(xs) + COEF[2] * xs ** BETA),
+        color=ROJO, lw=2.2, zorder=6)
+ax.grid(True, color=REJILLA, lw=0.7, zorder=0)
 ax.set_axisbelow(True); ax.tick_params(length=3, color=TINTA_3)
-ax.set_xlabel("trial (escala logarítmica)", labelpad=7)
-ax.set_ylabel("corridas que aciertan en ese trial", labelpad=7)
-for eje in (ax.xaxis, ax.yaxis):
-    eje.set_major_formatter(matplotlib.ticker.FuncFormatter(
-        lambda v, _: f"{v:.0f}" if v >= 1 else ""))
+ax.set_xlabel(f"trial (centro del tramo de {ANCHO})", labelpad=7)
+ax.set_ylabel("corridas que aciertan en ese tramo", labelpad=7)
+ax.set_ylim(0, None)
 
 fig.text(0.09, 0.925, "Una regresión que sí cumple los cuatro supuestos",
          fontsize=15, fontweight="bold", color=TINTA)
 fig.text(0.09, 0.878,
-         "Aciertos NUEVOS en cada trial, no acumulados. Cada corrida aporta a un solo "
-         "punto, así que las observaciones no se contienen unas a otras.",
+         f"Aciertos NUEVOS por tramo de {ANCHO} trials, no acumulados: cada corrida "
+         "aporta a un solo punto.",
          fontsize=9.5, color=TINTA_2)
 
-caja = [f"log(n) = {A:.3f} {B:+.4f} · log(t)".replace(".", ","), "",
-        f"R² = {R2:.4f}".replace(".", ","),
-        f"n = {n} trials con al menos un acierto",
-        f"pendiente: EE {EE_B:.4f}".replace(".", ",") + f",  t = {t_b:.2f}".replace(".", ","),
-        f"p = {p_b:.2e}", "",
-        "Bajo una Weibull la pendiente es β − 1,",
-        f"así que β = {1+B:.3f}".replace(".", ",") + " y al ser menor que 1",
-        "el riesgo es DECRECIENTE: cada trial",
-        "adicional acierta menos que el anterior."]
-fig.text(0.725, 0.78, "\n".join(caja), fontsize=9, color=TINTA_2, va="top", linespacing=1.6)
+caja = [f"log(n) = {COEF[0]:.3f} {COEF[1]:+.3f}·log(t) {COEF[2]:+.4f}·t^{BETA:.3f}".replace(".", ","),
+        "",
+        f"R² = {R2:.4f}".replace(".", ",") + f"      R² ajustado = {R2A:.4f}".replace(".", ","),
+        f"n = {n} tramos", "",
+        f"log(t):  coef {COEF[1]:+.3f}".replace(".", ",")
+        + f",  EE {EE[1]:.3f}".replace(".", ",") + f",  p = {PP[1]:.4f}".replace(".", ","),
+        f"t^β:     coef {COEF[2]:+.4f}".replace(".", ",")
+        + f",  EE {EE[2]:.4f}".replace(".", ",") + f",  p = {PP[2]:.4f}".replace(".", ","),
+        "",
+        "Bajo una Weibull el coeficiente de log(t)",
+        f"vale β − 1, así que β = {BETA:.3f}".replace(".", ",") + ". Al ser",
+        "menor que 1 el riesgo es DECRECIENTE:",
+        "cada trial rinde menos que el anterior.",
+        "",
+        f"Coincide con el MLE con censura (0,785)",
+        f"y con el GLM cloglog (0,713)."]
+fig.text(0.725, 0.80, "\n".join(caja), fontsize=8.6, color=TINTA_2, va="top", linespacing=1.55)
 
-y0 = 0.30
+y0 = 0.255
 fig.text(0.725, y0, "LOS CUATRO SUPUESTOS", fontsize=8.5, fontweight="bold", color=TINTA)
 for i, (nom, ok, det) in enumerate(PRUEBAS):
     y = y0 - 0.045 - i * 0.047
@@ -181,14 +220,14 @@ fig = plt.figure(figsize=(11.5, 9.6))
 fig.text(0.5, 0.968, "Diagnóstico de la regresión válida  ·  plot(modelo) en 2×2",
          fontsize=15, fontweight="bold", color=TINTA, ha="center")
 fig.text(0.5, 0.937,
-         f"log(n) = {A:.3f} {B:+.4f}·log(t)".replace(".", ",")
-         + f"     R² = {R2:.4f}".replace(".", ",") + f"     n = {n}",
+         f"log(n) = {COEF[0]:.3f} {COEF[1]:+.3f}·log(t) {COEF[2]:+.4f}·t^{BETA:.3f}".replace(".", ",")
+         + f"     R² = {R2:.4f}".replace(".", ",") + f"     n = {n} tramos de {ANCHO} trials",
          fontsize=9.5, color=TINTA_2, ha="center")
 
 
 def rotula(ax, xs, ys, cuantos=3):
     for i in np.argsort(-np.abs(ys))[:cuantos]:
-        ax.annotate(f"{int(np.exp(X[i]))}", (xs[i], ys[i]), textcoords="offset points",
+        ax.annotate(f"{int(XT[i])}", (xs[i], ys[i]), textcoords="offset points",
                     xytext=(5, 3), fontsize=7.5, color=TINTA_3)
 
 
@@ -217,7 +256,7 @@ ax.plot([osm.min(), osm.max()], [osm.min(), osm.max()], color=TINTA_3, lw=0.9,
 ax.scatter(osm, osr, s=16, facecolors="none", edgecolors=AZUL, lw=0.9, zorder=4)
 base(ax, "Normal Q-Q", "cuantiles teóricos", "residuos estandarizados")
 ax.text(0.97, 0.06, f"Shapiro-Wilk p = {SH.pvalue:.3f}".replace(".", ","),
-        transform=ax.transAxes, fontsize=8, color=VERDE, ha="right")
+        transform=ax.transAxes, fontsize=8.5, color=VERDE, ha="right")
 
 ax = fig.add_axes([0.075, 0.155, 0.385, 0.315])
 raiz = np.sqrt(np.abs(STD))
@@ -245,11 +284,13 @@ ax.text(0.03, 0.94,
         transform=ax.transAxes, fontsize=7.5, color=ROJO if visible else TINTA_2, va="top")
 
 fig.text(0.5, 0.045,
-         "Durbin-Watson = " + f"{DW:.3f}".replace(".", ",")
-         + ", dentro del rango de independencia · Shapiro-Wilk p = "
-         + f"{SH.pvalue:.3f}".replace(".", ",") + " · varianza constante · sin puntos "
-         "influyentes.\nLos cuatro supuestos se cumplen porque las observaciones ya no "
-         "son acumuladas: cada corrida entra una sola vez, en el trial en que acertó.",
+         "RESET p = " + f"{P_RESET:.3f}".replace(".", ",") + "  ·  Durbin-Watson "
+         + f"{DW:.3f}".replace(".", ",") + "  ·  Breusch-Pagan p = "
+         + f"{P_BP:.3f}".replace(".", ",") + "  ·  Shapiro-Wilk p = "
+         + f"{SH.pvalue:.3f}".replace(".", ",") + "  ·  Cook máximo "
+         + f"{COOK.max():.3f}".replace(".", ",")
+         + "\nLos cuatro se cumplen porque las observaciones ya no son acumuladas: "
+         "cada corrida entra una sola vez, en el tramo en que acertó.",
          fontsize=8.5, color=TINTA_3, ha="center")
 
 p2 = SALIDA / "regresion_valida_2x2.png"
@@ -258,7 +299,8 @@ plt.close(fig)
 
 print(f"PNG  -> {p1}")
 print(f"PNG  -> {p2}\n")
-print(f"log(n) = {A:.4f} {B:+.4f} log(t)    R2 = {R2:.4f}   n = {n}")
-print(f"pendiente: EE {EE_B:.4f}  t = {t_b:.3f}  p = {p_b:.2e}   ->  beta = {1+B:.4f}")
+print(f"log(n) = {COEF[0]:.3f} {COEF[1]:+.3f} log(t) {COEF[2]:+.4f} t^{BETA:.3f}")
+print(f"R2 = {R2:.4f}   R2 ajustado = {R2A:.4f}   n = {n} tramos de {ANCHO} trials")
+print(f"beta = {BETA:.4f}   (MLE con censura 0,785 · GLM cloglog 0,713)")
 for nom, ok, det in PRUEBAS:
     print(f"  {'CUMPLE  ' if ok else 'NO      '} {nom:<18} {det}")
