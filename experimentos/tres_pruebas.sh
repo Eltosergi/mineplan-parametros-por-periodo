@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Las tres pruebas, una detras de otra en el mismo proceso.
 #
-#   ./tests/tres_pruebas.sh              las tres
-#   ./tests/tres_pruebas.sh --solo 1     solo la de la semilla 67
-#   ./tests/tres_pruebas.sh --solo 2,3   la de 20 trials y la de 60
+#   ./experimentos/tres_pruebas.sh              las tres
+#   ./experimentos/tres_pruebas.sh --solo 1     solo la de la semilla 67
+#   ./experimentos/tres_pruebas.sh --solo 2,3   la de 20 trials y la de 60
 #
 # SECUENCIAL OBLIGATORIO: los optimizadores reescriben el mismo
 # configuration.txt y un flock rechaza una segunda corrida simultanea. Por eso
@@ -13,7 +13,7 @@
 # mantener el terminal abierto, lanzalo dentro de screen:
 #
 #   screen -S pruebas
-#   ./tests/tres_pruebas.sh
+#   ./experimentos/tres_pruebas.sh
 #   (Ctrl-A, D para soltarlo; "screen -r pruebas" para volver)
 #
 # Duracion estimada con 1 escenario por evaluacion (~3,1 s cada una):
@@ -77,7 +77,7 @@ bloque 1 "semilla 67 repetida · determinismo" \
 #     partiendo del mismo diseno inicial. --prefijo esc2 para no pisar la
 #     tanda anterior, que es la linea base de antes del arreglo.
 bloque 2 "5 escenarios × 10 semillas × 20 trials" \
-    ./tests/prueba_escenarios.sh --scenes "$ESCENARIOS" --seeds "$SEMILLAS" \
+    ./experimentos/prueba_escenarios.sh --scenes "$ESCENARIOS" --seeds "$SEMILLAS" \
         --trials 20 --prefijo esc2 || fallos=$((fallos+1))
 
 # 3 · Presupuesto. Con 20 trials el diseno inicial se come 5 y quedan 15
@@ -87,7 +87,7 @@ bloque 2 "5 escenarios × 10 semillas × 20 trials" \
 #     60 evaluaciones en orden, asi que de una corrida se leen los resultados
 #     a 20, 40 y 60.
 bloque 3 "5 escenarios × 10 semillas × 60 trials" \
-    ./tests/prueba_escenarios.sh --scenes "$ESCENARIOS" --seeds "$SEMILLAS" \
+    ./experimentos/prueba_escenarios.sh --scenes "$ESCENARIOS" --seeds "$SEMILLAS" \
         --trials 60 --prefijo esc60 || fallos=$((fallos+1))
 
 D=$(( $(date +%s) - INICIO ))

@@ -54,10 +54,10 @@ Ojo al interpretarlo: su desviacion entre semillas sera 0 y eso es
 determinismo, no estabilidad.
 
 Uso:
-    ./tests/prueba_finde.sh --dry-run          (los comandos, sin evaluar)
-    ./tests/prueba_finde.sh --smoke            (18 evaluaciones reales, ~1 min)
-    ./tests/prueba_finde.sh
-    ./tests/prueba_finde.sh --solo enum        (o: corridas)
+    ./experimentos/prueba_finde.sh --dry-run          (los comandos, sin evaluar)
+    ./experimentos/prueba_finde.sh --smoke            (18 evaluaciones reales, ~1 min)
+    ./experimentos/prueba_finde.sh
+    ./experimentos/prueba_finde.sh --solo enum        (o: corridas)
 
 Reanudable: salta lo que ya tenga su CSV completo.
 """
@@ -98,6 +98,9 @@ SEMILLAS = [42, 137, 271, 404, 519, 613, 728, 853, 967, 1024,
 SEMILLAS += [4000 + 97 * i for i in range(N_SEMILLAS - len(SEMILLAS))]
 
 METODOS = {"tpe_directo": "tpe", "random_directo": "random_search"}
+
+#: run_id que --dry-run encontro ya completos. Solo informativo.
+SALTARIA = []
 
 #: Presupuestos de --smoke. Chicos, pero no arbitrarios: optimizer_tpe.py
 #: exige --n0 <= --trials y su n0 por defecto es 5, asi que con 3 trials
@@ -146,7 +149,12 @@ def hecho(run_id, csv_name, n):
 
 def corre(metodo, pos, escenario, run_id, extra, espera, seco=False):
     csv_name = METODOS.get(metodo, "gridsearch")
-    if hecho(run_id, csv_name, espera):
+    # El salto por reanudacion no se aplica en seco: --dry-run tiene que
+    # mostrar el comando de TODAS las corridas de la tanda, incluidas las ya
+    # hechas. Si no, al relanzar sobre resultados completos no imprimiria
+    # nada y pareceria que el script no arma ningun comando.
+    ya = hecho(run_id, csv_name, espera)
+    if ya and not seco:
         return None
     # El str() va sobre TODO el comando y no solo sobre `pos`: subprocess
     # exige str en cada elemento y un int suelto revienta recien al hacer
@@ -157,6 +165,10 @@ def corre(metodo, pos, escenario, run_id, extra, espera, seco=False):
             "--scenarios", "1", "--scene-index", escenario, "--run-id", run_id,
             *extra]]
     if seco:
+        # La linea del comando se imprime LIMPIA, sin marcas: se copia y se
+        # pega para reproducir una corrida suelta, y un comentario al final
+        # la rompe. Lo que ya estaba se cuenta y se resume al terminar.
+        SALTARIA.append(run_id) if ya else None
         print("  " + " ".join(shlex.quote(c) for c in cmd))
         return True, 0
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -237,7 +249,7 @@ def smoke(escenario, semilla, extra):
         print(f"### {fallos} de {len(casos)} con problemas. NO lances la tanda.")
     else:
         print("### los tres metodos corren y escriben su CSV. "
-              "Lanza con: ./tests/prueba_finde.sh")
+              "Lanza con: ./experimentos/prueba_finde.sh")
         print("### (los run_id smoke_* se pueden borrar: no son parte de la tanda)")
     sys.exit(1 if fallos else 0)
 
@@ -328,6 +340,9 @@ def main():
                 if i % 10 == 0 or i == len(semillas):
                     print(f"    semilla {i:>2}/{len(semillas)}  {' '.join(linea)}  [{reloj()}]")
 
+    if a.dry_run and SALTARIA:
+        print(f"\n### {len(SALTARIA)} de los comandos de arriba ya tienen su CSV "
+              f"completo y se saltarian al correr de verdad.")
     print(f"\n################ fin {datetime.now():%F %T} · {reloj()}")
     print(f"### {ok} nuevas, {saltadas} saltadas, {fallos} con fallo")
     print("### resultados: resultados/runs/{enum_sc*, fds_sc*_s*}")

@@ -32,7 +32,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
-RAIZ = Path(__file__).resolve().parent
+#: La raiz del repo, dos niveles arriba: este script vive en analisis/.
+RAIZ = Path(__file__).resolve().parent.parent
 
 _ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 _ap.add_argument("--runs", default="bayes_*",

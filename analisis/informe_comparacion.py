@@ -21,7 +21,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
-RAIZ = Path(__file__).resolve().parent
+#: La raiz del repo, dos niveles arriba: este script vive en analisis/.
+RAIZ = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
 ap.add_argument("--runs", default="esc",
                 help="Prefijo de la tanda en resultados/runs/ (default: %(default)s). "

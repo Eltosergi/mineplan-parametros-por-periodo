@@ -14,6 +14,48 @@ de capacidad variables por período**.
 - Este repositorio no declara licencia propia: los derechos del optimizador
   pertenecen a sus autores. Consultar antes de reutilizar.
 
+## Cómo empezar
+
+```bash
+./build_linux.sh                       # compila mineplan y mineflow
+pip install -r requirements.txt        # dependencias de la capa Python
+python3 -m pytest tests -q             # 71 pruebas, ~2 min, sin tocar mineplan
+./run_test.sh tpe 20 0                 # una corrida: TPE, 20 evaluaciones, semilla 0
+```
+
+La última línea deja los resultados en `resultados/runs/<run_id>/` y el log en
+`logs/<run_id>/`. Si eso funciona, todo lo demás también.
+
+## Mapa del repositorio
+
+```
+capacity_problem.py      el problema: tabla de capacidades, regla de validez,
+                         enumeración de las 3003 secuencias, caché y RealRun
+executer.py              corre mineplan y devuelve (VAN, tiempo)
+console_ui.py            barra de progreso de las corridas largas
+main.py                  una corrida suelta de mineplan, sin optimizador
+datos.py                 reconstruye resultados/corridas.db desde los CSV
+run_test.sh              lanza un optimizador (o los siete con run_all)
+build_linux.sh           compila el C++
+
+optimizers/              un archivo por método; ver «Optimizadores» abajo
+experimentos/            lanzadores de tandas largas (horas o días)
+  anteriores/            versiones superadas, se conservan por historia
+analisis/                informes, gráficos y estadística sobre los resultados
+tests/                   pruebas unitarias, rápidas y sin mineplan
+docs/                    notas de diseño
+
+Optimizer_3.1_FV/        el optimizador en C++ (Aldo Quelopana)
+MineFlow/                MineFlow (Matthew Deutsch, MIT)
+resultados/runs/         los CSV crudos de cada corrida, versionados
+logs/                    un log por corrida, versionado
+```
+
+Las carpetas `resultados/` y `logs/` **se versionan a propósito**: cuestan horas
+de cómputo y son el resultado del trabajo, no algo regenerable barato. La base
+`resultados/corridas.db` sí es un artefacto: se reconstruye de los CSV con
+`python3 datos.py`.
+
 ## Qué hace el cambio por período
 
 Estos campos aceptan un escalar (se repite en todo el horizonte) o una lista con
@@ -166,13 +208,76 @@ scikit-learn, sin PyTorch) y `combo` (kernel bayesiano sobre grafo).
 ### Pruebas
 
 ```bash
-python3 -m pytest tests -q
+python3 -m pytest tests -q        # 71 pruebas, ~2 min
 ```
 
 Corren contra objetivos sintéticos instantáneos: no compilan ni llaman a
 `mineplan`. Verifican que ningún método proponga una secuencia inválida, que
 el presupuesto se gaste en secuencias distintas, el determinismo por semilla,
-y las propiedades de la reparación del espacio plano.
+las propiedades de la reparación del espacio plano, y que los niveles de
+GridSearch queden repartidos en capacidad y no en el orden alfabético de los
+IDs. `test_prueba_finde.py` revisa además los comandos que arma el lanzador de
+la tanda grande, corriéndolo en seco.
+
+## Experimentos
+
+Una corrida suelta tarda minutos; una tanda, horas o días. Los lanzadores de
+`experimentos/` las organizan: son **reanudables** (saltan lo que ya tenga su
+CSV completo), traen `--dry-run` para ver los comandos sin evaluar nada, y
+`--smoke` para probar con presupuesto mínimo que todo corre antes de reservar
+el servidor.
+
+| Lanzador | Qué compara | Tamaño |
+|---|---|---|
+| `experimentos/prueba_finde.sh` | TPE vs Random vs GridSearch, con **enumeración completa** | 63.021 evaluaciones, 45 h |
+| `experimentos/mttpe.sh` | TPE a 200 trials, mismos escenarios y semillas | 70.000 evaluaciones, 57 h |
+| `experimentos/prueba_bayes.sh` | Los 4 bayesianos sobre un escenario | 20 trials × N repeticiones |
+| `experimentos/prueba_escenarios.sh` | Los 4 bayesianos sobre varios escenarios | configurable |
+| `experimentos/tres_pruebas.sh` | Tres tandas en secuencia | — |
+
+Antes de lanzar una tanda larga:
+
+```bash
+./experimentos/preflight.sh          # 7 chequeos y una proyección de duración
+./experimentos/prueba_finde.sh --dry-run
+./experimentos/prueba_finde.sh --smoke
+screen -S tanda
+./experimentos/prueba_finde.sh
+```
+
+`preflight.sh` corre una evaluación real para medir la velocidad de **esta**
+máquina y proyectar las horas. Si la tanda ya está corriendo y parece colgada,
+`./experimentos/estado.sh` dice si avanza: una corrida de 200 trials tarda unos
+10 minutos y entre línea y línea la pantalla queda muda, lo que se confunde
+fácil con estar trabado.
+
+## Informes y análisis
+
+Los scripts de `analisis/` leen `resultados/corridas.db` y escriben a
+`~/Desktop/resultados/` por defecto (`--salida` lo cambia). Ninguna cifra de los
+informes está escrita a mano: todas salen de la base, así que no pueden
+desincronizarse de los datos.
+
+```bash
+python3 datos.py                        # primero: CSV -> SQLite
+python3 analisis/informe_finde.py       # el informe grande, 18 hojas + CSV
+python3 analisis/explicacion_finde.py   # la hoja N explica la hoja N
+python3 analisis/resumen_finde.py       # el experimento en texto plano
+python3 analisis/indice_resultados.py   # índice de toda la carpeta de informes
+```
+
+| Script | Qué produce |
+|---|---|
+| `informe_finde.py` | El informe de la tanda grande: 18 hojas y 8 CSV |
+| `explicacion_finde.py` | Documento gemelo: la hoja N explica la hoja N |
+| `resumen_finde.py` | `RESUMEN.txt`, el experimento entero en texto |
+| `indice_resultados.py` | `LEEME.txt` con qué es cada carpeta de informes |
+| `informe_comparacion.py` | Los 4 bayesianos, 11 hojas |
+| `informe_bayes.py` | Tablas y barras de máximo, promedio y desviación |
+| `grafico_cortes.py` | Trials contra % que alcanza el top-1, top-5 y top-10 |
+| `regresion_valida.py` | La regresión que cumple los cuatro supuestos |
+| `diagnostico_2x2.py` | El `plot(modelo)` de R en 2×2 |
+| `csv_para_r.py` | Exporta a CSV para analizar en R |
 
 ## Barrido de cantidad de escenarios
 
@@ -193,6 +298,26 @@ Es reanudable: al relanzarlo salta las corridas ya completadas.
 
 `MineFlow/data/` (datos de ejemplo del upstream, 46 MB) no se incluye: no lo usa
 este flujo.
+
+## Qué se midió
+
+La tanda de `prueba_finde.sh` enumeró las 3003 secuencias de 7 escenarios, así
+que por primera vez hay un **óptimo exacto** contra el que medir. Los informes
+de `analisis/` salen de ahí. En una línea:
+
+| | Brecha al óptimo, 60 evaluaciones | Encuentra el óptimo exacto |
+|---|---|---|
+| TPE | **0,137 %** | 213/350 corridas |
+| Random Search | 1,423 % | 5/350 |
+| GridSearch completo | 0 % por construcción | 7/7, gastando 3003 evaluaciones |
+
+TPE alcanza en 6 evaluaciones lo que Random logra en 60, y en los 119 minutos
+que cuesta enumerar un escenario entran 41 corridas suyas. Con 200 trials
+(`mttpe.sh`) llega al óptimo exacto en el 86 % de las corridas y al top-10 en
+el 100 %, ya desde el trial 78.
+
+El detalle, con sus intervalos de confianza y sus advertencias de
+interpretación, está en `~/Desktop/resultados/informe_finde/RESUMEN.txt`.
 
 ## Estado de verificación
 

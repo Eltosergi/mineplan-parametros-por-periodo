@@ -18,7 +18,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker
 
-RAIZ = Path(__file__).resolve().parent
+#: La raiz del repo, dos niveles arriba: este script vive en analisis/.
+RAIZ = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 ap.add_argument("--db", default=str(RAIZ / "resultados/corridas.db"))
 ap.add_argument("--tanda", default="mttpe")

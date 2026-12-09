@@ -27,9 +27,9 @@ Para confirmar que el prefijo se sostiene tambien a 252, se corre al final un
 grupo de control de TPE y Random a 21 trials sobre unas pocas combinaciones.
 
 Uso:
-    ./tests/prueba_masiva.sh
-    ./tests/prueba_masiva.sh --horas-max 55
-    ./tests/prueba_masiva.sh --solo largas      (o: rejilla, control)
+    ./experimentos/prueba_masiva.sh
+    ./experimentos/prueba_masiva.sh --horas-max 55
+    ./experimentos/prueba_masiva.sh --solo largas      (o: rejilla, control)
 
 Es REANUDABLE: salta las corridas cuyo CSV ya existe. Si se corta, relanzalo.
 """
@@ -42,7 +42,8 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+#: Tres niveles arriba: este script vive en experimentos/anteriores/.
+PROJECT_DIR = Path(__file__).resolve().parent.parent.parent
 RUN_TEST = PROJECT_DIR / "run_test.sh"
 RUNS_DIR = PROJECT_DIR / "resultados" / "runs"
 LOGS_DIR = PROJECT_DIR / "logs" / "masiva"

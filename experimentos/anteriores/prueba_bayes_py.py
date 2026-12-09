@@ -2,18 +2,18 @@
 """Prueba de los 4 optimizadores bayesianos: 20 trials, N repeticiones.
 
 Uso:
-    ./tests/prueba_bayes.sh                               # 5 rep., semillas y escenas aleatorias
-    ./tests/prueba_bayes.sh --seed random                 # igual que lo anterior
-    ./tests/prueba_bayes.sh --seed 42                     # semilla fija, escena 0
-    ./tests/prueba_bayes.sh --seed 1,2,3,4,5             # una semilla por repeticion
-    ./tests/prueba_bayes.sh --seed 7,8,9 --repeticiones 3
+    ./experimentos/prueba_bayes.sh                               # 5 rep., semillas y escenas aleatorias
+    ./experimentos/prueba_bayes.sh --seed random                 # igual que lo anterior
+    ./experimentos/prueba_bayes.sh --seed 42                     # semilla fija, escena 0
+    ./experimentos/prueba_bayes.sh --seed 1,2,3,4,5             # una semilla por repeticion
+    ./experimentos/prueba_bayes.sh --seed 7,8,9 --repeticiones 3
 
     # Con escenas aleatorias (una diferente por repeticion, sin reemplazo):
-    ./tests/prueba_bayes.sh --randomScene
-    ./tests/prueba_bayes.sh --randomScene --repeticiones 20
-    ./tests/prueba_bayes.sh --randomScene --CantScene 100 --repeticiones 20
+    ./experimentos/prueba_bayes.sh --randomScene
+    ./experimentos/prueba_bayes.sh --randomScene --repeticiones 20
+    ./experimentos/prueba_bayes.sh --randomScene --CantScene 100 --repeticiones 20
 
-    nohup ./tests/prueba_bayes.sh --randomScene --repeticiones 20 > bayes.out 2>&1 &
+    nohup ./experimentos/prueba_bayes.sh --randomScene --repeticiones 20 > bayes.out 2>&1 &
     tail -f bayes.out
 
 Con --randomScene cada repeticion usa una realizacion geologica DISTINTA
@@ -39,7 +39,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+#: Tres niveles arriba: este script vive en experimentos/anteriores/.
+PROJECT_DIR = Path(__file__).resolve().parent.parent.parent
 LOGS_DIR = PROJECT_DIR / "logs" / "bayes"
 RUN_TEST = PROJECT_DIR / "run_test.sh"
 

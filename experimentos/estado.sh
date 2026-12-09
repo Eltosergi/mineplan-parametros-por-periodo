@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Estado de una tanda en curso: si avanza, a que ritmo y cuanto falta.
 #
-#   ./tests/estado.sh            (mttpe por defecto)
-#   ./tests/estado.sh fds
+#   ./experimentos/estado.sh            (mttpe por defecto)
+#   ./experimentos/estado.sh fds
 #
 # Pensado para cuando una tanda lleva horas sin imprimir nada y no se sabe
 # si esta trabajando o colgada. La pista no es el ultimo mensaje en pantalla
@@ -13,8 +13,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 PREFIJO="${1:-mttpe}"
 
 echo "=== Procesos"
-if pgrep -f "tests/${PREFIJO}.py" >/dev/null 2>&1; then
-    echo "  el lanzador esta vivo (PID $(pgrep -f "tests/${PREFIJO}.py" | head -1))"
+if pgrep -f "experimentos/${PREFIJO}.py" >/dev/null 2>&1; then
+    echo "  el lanzador esta vivo (PID $(pgrep -f "experimentos/${PREFIJO}.py" | head -1))"
 else
     echo "  NO hay lanzador corriendo. La tanda termino o se corto."
 fi

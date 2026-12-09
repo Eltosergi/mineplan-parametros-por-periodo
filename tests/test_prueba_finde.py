@@ -1,4 +1,4 @@
-"""Prueba de tests/prueba_finde.py: que los comandos que arma sean los que
+"""Prueba de experimentos/prueba_finde.py: que los comandos que arma sean los que
 los optimizadores aceptan. Corre con --dry-run, asi que no evalua nada ni
 necesita los binarios compilados.
 
@@ -19,7 +19,7 @@ from pathlib import Path
 import pytest
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-SCRIPT = PROJECT_DIR / "tests" / "prueba_finde.py"
+SCRIPT = PROJECT_DIR / "experimentos" / "prueba_finde.py"
 
 #: Flags que prueba_finde reenvia, con su valor. Lo que no este aca y no sea
 #: un posicional del principio no tiene por que aparecer en el comando.

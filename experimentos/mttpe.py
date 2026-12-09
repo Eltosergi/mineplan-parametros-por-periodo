@@ -43,9 +43,9 @@ anterior. Son 13,8 h que no hay que repetir: el espacio de un escenario no
 cambia entre tandas.
 
 Uso:
-    ./tests/mttpe.sh --dry-run          (los comandos, sin evaluar)
-    ./tests/mttpe.sh --smoke            (6 evaluaciones reales, ~20 s)
-    ./tests/mttpe.sh
+    ./experimentos/mttpe.sh --dry-run          (los comandos, sin evaluar)
+    ./experimentos/mttpe.sh --smoke            (6 evaluaciones reales, ~20 s)
+    ./experimentos/mttpe.sh
 
 Reanudable: salta lo que ya tenga su CSV completo.
 """
@@ -172,7 +172,7 @@ def smoke(escenario, semilla, extra):
     if n != SMOKE_TRIALS:
         print("### NO lances la tanda.")
         sys.exit(1)
-    print("### TPE corre y escribe su CSV. Lanza con: ./tests/mttpe.sh")
+    print("### TPE corre y escribe su CSV. Lanza con: ./experimentos/mttpe.sh")
     print(f"### (el run_id {run_id} se puede borrar: no es parte de la tanda)")
     sys.exit(0)
 

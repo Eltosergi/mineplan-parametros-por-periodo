@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Comprueba que el servidor esta listo ANTES de reservar 50 horas.
 #
-#   ./tests/preflight.sh
+#   ./experimentos/preflight.sh
 #
 # Hace una corrida real y chica de mineplan para medir el tiempo por
 # evaluacion EN ESTA MAQUINA y proyectar cuanto durara la tanda. Limpia
@@ -14,7 +14,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # (proyectaba 6 escenarios x 60 semillas cuando ya eran 7 x 50).
 eval "$(python3 - <<'EOF'
 import importlib.util
-s = importlib.util.spec_from_file_location("pf", "tests/prueba_finde.py")
+s = importlib.util.spec_from_file_location("pf", "experimentos/prueba_finde.py")
 m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
 esc = len(m.ESCENARIOS_BASE) + m.N_EXTRA
 print(f"ESC={esc}")
@@ -146,7 +146,7 @@ fi
 
 echo
 if [ "$fallos" -eq 0 ]; then
-    printf "\033[32m### TODO LISTO\033[0m — lanza: screen -S finde  y dentro:  ./tests/prueba_finde.sh\n"
+    printf "\033[32m### TODO LISTO\033[0m — lanza: screen -S finde  y dentro:  ./experimentos/prueba_finde.sh\n"
 else
     printf "\033[31m### %s COMPROBACIONES FALLARON\033[0m — arreglalas antes de lanzar\n" "$fallos"
 fi

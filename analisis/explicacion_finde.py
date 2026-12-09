@@ -28,7 +28,8 @@ from matplotlib.backends.backend_pdf import PdfPages
 from scipy import optimize
 from scipy.stats import linregress, wilcoxon
 
-RAIZ = Path(__file__).resolve().parent
+#: La raiz del repo, dos niveles arriba: este script vive en analisis/.
+RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 import capacity_problem as cp
 from optimizers.optimizer_gridsearch import grid_levels, grid_points, pool_by_h
