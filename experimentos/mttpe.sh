@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lanzador de tests/mttpe.py. Ver el encabezado de ese archivo.
+# Lanzador de experimentos/mttpe.py. Ver el encabezado de ese archivo.
 #
 #   screen -S mttpe
 #   ./experimentos/mttpe.sh

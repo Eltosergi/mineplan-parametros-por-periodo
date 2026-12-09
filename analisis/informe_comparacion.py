@@ -4,7 +4,7 @@
 Solo datos: tablas y graficos, sin interpretacion. Las definiciones de cada
 columna van al pie de su tabla.
 
-    python3 informe_comparacion.py [--salida ~/Desktop/informe_comparacion]
+    python3 analisis/informe_comparacion.py [--salida ~/Desktop/informe_comparacion]
 """
 import argparse
 import collections

@@ -16,7 +16,7 @@ del JACOBIANO en el optimo, H = J(J'J)^-1 J', que es la linealizacion que
 usa R para los mismos diagnosticos. Los tres puntos mas extremos de cada
 panel van rotulados con su indice, como hace R.
 
-    python3 diagnostico_2x2.py [--salida ~/Desktop]
+    python3 analisis/diagnostico_2x2.py [--salida ~/Desktop]
 """
 import argparse
 import sqlite3

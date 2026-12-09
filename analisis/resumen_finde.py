@@ -9,7 +9,7 @@ Todas las cifras salen de resultados/corridas.db, igual que los informes.
 Nada escrito a mano: un resumen con numeros copiados se desincroniza a la
 primera corrida nueva y miente con mas autoridad que un grafico mal hecho.
 
-    python3 resumen_finde.py [--salida ~/Desktop/resultados/informe_finde]
+    python3 analisis/resumen_finde.py [--salida ~/Desktop/resultados/informe_finde]
 """
 import argparse
 import collections
@@ -478,9 +478,9 @@ w("  regresion_coeficientes.csv      coeficientes y predicciones")
 w("")
 w("  Se regeneran con, desde el repo:")
 w("    python3 datos.py              reconstruye la base desde los CSV crudos")
-w("    python3 informe_finde.py      el PDF y los CSV")
-w("    python3 explicacion_finde.py  la explicacion")
-w("    python3 resumen_finde.py      este archivo")
+w("    python3 analisis/informe_finde.py      el PDF y los CSV")
+w("    python3 analisis/explicacion_finde.py  la explicacion")
+w("    python3 analisis/resumen_finde.py      este archivo")
 w("")
 
 SALIDA.mkdir(parents=True, exist_ok=True)

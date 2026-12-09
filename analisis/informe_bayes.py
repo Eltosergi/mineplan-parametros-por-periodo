@@ -4,9 +4,9 @@
 Lee resultados/runs/<patron>/resultados_<metodo>.csv y deja el PDF y las
 tablas en CSV (numeros crudos, para abrirlos en una planilla).
 
-    python3 informe_bayes.py                       todas las tandas
-    python3 informe_bayes.py --runs 'bayes_s67*'   solo la de la semilla 67
-    python3 informe_bayes.py --runs 'bayes_s67*' --salida ~/Desktop/informe_s67
+    python3 analisis/informe_bayes.py                       todas las tandas
+    python3 analisis/informe_bayes.py --runs 'bayes_s67*'   solo la de la semilla 67
+    python3 analisis/informe_bayes.py --runs 'bayes_s67*' --salida ~/Desktop/informe_s67
 
 Si una misma semilla se repite (--seed fija en prueba_bayes.sh), el informe lo
 detecta y cambia de registro: ahi la desviacion estandar ya NO mide

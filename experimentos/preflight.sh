@@ -55,7 +55,8 @@ if GIT_TERMINAL_PROMPT=0 git fetch -q origin 2>/dev/null; then
 else
     aviso "no se pudo consultar origin (sin red o sin credenciales): haz git pull a mano"
 fi
-[ -f tests/prueba_finde.sh ] && ok "existe tests/prueba_finde.sh" || mal "falta tests/prueba_finde.sh (haz git pull)"
+[ -f experimentos/prueba_finde.sh ] && ok "existe experimentos/prueba_finde.sh" \
+    || mal "falta experimentos/prueba_finde.sh (haz git pull)"
 sucio=$(git status --porcelain | wc -l | tr -d ' ')
 [ "$sucio" = "0" ] && ok "arbol limpio" || aviso "$sucio archivos sin commitear"
 

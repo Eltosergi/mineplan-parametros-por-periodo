@@ -16,7 +16,7 @@ Para la inferencia hay que usar los datos de verdad, que son las 350
 corridas independientes: survival::survreg sobre primer_acierto.csv. Esa
 estimacion no asume nada de esto.
 
-    python3 diagnostico_regresion.py [--salida ~/Desktop]
+    python3 analisis/diagnostico_regresion.py [--salida ~/Desktop]
 """
 import argparse
 import sqlite3

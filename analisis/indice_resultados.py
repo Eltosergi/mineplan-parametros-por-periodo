@@ -11,7 +11,7 @@ escrito a mano porque no hay forma de deducirlo: los nombres de carpeta son
 historicos y no coinciden con los prefijos de run_id. Se verifica igual, y
 el script avisa si deja de cuadrar.
 
-    python3 indice_resultados.py [--salida ~/Desktop/resultados]
+    python3 analisis/indice_resultados.py [--salida ~/Desktop/resultados]
 """
 import argparse
 import sqlite3
@@ -294,10 +294,10 @@ w("")
 w("  Desde el repositorio (mineplan-parametros-por-periodo):")
 w("")
 w("    python3 datos.py                reconstruye la base desde los CSV crudos")
-w("    python3 informe_finde.py        informe_finde/ (PDF + CSV)")
-w("    python3 explicacion_finde.py    la explicacion hoja por hoja")
-w("    python3 resumen_finde.py        informe_finde/RESUMEN.txt")
-w("    python3 indice_resultados.py    este archivo")
+w("    python3 analisis/informe_finde.py        informe_finde/ (PDF + CSV)")
+w("    python3 analisis/explicacion_finde.py    la explicacion hoja por hoja")
+w("    python3 analisis/resumen_finde.py        informe_finde/RESUMEN.txt")
+w("    python3 analisis/indice_resultados.py    este archivo")
 w("")
 par("Los datos crudos de todas las corridas estan versionados en el repo, en "
     "resultados/runs/. La base SQLite es un artefacto que se reconstruye de "

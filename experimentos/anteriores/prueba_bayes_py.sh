@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lanzador de tests/prueba_bayes.py
+# Lanzador de experimentos/anteriores/prueba_bayes_py.py
 #
 # Uso:
 #   ./experimentos/anteriores/prueba_bayes_py.sh                                    5 rep., semillas y escenas aleatorias

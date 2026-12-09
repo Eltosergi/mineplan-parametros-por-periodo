@@ -14,7 +14,7 @@ Son dos porque sirven para cosas distintas:
                             tratarlas como si hubieran acertado en el 200
                             sesga la estimacion en direcciones opuestas.
 
-    python3 csv_para_r.py [--salida ~/Desktop]
+    python3 analisis/csv_para_r.py [--salida ~/Desktop]
 """
 import argparse
 import csv

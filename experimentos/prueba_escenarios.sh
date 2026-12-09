@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lanzador de tests/prueba_escenarios.py
+# Lanzador de experimentos/prueba_escenarios.py
 #
 # Uso:
 #   ./experimentos/prueba_escenarios.sh

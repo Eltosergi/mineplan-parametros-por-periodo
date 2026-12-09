@@ -11,7 +11,7 @@ aca. Un texto explicativo con cifras copiadas se desincroniza del informe a
 la primera corrida nueva, y entonces miente con mas autoridad que un
 grafico mal hecho.
 
-    python3 explicacion_finde.py [--salida ~/Desktop/resultados/informe_finde]
+    python3 analisis/explicacion_finde.py [--salida ~/Desktop/resultados/informe_finde]
 """
 import argparse
 import sqlite3

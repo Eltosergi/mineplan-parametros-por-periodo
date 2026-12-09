@@ -15,7 +15,7 @@ salen filtrando la enumeracion, sin una evaluacion extra.
 Solo datos: tablas y graficos, sin interpretacion. Las definiciones de cada
 columna van al pie de su tabla.
 
-    python3 informe_finde.py [--salida ~/Desktop/resultados/informe_finde]
+    python3 analisis/informe_finde.py [--salida ~/Desktop/resultados/informe_finde]
 """
 import argparse
 import csv

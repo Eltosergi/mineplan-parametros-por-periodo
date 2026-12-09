@@ -38,7 +38,7 @@ TRES DECISIONES, CADA UNA POR UN MOTIVO
    dos coincidan. Converge en 7 pasos. Fijarlo a mano con el valor del MLE
    seria circular.
 
-    python3 regresion_valida.py [--salida ~/Desktop]
+    python3 analisis/regresion_valida.py [--salida ~/Desktop]
 """
 import argparse
 import sqlite3

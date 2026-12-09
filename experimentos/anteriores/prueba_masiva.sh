@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lanzador de tests/prueba_masiva.py. Ver el encabezado de ese archivo.
+# Lanzador de experimentos/anteriores/prueba_masiva.py. Ver el encabezado de ese archivo.
 #
 #   screen -S masiva
 #   ./experimentos/anteriores/prueba_masiva.sh

@@ -6,7 +6,7 @@ optimo exacto, al top-5 y al top-10 de las 3.003 secuencias. Responde de un
 vistazo cuanto presupuesto hace falta segun que tan exigente sea el
 criterio, que es la pregunta practica.
 
-    python3 grafico_cortes.py [--salida ~/Desktop]
+    python3 analisis/grafico_cortes.py [--salida ~/Desktop]
 """
 import argparse
 import sqlite3
